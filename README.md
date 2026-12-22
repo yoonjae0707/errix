@@ -43,3 +43,33 @@ Nu 26.12.17 CLI의 `--format json`을 사용해 `nu/tests`의 `html`, `html-aria
 성능 비교는 각 버전에서 `vite build --ssr src/search/index.ts --outDir <출력 디렉터리>`를 실행한 뒤, 두 번들의 경로를 `node scripts/benchmark_search.mjs <1.0 번들> <1.1 번들>`에 전달한다.
 
 DEV-003의 버전 인식, 진단 정규화, 지원률과 실행 검증 사항은 [확충 및 버전 인식 보고서](docs/coverage/ERRIX-DEV-003.md)에 정리했다. 실행 환경 설정에서 도구, 도구 버전, 언어 표준, 운영체제를 저장할 수 있다.
+
+## DEV-004 출시 준비
+
+리뷰용 정적 운영 빌드는 아래와 같이 확인한다. Node.js 24, Vercel Vite 프레임워크 프리셋, 설치 명령 `npm ci`, 빌드 명령 `npm run build`, 출력 경로 `dist`를 사용한다. 별도 환경 변수나 서버는 필요 없다.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+검색은 `/`, 탐색은 `/#explore`, 최근 기록은 `/#history`, 설정은 `/#settings`, 개별 오류는 예를 들어 `/#error/python-indexerror`에서 확인한다. 해시 경로라 정적 호스팅용 SPA 재작성 규칙이 필요 없다.
+
+첫 온라인 방문에서는 서비스 워커가 현재 빌드의 HTML, JavaScript, CSS, 서체와 아이콘을 받아 검증한다. 설치가 완료되면 오프라인에서 새로고침과 상세 링크 접근이 가능하다. 새 배포는 별도 캐시에 전체 파일을 먼저 준비하고 이전 버전 탭이 닫힌 뒤 활성화한다. 새 워커 활성화 시 ERRIX의 이전 앱 캐시만 삭제한다. 검색어와 로그는 캐시나 영구 기록에 저장하지 않는다. 서비스 워커는 HTTPS 또는 localhost의 운영 빌드에서만 등록된다.
+
+### 브라우저 검증 재현
+
+Playwright 실행기는 앱 의존성에 포함하지 않는다. 별도로 준비한 `playwright-core`와 Chromium을 사용한다.
+
+```sh
+ERRIX_PLAYWRIGHT_PATH=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM_PATH=/usr/bin/chromium \
+node scripts/verify_ui.mjs http://127.0.0.1:4173/ ../scratch/errix-screenshots
+
+ERRIX_PLAYWRIGHT_PATH=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM_PATH=/usr/bin/chromium node scripts/verify_cache_update.mjs
+```
+
+진단 지원 범위, 검증 환경과 MSVC 관련 한계는 [DEV-003 보고서](docs/coverage/ERRIX-DEV-003.md)에, 디자인 토큰과 DEV-004 검증 결과는 [출시 준비 보고서](docs/ERRIX-DEV-004.md)에 있다.

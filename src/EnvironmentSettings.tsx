@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Icon } from './ui/Icon'
 import {
   PRODUCTS, STANDARDS, SYSTEMS, sanitizeEnvironment, validVersion,
   type EnvironmentSelection, type Platform, type Product, type Standard,
@@ -38,8 +39,8 @@ export function EnvironmentSettings({ settings, onChange }: {
     }
   }
 
-  return <details className="environment-settings">
-    <summary>실행 환경 설정</summary>
+  return <details className="environment-settings disclosure">
+    <summary><Icon name="gear" size={17} />실행 환경 설정</summary>
     <div className="environment-fields">
       <label>실행 도구
         <select value={draft.product ?? ''} onChange={event => {
@@ -71,8 +72,8 @@ export function EnvironmentSettings({ settings, onChange }: {
       </label>
     </div>
     <div className="environment-actions">
-      <button type="button" onClick={() => save(draft)}>환경 저장</button>
-      <button type="button" onClick={() => save({})}>자동 감지로 초기화</button>
+      <button type="button" className="secondary-button" onClick={() => save(draft)}>환경 저장</button>
+      <button type="button" className="quiet-button" onClick={() => save({})}>자동 감지로 초기화</button>
     </div>
     <p role="status">{notice}</p>
   </details>

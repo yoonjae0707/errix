@@ -1,0 +1,35 @@
+/* EDS 1.0 */
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1D1D1F, #F5F5F7);
+  --secondary: light-dark(#6E6E73, #A1A1AA);
+  --tertiary: light-dark(#86868B, #A1A1AA);
+  --background: light-dark(#F5F5F7, #121212);
+  --surface: light-dark(#FFFFFF, #1C1C1E);
+  --elevated: light-dark(#F3F3F5, #262626);
+  --border: light-dark(#E5E5EA, #383838);
+  --control-border: light-dark(#8A8A91, #74747A);
+  --accent: #A4F5BC;
+  --accent-foreground: light-dark(#27834B, #A4F5BC);
+  --accent-ink: #142319;
+  --link: light-dark(#236D41, #A4F5BC);
+  --focus: light-dark(#27834B, #A4F5BC);
+  --selected: light-dark(#EDF8EF, #25372B);
+  --interactive: light-dark(#EFEFF2, #2D2D30);
+  --danger: light-dark(#992D38, #FFB7BF);
+  --danger-bg: light-dark(#F9EBED, #43282E);
+  --warning: light-dark(#79500D, #F2CF98);
+  --warning-bg: light-dark(#FAF0DF, #392F22);
+  --info: light-dark(#3F5466, #BED2E0);
+  --info-bg: light-dark(#E9EFF4, #2A3540);
+  --success: light-dark(#20683C, #A4F5BC);
+  --font: 'Errix Sans', Inter, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --radius: 20px;
+  --small-radius: 12px;
+  --motion: 180ms ease;
+  --page-gutter: 20px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (min-width: 768px) { :root { --page-gutter: 36px; } }
