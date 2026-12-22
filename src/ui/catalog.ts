@@ -1,15 +1,15 @@
 import { errorCatalog, LANGUAGES, type ErrorEntry, type Language, type Severity } from '../data'
-import { compareEnvironment, resolveEnvironment, type EnvironmentSelection } from '../environment'
+import { compareEnvironment, PRODUCTS, resolveEnvironment, type EnvironmentSelection } from '../environment'
 
 export const catalogById = new Map(errorCatalog.map(entry => [entry.id, entry]))
 export const languageOrder = Object.keys(LANGUAGES) as Language[]
 export const languageCounts = Object.fromEntries(languageOrder.map(language => [
   language, errorCatalog.filter(entry => entry.languages.includes(language)).length,
 ])) as Record<Language, number>
-export const languageGlyphs: Record<Language, string> = { python: 'Py', c: 'C', cpp: 'C++', html: '</>' }
+export const languageGlyphs: Record<Language, string> = { python: 'Py', c: 'C', cpp: 'C++', html: '</>', javascript: 'JS', typescript: 'TS', java: 'Jv', css: '{ }' }
 export const categories: Record<string, string> = {
   runtime: '런타임', syntax: '문법', compile: '컴파일', link: '링크', file: '파일', os: '운영체제',
-  module: '모듈', async: '비동기', pip: '패키지 관리', attribute: '속성', parsing: '파싱',
+  module: '모듈', async: '비동기', pip: '패키지 관리', attribute: '속성', http: 'HTTP 상태', parsing: '파싱',
   'content-model': '콘텐츠 모델', accessibility: '접근성', element: '요소', structure: '문서 구조', warning: '경고', validation: '유효성 검사',
 }
 
@@ -105,8 +105,7 @@ export function filterCatalog(filters: CatalogFilters, environment: EnvironmentS
     }
     if (filters.version === 'verified') {
       if (!environment.product || !environment.version || entry.verification.status !== 'example-verified') return false
-      const labels = { python: 'CPython', pip: 'pip', gcc: 'GCC', clang: 'Clang', msvc: 'MSVC', nu: 'Nu Html Checker' }
-      const prefix = `${labels[environment.product]} ${environment.version}`
+      const prefix = `${PRODUCTS[environment.product]} ${environment.version}`
       return entry.versions.some(version => version.startsWith(prefix) && !/^\d/.test(version.slice(prefix.length)))
     }
     return true

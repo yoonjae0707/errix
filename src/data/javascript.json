@@ -1,0 +1,5315 @@
+[
+ {
+  "id": "js-not-a-function",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "is not a function"
+  ],
+  "title": "함수가 아닌 값을 호출",
+  "cause": "호출 대상이 undefined이거나 함수가 아닌 값입니다. 메서드 이름 오타나 잘못된 import가 흔한 원인입니다.",
+  "fix": "호출 직전에 typeof로 값을 확인하고 올바른 이름의 함수를 호출하세요.",
+  "bad": "const user = {};\nuser.save();",
+  "good": "const user = { save() {} };\nuser.save();",
+  "keywords": [
+   "함수 호출",
+   "not a function",
+   "메서드 오타"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "호출 대상에 typeof를 찍어 function인지 확인합니다.",
+   "import/require한 이름이 실제 export와 같은지 대조합니다."
+  ],
+  "verification": {
+   "pattern": "is not a function",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-read-undefined",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot read properties of undefined"
+  ],
+  "title": "undefined의 속성 읽기",
+  "cause": "값이 아직 할당되지 않았거나 객체 경로 중간이 비어 있습니다.",
+  "fix": "값을 먼저 만들거나 옵셔널 체이닝(?.)과 기본값을 사용하세요.",
+  "bad": "const data = {};\nconsole.log(data.user.name);",
+  "good": "const data = {};\nconsole.log(data.user?.name ?? \"guest\");",
+  "keywords": [
+   "undefined 속성",
+   "cannot read",
+   "옵셔널 체이닝"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "에러 메시지의 reading 뒤 속성 바로 앞 객체가 무엇인지 찾습니다.",
+   "비동기 응답이면 데이터 도착 전에 접근하지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot read properties of undefined",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-read-null",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot read properties of null"
+  ],
+  "title": "null의 속성 읽기",
+  "cause": "조회 실패가 null을 돌려주었는데(예: match, querySelector) 바로 속성을 읽었습니다.",
+  "fix": "null 검사를 먼저 하거나 ?.를 사용하세요.",
+  "bad": "const m = \"abc\".match(/\\d+/);\nconsole.log(m.index);",
+  "good": "const m = \"abc\".match(/\\d+/);\nconsole.log(m?.index);",
+  "keywords": [
+   "null 속성",
+   "cannot read null",
+   "match 결과"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "null을 반환한 API 호출을 특정합니다.",
+   "선택자나 정규식이 실제로 일치하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot read properties of null",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-set-undefined",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot set properties of undefined"
+  ],
+  "title": "undefined에 속성 쓰기",
+  "cause": "상위 객체를 만들지 않고 하위 속성에 값을 넣었습니다.",
+  "fix": "상위 객체를 초기화한 뒤 대입하세요(??= 활용).",
+  "bad": "const config = {};\nconfig.db.port = 1;",
+  "good": "const config = {};\n(config.db ??= {}).port = 1;",
+  "keywords": [
+   "속성 쓰기",
+   "cannot set",
+   "객체 초기화"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대입식 왼쪽의 부모 객체가 생성되었는지 확인합니다.",
+   "배열 인덱스를 객체처럼 쓰는 경우 해당 원소를 먼저 만듭니다."
+  ],
+  "verification": {
+   "pattern": "Cannot set properties of undefined",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-const-assign",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Assignment to constant variable"
+  ],
+  "title": "const 변수 재할당",
+  "cause": "const로 선언한 바인딩에 다시 대입했습니다.",
+  "fix": "값이 바뀌어야 하면 let을 쓰거나 새 변수를 만드세요.",
+  "bad": "const n = 1;\nn = 2;",
+  "good": "let n = 1;\nn = 2;",
+  "keywords": [
+   "const 재할당",
+   "상수",
+   "assignment"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "해당 이름의 선언이 const인지 확인합니다.",
+   "for 루프의 카운터를 const로 선언하지 않았는지 봅니다."
+  ],
+  "verification": {
+   "pattern": "Assignment to constant variable",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-not-iterable",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "is not iterable"
+  ],
+  "title": "반복할 수 없는 값을 순회",
+  "cause": "for...of, 전개, 배열 구조 분해에 이터러블이 아닌 값을 사용했습니다.",
+  "fix": "일반 객체는 Object.entries 등으로 변환해 순회하세요.",
+  "bad": "const obj = { a: 1 };\nfor (const x of obj) {}",
+  "good": "const obj = { a: 1 };\nfor (const x of Object.entries(obj)) {}",
+  "keywords": [
+   "iterable",
+   "for of",
+   "전개 연산자"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "순회 대상이 배열인지 Array.isArray로 확인합니다.",
+   "객체라면 Object.keys/values/entries 중 필요한 것을 선택합니다."
+  ],
+  "verification": {
+   "pattern": "is not iterable",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-not-constructor",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "is not a constructor"
+  ],
+  "title": "생성자가 아닌 값에 new",
+  "cause": "화살표 함수, 객체, 메서드 단축 표기 등은 new로 호출할 수 없습니다.",
+  "fix": "class나 function 선언을 사용하거나 new를 제거하세요.",
+  "bad": "const Make = () => {};\nnew Make();",
+  "good": "class Make {}\nnew Make();",
+  "keywords": [
+   "new 연산자",
+   "생성자",
+   "constructor"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "new 뒤의 값이 class 또는 function인지 확인합니다.",
+   "default import와 named import를 혼동하지 않았는지 봅니다."
+  ],
+  "verification": {
+   "pattern": "is not a constructor",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-class-without-new",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "cannot be invoked without"
+  ],
+  "title": "클래스를 new 없이 호출",
+  "cause": "class 생성자는 일반 함수처럼 호출할 수 없습니다.",
+  "fix": "new를 붙여 인스턴스를 생성하세요.",
+  "bad": "class A {}\nA();",
+  "good": "class A {}\nnew A();",
+  "keywords": [
+   "class",
+   "new 누락",
+   "invoked"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "호출부에 new가 있는지 확인합니다.",
+   "팩터리 함수가 필요하면 static 메서드를 만듭니다."
+  ],
+  "verification": {
+   "pattern": "cannot be invoked without",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-circular-json",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Converting circular structure to JSON"
+  ],
+  "title": "순환 참조 객체의 JSON 변환",
+  "cause": "객체가 자기 자신을 직접 또는 간접 참조해 JSON.stringify가 실패합니다.",
+  "fix": "순환 참조를 제거하거나 replacer로 건너뛰세요.",
+  "bad": "const a = {};\na.self = a;\nJSON.stringify(a);",
+  "good": "const a = {};\na.self = a;\nJSON.stringify(a, (k, v) => (k === \"self\" ? undefined : v));",
+  "keywords": [
+   "순환 참조",
+   "JSON.stringify",
+   "circular"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "메시지에 표시되는 property 경로를 따라 되돌아오는 참조를 찾습니다.",
+   "요청/응답 객체 전체를 직렬화하지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Converting circular structure to JSON",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-bigint-mix",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot mix BigInt and other types"
+  ],
+  "title": "BigInt와 Number 혼합 연산",
+  "cause": "BigInt와 Number는 산술 연산에서 암묵 변환되지 않습니다.",
+  "fix": "한쪽을 명시적으로 변환하세요.",
+  "bad": "console.log(1n + 1);",
+  "good": "console.log(1n + BigInt(1));",
+  "keywords": [
+   "BigInt",
+   "형 변환",
+   "mix"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "두 피연산자의 typeof를 확인합니다.",
+   "Number 변환 시 안전 정수 범위를 넘지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot mix BigInt and other types",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-bigint-json",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "serialize a BigInt"
+  ],
+  "title": "BigInt의 JSON 직렬화",
+  "cause": "JSON.stringify는 BigInt를 기본으로 직렬화하지 못합니다.",
+  "fix": "replacer에서 문자열로 바꾸세요.",
+  "bad": "JSON.stringify({ id: 1n });",
+  "good": "JSON.stringify({ id: 1n }, (k, v) => (typeof v === \"bigint\" ? v.toString() : v));",
+  "keywords": [
+   "BigInt JSON",
+   "직렬화",
+   "serialize"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "DB나 API 값 중 bigint 타입 필드를 찾습니다.",
+   "수신 측이 문자열 ID를 처리하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "serialize a BigInt",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-reduce-empty",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Reduce of empty array with no initial value"
+  ],
+  "title": "빈 배열 reduce에 초기값 없음",
+  "cause": "초기값 없이 빈 배열을 reduce하면 시작 값을 정할 수 없습니다.",
+  "fix": "두 번째 인수로 초기값을 전달하세요.",
+  "bad": "[].reduce((a, b) => a + b);",
+  "good": "[].reduce((a, b) => a + b, 0);",
+  "keywords": [
+   "reduce",
+   "빈 배열",
+   "초기값"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "filter 결과가 비어 있을 수 있는지 확인합니다.",
+   "초기값의 타입이 누적 결과 타입과 같은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Reduce of empty array with no initial value",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-not-extensible",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "object is not extensible"
+  ],
+  "title": "확장 불가 객체에 속성 추가",
+  "cause": "preventExtensions/seal/freeze된 객체에 새 속성을 추가했습니다.",
+  "fix": "복사본을 만들어 속성을 추가하세요.",
+  "bad": "\"use strict\";\nconst o = Object.preventExtensions({});\no.a = 1;",
+  "good": "\"use strict\";\nconst o = Object.preventExtensions({});\nconst p = { ...o, a: 1 };",
+  "keywords": [
+   "freeze",
+   "확장 불가",
+   "extensible"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Object.isExtensible로 상태를 확인합니다.",
+   "라이브러리가 동결한 상태 객체인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "object is not extensible",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-readonly",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot assign to read only property"
+  ],
+  "title": "읽기 전용 속성에 대입",
+  "cause": "writable:false 또는 freeze된 객체의 속성을 strict 모드에서 바꾸려 했습니다.",
+  "fix": "복사본을 수정하거나 속성 설정을 바꾸세요.",
+  "bad": "\"use strict\";\nconst o = Object.freeze({ a: 1 });\no.a = 2;",
+  "good": "\"use strict\";\nconst o = Object.freeze({ a: 1 });\nconst p = { ...o, a: 2 };",
+  "keywords": [
+   "읽기 전용",
+   "freeze",
+   "read only"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Object.getOwnPropertyDescriptor로 writable 값을 확인합니다.",
+   "불변 상태라면 직접 수정 대신 새 객체를 만듭니다."
+  ],
+  "verification": {
+   "pattern": "Cannot assign to read only property",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-getter-only",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "which has only a getter"
+  ],
+  "title": "getter만 있는 속성에 대입",
+  "cause": "setter 없는 접근자 속성에 값을 넣었습니다.",
+  "fix": "setter를 정의하거나 내부 필드를 수정하세요.",
+  "bad": "\"use strict\";\nconst o = { get a() { return 1; } };\no.a = 2;",
+  "good": "\"use strict\";\nconst o = { _a: 1, get a() { return this._a; }, set a(v) { this._a = v; } };\no.a = 2;",
+  "keywords": [
+   "getter",
+   "setter",
+   "접근자"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "해당 속성의 descriptor에 set이 있는지 확인합니다.",
+   "상속받은 getter인지 프로토타입을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "which has only a getter",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-redefine",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot redefine property"
+  ],
+  "title": "재설정 불가 속성 재정의",
+  "cause": "configurable:false 속성을 defineProperty로 다시 정의했습니다.",
+  "fix": "처음 정의할 때 configurable:true를 지정하세요.",
+  "bad": "const o = {};\nObject.defineProperty(o, \"a\", { value: 1 });\nObject.defineProperty(o, \"a\", { value: 2 });",
+  "good": "const o = {};\nObject.defineProperty(o, \"a\", { value: 1, configurable: true });\nObject.defineProperty(o, \"a\", { value: 2 });",
+  "keywords": [
+   "defineProperty",
+   "configurable",
+   "재정의"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "첫 정의 위치의 configurable 값을 확인합니다.",
+   "모듈이 두 번 실행되어 중복 정의하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot redefine property",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-delete-strict",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot delete property"
+  ],
+  "title": "삭제할 수 없는 속성 delete",
+  "cause": "configurable:false 속성을 strict 모드에서 삭제했습니다.",
+  "fix": "삭제 대신 값을 비우거나 새 객체를 만드세요.",
+  "bad": "\"use strict\";\ndelete Object.prototype;",
+  "good": "\"use strict\";\nconst o = { a: 1 };\ndelete o.a;",
+  "keywords": [
+   "delete",
+   "strict mode",
+   "configurable"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대상 속성의 configurable 값을 확인합니다.",
+   "배열 length 같은 내장 속성이 아닌지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot delete property",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-proto-value",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Object prototype may only be an Object or null"
+  ],
+  "title": "프로토타입에 원시값 지정",
+  "cause": "Object.create 등에 객체나 null이 아닌 값을 넘겼습니다.",
+  "fix": "객체 또는 null을 전달하세요.",
+  "bad": "Object.create(undefined);",
+  "good": "Object.create(null);",
+  "keywords": [
+   "prototype",
+   "Object.create",
+   "상속"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "전달한 프로토타입 변수가 로드 순서상 undefined가 아닌지 확인합니다.",
+   "상속 대상이 클래스의 prototype인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Object prototype may only be an Object or null",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-extends-value",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "is not a constructor or null"
+  ],
+  "title": "extends 대상이 생성자가 아님",
+  "cause": "class extends 뒤의 값이 생성자나 null이 아닙니다. 순환 import로 undefined인 경우가 많습니다.",
+  "fix": "부모 클래스가 정의·export되었는지 확인하세요.",
+  "bad": "const Base = undefined;\nclass A extends Base {}",
+  "good": "class Base {}\nclass A extends Base {}",
+  "keywords": [
+   "extends",
+   "상속",
+   "순환 참조"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "extends 대상 값을 console.log로 확인합니다.",
+   "두 모듈이 서로 require하는 순환 구조가 있는지 봅니다."
+  ],
+  "verification": {
+   "pattern": "is not a constructor or null",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-in-primitive",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot use 'in' operator"
+  ],
+  "title": "원시값에 in 연산자",
+  "cause": "in 연산자의 오른쪽은 객체여야 합니다.",
+  "fix": "객체인지 확인하거나 문자열 메서드(includes)를 사용하세요.",
+  "bad": "\"a\" in \"abc\";",
+  "good": "\"abc\".includes(\"a\");",
+  "keywords": [
+   "in 연산자",
+   "객체 검사",
+   "operator"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "오른쪽 피연산자의 typeof를 확인합니다.",
+   "JSON 문자열을 파싱하지 않고 검사하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot use 'in' operator",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-instanceof-rhs",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Right-hand side of 'instanceof'"
+  ],
+  "title": "instanceof 오른쪽이 호출 불가",
+  "cause": "instanceof의 오른쪽에 생성자(함수)가 아닌 값이 왔습니다.",
+  "fix": "클래스나 생성자 함수를 지정하세요.",
+  "bad": "({}) instanceof {};",
+  "good": "({}) instanceof Object;",
+  "keywords": [
+   "instanceof",
+   "타입 검사",
+   "right-hand"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "오른쪽 값이 undefined가 아닌 함수인지 확인합니다.",
+   "typeof 문자열 비교가 필요한 상황인지 검토합니다."
+  ],
+  "verification": {
+   "pattern": "Right-hand side of 'instanceof'",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-primitive-convert",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot convert undefined or null to object"
+  ],
+  "title": "null/undefined를 객체로 변환",
+  "cause": "Object.keys, Object.assign 대상 등에 null 또는 undefined를 전달했습니다.",
+  "fix": "?? {}로 기본값을 주세요.",
+  "bad": "Object.keys(undefined);",
+  "good": "Object.keys(undefined ?? {});",
+  "keywords": [
+   "Object.keys",
+   "null 객체",
+   "convert"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "인수가 선택적 설정값인지 확인합니다.",
+   "API 응답 필드가 누락되는 경우를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot convert undefined or null to object",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-symbol-string",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Cannot convert a Symbol value to a string"
+  ],
+  "title": "Symbol의 암묵적 문자열 변환",
+  "cause": "Symbol은 문자열 연결이나 템플릿 리터럴에서 자동 변환되지 않습니다.",
+  "fix": "String(sym) 또는 sym.description을 사용하세요.",
+  "bad": "`${Symbol(\"id\")}`;",
+  "good": "String(Symbol(\"id\"));",
+  "keywords": [
+   "Symbol",
+   "템플릿 리터럴",
+   "문자열 변환"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "로그 문자열에 Symbol 키가 섞이는지 확인합니다.",
+   "description만 필요하면 그 속성을 씁니다."
+  ],
+  "verification": {
+   "pattern": "Cannot convert a Symbol value to a string",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-private-field",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "from an object whose class did not declare it"
+  ],
+  "title": "잘못된 객체의 private 필드 접근",
+  "cause": "#필드는 해당 클래스 인스턴스에만 있습니다. this가 다른 객체이거나 Proxy일 때 발생합니다.",
+  "fix": "메서드를 올바른 인스턴스에 바인딩해 호출하세요.",
+  "bad": "class A { #x = 1; get() { return this.#x; } }\nnew A().get.call({});",
+  "good": "class A { #x = 1; get() { return this.#x; } }\nnew A().get.call(new A());",
+  "keywords": [
+   "private 필드",
+   "this 바인딩",
+   "Proxy"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError",
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "콜백으로 넘긴 메서드에 bind했는지 확인합니다.",
+   "Proxy로 감싼 인스턴스를 넘기지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "from an object whose class did not declare it",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-weakmap-key",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Invalid value used as weak map key"
+  ],
+  "title": "WeakMap 키에 원시값",
+  "cause": "WeakMap 키는 객체(또는 등록되지 않은 Symbol)여야 합니다.",
+  "fix": "원시 키는 Map을 사용하세요.",
+  "bad": "new WeakMap().set(\"a\", 1);",
+  "good": "new Map().set(\"a\", 1);",
+  "keywords": [
+   "WeakMap",
+   "키",
+   "weak"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "키 타입을 확인합니다.",
+   "가비지 컬렉션 연동이 필요 없다면 Map으로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "Invalid value used as weak map key",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-promise-cycle",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Chaining cycle detected for promise"
+  ],
+  "title": "Promise 체인 순환",
+  "cause": "then 콜백이 자기 자신이 속한 Promise를 반환했습니다.",
+  "fix": "콜백에서 새 값이나 다른 Promise를 반환하세요.",
+  "bad": "const p = Promise.resolve().then(() => p);",
+  "good": "const p = Promise.resolve().then(() => 1);",
+  "keywords": [
+   "promise 순환",
+   "chaining",
+   "then"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "then 콜백의 return 값을 확인합니다.",
+   "변수 p를 콜백 안에서 참조하는지 봅니다."
+  ],
+  "verification": {
+   "pattern": "Chaining cycle detected for promise",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-generator-running",
+  "language": "javascript",
+  "category": "type",
+  "name": "TypeError",
+  "messages": [
+   "Generator is already running"
+  ],
+  "title": "실행 중인 제너레이터 재진입",
+  "cause": "제너레이터 내부에서 자신의 next를 호출했습니다.",
+  "fix": "재귀 순회는 yield*로 새 제너레이터에 위임하세요.",
+  "bad": "function* g() { it.next(); }\nconst it = g();\nit.next();",
+  "good": "function* g() { yield 1; }\nconst it = g();\nit.next();",
+  "keywords": [
+   "generator",
+   "next",
+   "재진입"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "제너레이터 본문에서 같은 이터레이터를 조작하는지 확인합니다.",
+   "위임은 yield*를 사용합니다."
+  ],
+  "verification": {
+   "pattern": "Generator is already running",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-not-defined",
+  "language": "javascript",
+  "category": "reference",
+  "name": "ReferenceError",
+  "messages": [
+   "is not defined"
+  ],
+  "title": "선언되지 않은 식별자",
+  "cause": "변수 이름 오타, 누락된 import, 스코프 밖 접근이 원인입니다.",
+  "fix": "선언 또는 import를 추가하고 이름 철자를 맞추세요.",
+  "bad": "console.log(total);",
+  "good": "const total = 0;\nconsole.log(total);",
+  "keywords": [
+   "선언 안 됨",
+   "ReferenceError",
+   "스코프"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ReferenceError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "이름의 선언 위치와 블록 스코프를 확인합니다.",
+   "브라우저 전용 전역(window 등)을 Node에서 쓰지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not defined",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-tdz",
+  "language": "javascript",
+  "category": "reference",
+  "name": "ReferenceError",
+  "messages": [
+   "before initialization"
+  ],
+  "title": "초기화 전 접근(TDZ)",
+  "cause": "let/const/class는 선언문 실행 전에는 접근할 수 없습니다.",
+  "fix": "선언 뒤에서 사용하세요.",
+  "bad": "console.log(x);\nlet x = 1;",
+  "good": "let x = 1;\nconsole.log(x);",
+  "keywords": [
+   "TDZ",
+   "호이스팅",
+   "initialization"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ReferenceError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "해당 이름의 선언이 사용 코드보다 아래인지 확인합니다.",
+   "순환 import가 초기화 순서를 바꾸는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "before initialization",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-super-before",
+  "language": "javascript",
+  "category": "reference",
+  "name": "ReferenceError",
+  "messages": [
+   "Must call super constructor in derived class"
+  ],
+  "title": "super() 전에 this 사용",
+  "cause": "파생 클래스 생성자는 this 접근 전에 super()를 호출해야 합니다.",
+  "fix": "생성자 첫 부분에서 super()를 호출하세요.",
+  "bad": "class B {}\nclass A extends B { constructor() { this.x = 1; } }\nnew A();",
+  "good": "class B {}\nclass A extends B { constructor() { super(); this.x = 1; } }\nnew A();",
+  "keywords": [
+   "super",
+   "파생 클래스",
+   "this"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ReferenceError",
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "constructor의 첫 this 접근 위치를 확인합니다.",
+   "조건 분기마다 super()가 호출되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Must call super constructor in derived class",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-require-in-esm",
+  "language": "javascript",
+  "category": "reference",
+  "name": "ReferenceError",
+  "messages": [
+   "require is not defined in ES module scope"
+  ],
+  "title": "ES 모듈에서 require 사용",
+  "cause": ".mjs 또는 type:module 파일에는 require가 없습니다.",
+  "fix": "import 구문이나 module.createRequire를 사용하세요.",
+  "bad": "const fs = require(\"fs\");",
+  "good": "import fs from \"node:fs\";",
+  "keywords": [
+   "require",
+   "ESM",
+   "createRequire"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/esm.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "package.json의 type 필드와 파일 확장자를 확인합니다.",
+   "CommonJS 전용 패키지는 createRequire로 불러옵니다."
+  ],
+  "verification": {
+   "pattern": "require is not defined in ES module scope",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-dirname-esm",
+  "language": "javascript",
+  "category": "reference",
+  "name": "ReferenceError",
+  "messages": [
+   "__dirname is not defined in ES module scope"
+  ],
+  "title": "ES 모듈의 __dirname 부재",
+  "cause": "ESM에는 __dirname, __filename 전역이 없습니다.",
+  "fix": "import.meta.dirname(Node 20.11+) 또는 fileURLToPath를 사용하세요.",
+  "bad": "console.log(__dirname);",
+  "good": "console.log(import.meta.dirname);",
+  "keywords": [
+   "__dirname",
+   "ESM",
+   "import.meta"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/esm.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Node 버전이 import.meta.dirname을 지원하는지 확인합니다.",
+   "구버전은 new URL(\".\", import.meta.url)을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "__dirname is not defined in ES module scope",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unexpected-token",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Unexpected token"
+  ],
+  "title": "예상하지 못한 토큰",
+  "cause": "괄호·쉼표 누락 등으로 파서가 문법에 맞지 않는 토큰을 만났습니다.",
+  "fix": "표시된 위치와 바로 앞 줄의 짝을 맞추세요.",
+  "bad": "const a = [1, 2, ];;\nif (a) ) {}",
+  "good": "const a = [1, 2];\nif (a) {}",
+  "keywords": [
+   "토큰",
+   "파싱",
+   "syntax"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "캐럿(^)이 가리키는 위치 직전 문장을 확인합니다.",
+   "에디터 괄호 짝 표시로 누락을 찾습니다."
+  ],
+  "verification": {
+   "pattern": "Unexpected token",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unexpected-end",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Unexpected end of input"
+  ],
+  "title": "입력이 중간에 끝남",
+  "cause": "닫는 괄호나 중괄호가 빠졌습니다.",
+  "fix": "열린 블록을 모두 닫으세요.",
+  "bad": "function f() {",
+  "good": "function f() {}",
+  "keywords": [
+   "중괄호 누락",
+   "end of input",
+   "닫기"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "파일 끝의 블록 들여쓰기가 0으로 돌아오는지 확인합니다.",
+   "저장이 중간에 잘린 파일인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Unexpected end of input",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-token",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Invalid or unexpected token"
+  ],
+  "title": "잘못된 문자 토큰",
+  "cause": "닫히지 않은 문자열이나 전각 따옴표 같은 허용되지 않는 문자가 있습니다.",
+  "fix": "따옴표를 닫고 일반 ASCII 문자를 사용하세요.",
+  "bad": "const s = \"abc;",
+  "good": "const s = \"abc\";",
+  "keywords": [
+   "따옴표",
+   "문자열",
+   "invalid token"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "복사해 온 코드의 곡선 따옴표를 확인합니다.",
+   "여러 줄 문자열은 백틱을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid or unexpected token",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-redeclared",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "has already been declared"
+  ],
+  "title": "식별자 중복 선언",
+  "cause": "같은 스코프에서 let/const를 두 번 선언했습니다.",
+  "fix": "하나를 제거하거나 다른 이름을 쓰세요.",
+  "bad": "let a = 1;\nlet a = 2;",
+  "good": "let a = 1;\na = 2;",
+  "keywords": [
+   "중복 선언",
+   "let",
+   "already declared"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "같은 블록에서 이름을 검색합니다.",
+   "switch의 case들은 한 스코프이므로 case 본문을 중괄호로 감쌉니다."
+  ],
+  "verification": {
+   "pattern": "has already been declared",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-await-non-async",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "await is only valid in async functions"
+  ],
+  "title": "async 밖의 await",
+  "cause": "CommonJS 파일이나 일반 함수 안에서 await를 사용했습니다.",
+  "fix": "함수에 async를 붙이거나 ES 모듈의 최상위 await를 사용하세요.",
+  "bad": "function f() { await 1; }",
+  "good": "async function f() { await 1; }",
+  "keywords": [
+   "await",
+   "async",
+   "top-level"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "await를 감싼 가장 가까운 함수가 async인지 확인합니다.",
+   "파일이 CommonJS인지 ESM인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "await is only valid in async functions",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-illegal-return",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Illegal return statement"
+  ],
+  "title": "함수 밖의 return",
+  "cause": "ES 모듈이나 스크립트 최상위에서 return했습니다.",
+  "fix": "코드를 함수로 감싸세요.",
+  "bad": "return 1;",
+  "good": "function f() { return 1; }",
+  "keywords": [
+   "return",
+   "최상위",
+   "illegal"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "중괄호 짝이 어긋나 함수가 일찍 닫히지 않았는지 확인합니다.",
+   "모듈 최상위 종료는 process.exitCode를 검토합니다."
+  ],
+  "verification": {
+   "pattern": "Illegal return statement",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-illegal-break",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Illegal break statement"
+  ],
+  "title": "반복문 밖의 break",
+  "cause": "forEach 콜백처럼 반복문이 아닌 곳에서 break를 썼습니다.",
+  "fix": "for...of나 some을 사용하세요.",
+  "bad": "[1].forEach(() => { break; });",
+  "good": "for (const x of [1]) { break; }",
+  "keywords": [
+   "break",
+   "forEach",
+   "반복문"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "break가 콜백 함수 안에 있는지 확인합니다.",
+   "조기 종료가 필요하면 for...of로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "Illegal break statement",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-illegal-continue",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "no surrounding iteration statement"
+  ],
+  "title": "반복문 밖의 continue",
+  "cause": "continue는 반복문 본문에서만 사용할 수 있습니다.",
+  "fix": "콜백에서는 return을 사용하세요.",
+  "bad": "[1].forEach(() => { continue; });",
+  "good": "[1].forEach(() => { return; });",
+  "keywords": [
+   "continue",
+   "콜백",
+   "iteration"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "continue를 둘러싼 것이 for/while인지 확인합니다.",
+   "map/forEach 콜백이면 return으로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "no surrounding iteration statement",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-missing-init",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Missing initializer in const declaration"
+  ],
+  "title": "const 초기값 누락",
+  "cause": "const는 선언과 동시에 값을 지정해야 합니다.",
+  "fix": "초기값을 넣거나 let을 사용하세요.",
+  "bad": "const a;",
+  "good": "let a;",
+  "keywords": [
+   "const",
+   "초기화",
+   "initializer"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "나중에 대입할 값인지 확인해 let으로 바꿉니다.",
+   "타입 주석 문법(: string)을 JS에 쓰지 않았는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Missing initializer in const declaration",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-missing-paren",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "missing ) after argument list"
+  ],
+  "title": "인수 목록의 괄호 누락",
+  "cause": "함수 호출에서 쉼표나 닫는 괄호가 빠졌습니다.",
+  "fix": "인수 사이 쉼표와 괄호를 확인하세요.",
+  "bad": "console.log(\"a\" \"b\");",
+  "good": "console.log(\"a\", \"b\");",
+  "keywords": [
+   "괄호 누락",
+   "argument list",
+   "쉼표"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "인수 사이에 연산자나 쉼표가 있는지 확인합니다.",
+   "문자열 안 따옴표 이스케이프를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "missing ) after argument list",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-strict-reserved",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Unexpected strict mode reserved word"
+  ],
+  "title": "strict 모드 예약어 사용",
+  "cause": "interface, package, yield 등은 strict 모드에서 식별자로 쓸 수 없습니다.",
+  "fix": "다른 이름을 사용하세요.",
+  "bad": "\"use strict\";\nconst interface = 1;",
+  "good": "\"use strict\";\nconst iface = 1;",
+  "keywords": [
+   "예약어",
+   "strict mode",
+   "reserved"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "식별자 이름이 미래 예약어인지 확인합니다.",
+   "ES 모듈은 항상 strict임을 감안합니다."
+  ],
+  "verification": {
+   "pattern": "Unexpected strict mode reserved word",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-reserved-word",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Unexpected reserved word"
+  ],
+  "title": "예약어를 잘못된 위치에 사용",
+  "cause": "ES 모듈이나 async 함수에서 await 같은 예약어를 이름이나 비허용 위치에 썼습니다.",
+  "fix": "이름을 바꾸거나 문맥에 맞게 작성하세요.",
+  "bad": "function f() { await 1; }",
+  "good": "async function f() { await 1; }",
+  "keywords": [
+   "reserved word",
+   "await",
+   "ESM"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "표시된 단어가 await/enum 등인지 확인합니다.",
+   "async가 누락된 함수인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Unexpected reserved word",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-octal",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Octal literals are not allowed in strict mode"
+  ],
+  "title": "strict 모드의 8진 리터럴",
+  "cause": "0으로 시작하는 구식 8진 표기는 금지됩니다.",
+  "fix": "0o 접두사를 쓰세요.",
+  "bad": "\"use strict\";\nconst m = 0755;",
+  "good": "\"use strict\";\nconst m = 0o755;",
+  "keywords": [
+   "8진수",
+   "0o",
+   "octal"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "파일 권한 값이 0o 형식인지 확인합니다.",
+   "날짜·번호의 앞자리 0을 제거합니다."
+  ],
+  "verification": {
+   "pattern": "Octal literals are not allowed in strict mode",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-with-strict",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Strict mode code may not include a with statement"
+  ],
+  "title": "strict 모드의 with 문",
+  "cause": "strict 모드는 with를 금지합니다.",
+  "fix": "객체를 변수에 담아 속성을 직접 참조하세요.",
+  "bad": "\"use strict\";\nwith (Math) { PI; }",
+  "good": "\"use strict\";\nMath.PI;",
+  "keywords": [
+   "with 문",
+   "strict mode",
+   "금지 구문"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "클래스·모듈 코드는 자동 strict임을 확인합니다.",
+   "구조 분해로 필요한 속성만 꺼냅니다."
+  ],
+  "verification": {
+   "pattern": "Strict mode code may not include a with statement",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-lhs",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Invalid left-hand side in assignment"
+  ],
+  "title": "대입할 수 없는 좌변",
+  "cause": "함수 호출 결과나 리터럴에 대입하려 했습니다.",
+  "fix": "변수나 속성에 대입하세요. 비교는 ===를 씁니다.",
+  "bad": "if (a + 1 = 2) {}",
+  "good": "let a = 1;\nif (a + 1 === 2) {}",
+  "keywords": [
+   "대입",
+   "비교 연산자",
+   "left-hand"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "if 조건에서 =를 ==/===로 써야 하는지 확인합니다.",
+   "좌변이 식별자나 속성인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid left-hand side in assignment",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-duplicate-param",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Duplicate parameter name not allowed"
+  ],
+  "title": "매개변수 이름 중복",
+  "cause": "화살표 함수나 strict 모드에서는 같은 매개변수 이름을 두 번 쓸 수 없습니다.",
+  "fix": "이름을 구분하세요.",
+  "bad": "const f = (a, a) => 1;",
+  "good": "const f = (a, b) => 1;",
+  "keywords": [
+   "매개변수",
+   "중복",
+   "parameter"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "콜백 시그니처에 _를 두 번 쓰지 않았는지 확인합니다.",
+   "strict 모드 여부를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Duplicate parameter name not allowed",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-rest-last",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Rest parameter must be last formal parameter"
+  ],
+  "title": "rest 매개변수 위치 오류",
+  "cause": "...rest 뒤에는 다른 매개변수나 쉼표가 올 수 없습니다.",
+  "fix": "rest를 마지막으로 옮기세요.",
+  "bad": "function f(...a, b) {}",
+  "good": "function f(b, ...a) {}",
+  "keywords": [
+   "rest",
+   "매개변수 순서",
+   "spread"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "...가 붙은 매개변수가 마지막인지 확인합니다.",
+   "뒤의 쉼표를 제거합니다."
+  ],
+  "verification": {
+   "pattern": "Rest parameter must be last formal parameter",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-duplicate-default",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "More than one default clause in switch statement"
+  ],
+  "title": "switch의 default 중복",
+  "cause": "switch 문에 default가 두 개 이상입니다.",
+  "fix": "하나로 합치세요.",
+  "bad": "switch (1) { default: break; default: break; }",
+  "good": "switch (1) { default: break; }",
+  "keywords": [
+   "switch",
+   "default",
+   "분기"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "병합 충돌로 중복 분기가 생겼는지 확인합니다.",
+   "중첩 switch의 중괄호가 맞는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "More than one default clause in switch statement",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-private-undeclared",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "must be declared in an enclosing class"
+  ],
+  "title": "선언되지 않은 private 필드",
+  "cause": "#필드를 클래스 본문에 선언하지 않고 사용했습니다.",
+  "fix": "클래스 상단에 #필드를 선언하세요.",
+  "bad": "class A { f() { return this.#x; } }",
+  "good": "class A { #x = 1; f() { return this.#x; } }",
+  "keywords": [
+   "private 필드",
+   "선언",
+   "class"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "필드 이름 철자를 확인합니다.",
+   "필드가 외부 클래스가 아닌 현재 클래스에 선언되었는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "must be declared in an enclosing class",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-bad-regexp-flags",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Invalid regular expression flags"
+  ],
+  "title": "정규식 플래그 오류",
+  "cause": "지원하지 않거나 중복된 플래그를 지정했습니다.",
+  "fix": "d g i m s u v y 중에서 중복 없이 사용하세요.",
+  "bad": "const r = /a/gg;",
+  "good": "const r = /a/g;",
+  "keywords": [
+   "정규식",
+   "플래그",
+   "regexp"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "플래그 중복 여부를 확인합니다.",
+   "u와 v를 함께 쓰지 않았는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid regular expression flags",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-regexp-literal",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Invalid regular expression:"
+  ],
+  "title": "잘못된 정규식 패턴",
+  "cause": "닫히지 않은 그룹이나 잘못된 반복자가 있습니다.",
+  "fix": "특수문자를 이스케이프하고 그룹을 닫으세요.",
+  "bad": "new RegExp(\"(abc\");",
+  "good": "new RegExp(\"\\\\(abc\");",
+  "keywords": [
+   "RegExp",
+   "패턴",
+   "이스케이프"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "메시지 끝의 사유(Unterminated group 등)를 읽습니다.",
+   "사용자 입력으로 패턴을 만들면 특수문자를 이스케이프합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid regular expression:",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-import-outside",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Cannot use import statement outside a module"
+  ],
+  "title": "모듈이 아닌 파일의 import",
+  "cause": "CommonJS로 해석되는 파일에서 import를 사용했습니다.",
+  "fix": "package.json에 \"type\":\"module\"을 설정하거나 .mjs를 사용하세요.",
+  "bad": "new Function('import a from \"b\"');",
+  "good": "new Function('return import(\"node:fs\")');",
+  "keywords": [
+   "import",
+   "ESM 설정",
+   "type module"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "package.json의 type 필드를 확인합니다.",
+   "실행 도구(Jest 등)의 ESM 설정을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot use import statement outside a module",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-json-unterminated",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Unterminated string in JSON"
+  ],
+  "title": "JSON 문자열이 닫히지 않음",
+  "cause": "JSON.parse 입력의 문자열이 중간에 끊겼습니다.",
+  "fix": "원본 데이터가 완전한지 확인하세요.",
+  "bad": "JSON.parse('{\"a\":\"b');",
+  "good": "JSON.parse('{\"a\":\"b\"}');",
+  "keywords": [
+   "JSON.parse",
+   "잘린 응답",
+   "unterminated"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "응답 본문의 길이와 Content-Length를 비교합니다.",
+   "스트림을 모두 모은 뒤 파싱하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Unterminated string in JSON",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-json-property",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "Expected property name or"
+  ],
+  "title": "JSON 속성 이름 형식 오류",
+  "cause": "JSON 키는 큰따옴표 문자열이어야 합니다.",
+  "fix": "키를 큰따옴표로 감싸거나 JSON.stringify로 생성하세요.",
+  "bad": "JSON.parse(\"{a:1}\");",
+  "good": "JSON.parse('{\"a\":1}');",
+  "keywords": [
+   "JSON 키",
+   "큰따옴표",
+   "parse"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "파싱 전 문자열을 그대로 출력해 봅니다.",
+   "후행 쉼표나 주석이 없는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Expected property name or",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-json-not-valid",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "is not valid JSON"
+  ],
+  "title": "JSON이 아닌 응답 파싱",
+  "cause": "HTML 오류 페이지나 undefined 문자열 등을 JSON.parse했습니다.",
+  "fix": "상태 코드와 Content-Type을 확인한 뒤 파싱하세요.",
+  "bad": "JSON.parse(\"<!doctype html>\");",
+  "good": "JSON.parse(\"{}\");",
+  "keywords": [
+   "JSON",
+   "HTML 응답",
+   "Unexpected token"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "실패한 응답의 앞부분을 출력합니다.",
+   "API URL과 인증 상태를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not valid JSON",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-json-position",
+  "language": "javascript",
+  "category": "syntax",
+  "name": "SyntaxError",
+  "messages": [
+   "after JSON"
+  ],
+  "title": "JSON 뒤의 불필요한 데이터",
+  "cause": "유효한 값 뒤에 추가 문자가 있습니다(여러 객체 연결 등).",
+  "fix": "줄 단위 JSON이면 줄마다 파싱하세요.",
+  "bad": "JSON.parse(\"{}{}\");",
+  "good": "JSON.parse(\"[{},{}]\");",
+  "keywords": [
+   "NDJSON",
+   "JSON",
+   "non-whitespace"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "파일이 JSON Lines 형식인지 확인합니다.",
+   "문자열을 이어 붙여 만들지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "after JSON",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-stack",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Maximum call stack size exceeded"
+  ],
+  "title": "호출 스택 초과",
+  "cause": "종료 조건 없는 재귀나 상호 호출로 스택이 넘쳤습니다.",
+  "fix": "종료 조건을 두거나 반복문으로 바꾸세요.",
+  "bad": "function f() { f(); }\nf();",
+  "good": "function f(n) { if (n > 0) f(n - 1); }\nf(10);",
+  "keywords": [
+   "재귀",
+   "스택 오버플로",
+   "stack"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "스택 트레이스에서 반복되는 함수를 찾습니다.",
+   "setter나 toString이 자기 자신을 호출하지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Maximum call stack size exceeded",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-array-length",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Invalid array length"
+  ],
+  "title": "잘못된 배열 길이",
+  "cause": "길이가 음수·소수이거나 2^32 이상입니다.",
+  "fix": "길이를 0 이상의 정수로 검증하세요.",
+  "bad": "new Array(-1);",
+  "good": "new Array(0);",
+  "keywords": [
+   "배열 길이",
+   "array length",
+   "범위"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "길이를 계산한 식의 결과를 출력합니다.",
+   "NaN이 섞이지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid array length",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-string-length",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Invalid string length"
+  ],
+  "title": "문자열 최대 길이 초과",
+  "cause": "반복 연결로 엔진의 문자열 한도를 넘었습니다.",
+  "fix": "스트림으로 나눠 처리하세요.",
+  "bad": "\"a\".repeat(2 ** 29);",
+  "good": "\"a\".repeat(1024);",
+  "keywords": [
+   "문자열 길이",
+   "메모리",
+   "string length"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "누적 연결하는 루프를 찾습니다.",
+   "큰 파일은 한 번에 읽지 말고 스트림을 씁니다."
+  ],
+  "verification": {
+   "pattern": "Invalid string length",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-repeat-count",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Invalid count value"
+  ],
+  "title": "repeat 횟수 오류",
+  "cause": "repeat의 횟수가 음수이거나 Infinity입니다.",
+  "fix": "Math.max(0, n)처럼 보정하세요.",
+  "bad": "\"-\".repeat(-1);",
+  "good": "\"-\".repeat(0);",
+  "keywords": [
+   "repeat",
+   "패딩",
+   "count"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "남은 폭 계산(width - length)이 음수가 되는지 확인합니다.",
+   "Infinity가 될 수 있는 나눗셈을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid count value",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-tofixed",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "digits argument must be between 0 and 100"
+  ],
+  "title": "toFixed 자릿수 범위 초과",
+  "cause": "toFixed의 자릿수는 0~100입니다.",
+  "fix": "범위 안의 값으로 제한하세요.",
+  "bad": "(1).toFixed(101);",
+  "good": "(1).toFixed(2);",
+  "keywords": [
+   "toFixed",
+   "자릿수",
+   "반올림"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "자릿수 변수의 출처를 확인합니다.",
+   "음수가 계산되지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "digits argument must be between 0 and 100",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-toprecision",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "toPrecision() argument must be between 1 and 100"
+  ],
+  "title": "toPrecision 인수 범위 초과",
+  "cause": "유효 자릿수는 1~100이어야 합니다.",
+  "fix": "1 이상의 값을 넘기세요.",
+  "bad": "(1).toPrecision(0);",
+  "good": "(1).toPrecision(3);",
+  "keywords": [
+   "toPrecision",
+   "유효숫자",
+   "range"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toPrecision"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "인수가 0이 아닌지 확인합니다.",
+   "기본 표시면 인수를 생략합니다."
+  ],
+  "verification": {
+   "pattern": "toPrecision() argument must be between 1 and 100",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-radix",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "radix argument must be between 2 and 36"
+  ],
+  "title": "진법 범위 초과",
+  "cause": "toString의 radix는 2~36입니다.",
+  "fix": "유효한 진법을 지정하세요.",
+  "bad": "(1).toString(1);",
+  "good": "(1).toString(2);",
+  "keywords": [
+   "진법",
+   "radix",
+   "toString"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toString"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "radix 값의 계산을 확인합니다.",
+   "base64 변환은 Buffer를 사용합니다."
+  ],
+  "verification": {
+   "pattern": "radix argument must be between 2 and 36",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-date",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Invalid time value"
+  ],
+  "title": "잘못된 날짜 직렬화",
+  "cause": "파싱에 실패한 Date에 toISOString을 호출했습니다.",
+  "fix": "getTime()이 NaN인지 먼저 검사하세요.",
+  "bad": "new Date(\"abc\").toISOString();",
+  "good": "new Date(\"2024-01-01\").toISOString();",
+  "keywords": [
+   "날짜",
+   "Invalid Date",
+   "toISOString"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "입력 날짜 문자열 형식을 확인합니다.",
+   "ISO 8601 형식으로 통일합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid time value",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-bigint-nonint",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "cannot be converted to a BigInt because it is not an integer"
+  ],
+  "title": "소수의 BigInt 변환",
+  "cause": "BigInt()는 정수가 아닌 Number를 받지 않습니다.",
+  "fix": "Math.trunc 등으로 정수화하세요.",
+  "bad": "BigInt(1.5);",
+  "good": "BigInt(Math.trunc(1.5));",
+  "keywords": [
+   "BigInt 변환",
+   "소수",
+   "integer"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt/BigInt"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "입력이 정수인지 Number.isInteger로 확인합니다.",
+   "금액 계산은 최소 단위 정수로 저장합니다."
+  ],
+  "verification": {
+   "pattern": "cannot be converted to a BigInt because it is not an integer",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-bigint-zero",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Division by zero"
+  ],
+  "title": "BigInt 0 나누기",
+  "cause": "BigInt는 0으로 나누면 예외가 발생합니다.",
+  "fix": "나누기 전에 0인지 검사하세요.",
+  "bad": "1n / 0n;",
+  "good": "const d = 0n;\nif (d !== 0n) 1n / d;",
+  "keywords": [
+   "BigInt",
+   "0 나누기",
+   "division"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "분모의 출처를 확인합니다.",
+   "빈 집계의 개수가 0인 경우를 처리합니다."
+  ],
+  "verification": {
+   "pattern": "Division by zero",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-language-tag",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Incorrect locale information provided"
+  ],
+  "title": "잘못된 로캘 태그",
+  "cause": "Intl API에 BCP 47 형식이 아닌 로캘을 전달했습니다.",
+  "fix": "ko-KR처럼 하이픈 형식을 쓰세요.",
+  "bad": "new Intl.NumberFormat(\"ko_KR\");",
+  "good": "new Intl.NumberFormat(\"ko-KR\");",
+  "keywords": [
+   "Intl",
+   "로캘",
+   "locale"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "밑줄을 하이픈으로 바꿉니다.",
+   "빈 문자열이 전달되지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Incorrect locale information provided",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-time-zone",
+  "language": "javascript",
+  "category": "range",
+  "name": "RangeError",
+  "messages": [
+   "Invalid time zone specified"
+  ],
+  "title": "잘못된 시간대 이름",
+  "cause": "IANA 시간대 데이터에 없는 이름입니다.",
+  "fix": "Asia/Seoul 같은 IANA 이름을 사용하세요.",
+  "bad": "new Intl.DateTimeFormat(\"en\", { timeZone: \"KST\" });",
+  "good": "new Intl.DateTimeFormat(\"en\", { timeZone: \"Asia/Seoul\" });",
+  "keywords": [
+   "timeZone",
+   "시간대",
+   "IANA"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "약어 대신 지역/도시 이름인지 확인합니다.",
+   "실행 환경의 ICU 지원을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Invalid time zone specified",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-uri-malformed",
+  "language": "javascript",
+  "category": "range",
+  "name": "URIError",
+  "messages": [
+   "URI malformed"
+  ],
+  "title": "잘못된 URI 인코딩",
+  "cause": "%가 뒤따르는 16진수 없이 쓰였거나 짝 없는 서로게이트를 인코딩했습니다.",
+  "fix": "입력을 검증하고 try...catch로 처리하세요.",
+  "bad": "decodeURIComponent(\"%\");",
+  "good": "decodeURIComponent(\"%25\");",
+  "keywords": [
+   "decodeURIComponent",
+   "URL 인코딩",
+   "URIError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/URIError"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "원본에 이스케이프되지 않은 %가 있는지 확인합니다.",
+   "이중 디코딩하지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "URI malformed",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-aggregate",
+  "language": "javascript",
+  "category": "async",
+  "name": "AggregateError",
+  "messages": [
+   "All promises were rejected"
+  ],
+  "title": "Promise.any의 전부 거부",
+  "cause": "Promise.any에 넘긴 모든 Promise가 거부되었습니다.",
+  "fix": "catch에서 error.errors를 확인하고 대체 경로를 두세요.",
+  "bad": "Promise.any([Promise.reject(new Error(\"a\"))]);",
+  "good": "Promise.any([Promise.reject(new Error(\"a\")), Promise.resolve(1)]);",
+  "keywords": [
+   "Promise.any",
+   "AggregateError",
+   "전체 실패"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError",
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "error.errors의 개별 원인을 출력합니다.",
+   "모든 대체 서버가 같은 이유로 실패하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "All promises were rejected",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unhandled-rejection",
+  "language": "javascript",
+  "category": "async",
+  "name": "UnhandledPromiseRejection",
+  "messages": [
+   "which was not handled with .catch()"
+  ],
+  "title": "처리되지 않은 비Error 거부",
+  "cause": "Error가 아닌 값으로 거부된 Promise에 처리기가 없어 Node가 종료합니다.",
+  "fix": "catch를 연결하고 Error 객체로 거부하세요.",
+  "bad": "Promise.reject(\"x\");",
+  "good": "Promise.reject(new Error(\"x\")).catch(() => {});",
+  "keywords": [
+   "unhandled rejection",
+   "catch",
+   "promise"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/process.html#event-unhandledrejection"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "await 없는 async 호출을 찾습니다.",
+   "reject에 Error 인스턴스를 전달하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "which was not handled with .catch()",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-promise-resolver",
+  "language": "javascript",
+  "category": "async",
+  "name": "TypeError",
+  "messages": [
+   "Promise resolver"
+  ],
+  "title": "Promise 생성자 인수 오류",
+  "cause": "new Promise에 실행 함수가 아닌 값을 전달했습니다.",
+  "fix": "(resolve, reject) => {} 함수를 전달하세요.",
+  "bad": "new Promise();",
+  "good": "new Promise((resolve) => resolve());",
+  "keywords": [
+   "Promise 생성자",
+   "executor",
+   "resolver"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "생성자 인수가 함수인지 확인합니다.",
+   "이미 Promise인 값은 다시 감싸지 않습니다."
+  ],
+  "verification": {
+   "pattern": "Promise resolver",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-then-incompatible",
+  "language": "javascript",
+  "category": "async",
+  "name": "TypeError",
+  "messages": [
+   "called on incompatible receiver"
+  ],
+  "title": "메서드의 잘못된 this",
+  "cause": "Promise.then이나 Map.get 등 내장 메서드를 객체에서 떼어내 호출했습니다.",
+  "fix": "원래 객체에서 호출하거나 bind하세요.",
+  "bad": "const get = new Map().get;\nget(\"a\");",
+  "good": "const m = new Map();\nconst get = m.get.bind(m);\nget(\"a\");",
+  "keywords": [
+   "this 바인딩",
+   "incompatible receiver",
+   "콜백"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "메서드를 변수나 콜백으로 전달한 곳을 찾습니다.",
+   "화살표 함수로 감싸 호출합니다."
+  ],
+  "verification": {
+   "pattern": "called on incompatible receiver",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-async-iterable",
+  "language": "javascript",
+  "category": "async",
+  "name": "TypeError",
+  "messages": [
+   "is not async iterable"
+  ],
+  "title": "for await 대상 오류",
+  "cause": "for await...of 대상이 (비동기) 이터러블이 아닙니다.",
+  "fix": "배열이나 비동기 이터러블을 전달하세요.",
+  "bad": "(async () => { for await (const x of 1) {} })();",
+  "good": "(async () => { for await (const x of [1]) {} })();",
+  "keywords": [
+   "for await",
+   "비동기 반복",
+   "async iterable"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대상 값을 만든 함수의 반환형을 확인합니다.",
+   "Promise 배열이 필요한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not async iterable",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-tla-unsettled",
+  "language": "javascript",
+  "category": "async",
+  "name": "Warning",
+  "messages": [
+   "Detected unsettled top-level await"
+  ],
+  "title": "끝나지 않는 최상위 await",
+  "cause": "최상위 await가 기다리는 Promise가 영원히 settle되지 않아 Node가 종료합니다.",
+  "fix": "resolve/reject가 반드시 호출되도록 하세요.",
+  "bad": "await new Promise(() => {});",
+  "good": "await new Promise((resolve) => setTimeout(resolve, 1));",
+  "keywords": [
+   "top-level await",
+   "unsettled",
+   "교착"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/esm.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Promise의 모든 분기에서 resolve/reject되는지 확인합니다.",
+   "이벤트가 실제로 발생하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Detected unsettled top-level await",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-module-not-found",
+  "language": "javascript",
+  "category": "module",
+  "name": "MODULE_NOT_FOUND",
+  "messages": [
+   "Cannot find module"
+  ],
+  "title": "CommonJS 모듈을 찾지 못함",
+  "cause": "패키지 미설치, 상대 경로 오류, 대소문자 불일치가 원인입니다.",
+  "fix": "패키지를 설치하거나 경로를 ./로 시작해 바로잡으세요.",
+  "bad": "require(\"no-such-package-xyz\");",
+  "good": "require(\"node:fs\");",
+  "keywords": [
+   "require",
+   "모듈 없음",
+   "npm install"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/modules.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "에러의 Require stack으로 호출 파일을 확인합니다.",
+   "package.json 의존성과 node_modules를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot find module",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-esm-not-found",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_MODULE_NOT_FOUND",
+  "messages": [
+   "Cannot find package"
+  ],
+  "title": "ESM 패키지를 찾지 못함",
+  "cause": "설치되지 않은 패키지를 import했습니다.",
+  "fix": "npm install로 설치하세요.",
+  "bad": "import \"no-such-package-xyz\";",
+  "good": "import \"node:fs\";",
+  "keywords": [
+   "import",
+   "패키지 없음",
+   "ERR_MODULE_NOT_FOUND"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_module_not_found"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "dependencies에 패키지가 있는지 확인합니다.",
+   "워크스페이스 루트에서 설치했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Cannot find package",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-no-export",
+  "language": "javascript",
+  "category": "module",
+  "name": "SyntaxError",
+  "messages": [
+   "does not provide an export named"
+  ],
+  "title": "존재하지 않는 이름 import",
+  "cause": "모듈이 해당 named export를 제공하지 않습니다.",
+  "fix": "export 이름을 맞추거나 default import를 사용하세요.",
+  "bad": "import { nope } from \"node:fs\";",
+  "good": "import { readFile } from \"node:fs\";",
+  "keywords": [
+   "named export",
+   "import 이름",
+   "provide"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/esm.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대상 모듈의 export 목록을 확인합니다.",
+   "CommonJS 패키지면 default import 후 구조 분해합니다."
+  ],
+  "verification": {
+   "pattern": "does not provide an export named",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unsupported-dir",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_UNSUPPORTED_DIR_IMPORT",
+  "messages": [
+   "Directory import"
+  ],
+  "title": "ESM 디렉터리 import",
+  "cause": "ESM은 디렉터리의 index.js를 자동으로 찾지 않습니다.",
+  "fix": "파일 경로를 확장자까지 적으세요.",
+  "bad": "import \"/\";",
+  "good": "import \"node:path\";",
+  "keywords": [
+   "디렉터리 import",
+   "index.js",
+   "ESM"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unsupported_dir_import"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "import 경로가 폴더인지 확인합니다.",
+   "패키지라면 exports 필드를 정의합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_UNSUPPORTED_DIR_IMPORT",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unsupported-scheme",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_UNSUPPORTED_ESM_URL_SCHEME",
+  "messages": [
+   "Only URLs with a scheme in"
+  ],
+  "title": "지원하지 않는 import URL 스킴",
+  "cause": "Node의 기본 로더는 https: 같은 URL을 import하지 않습니다.",
+  "fix": "패키지로 설치하거나 file: URL을 사용하세요.",
+  "bad": "import \"https://example.com/a.js\";",
+  "good": "import \"data:text/javascript,export default 1\";",
+  "keywords": [
+   "URL import",
+   "https",
+   "ESM loader"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unsupported_esm_url_scheme"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "윈도우 절대 경로는 pathToFileURL로 변환합니다.",
+   "CDN import를 npm 의존성으로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "Only URLs with a scheme in",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unknown-ext",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_UNKNOWN_FILE_EXTENSION",
+  "messages": [
+   "Unknown file extension"
+  ],
+  "title": "알 수 없는 확장자 import",
+  "cause": "ESM 로더가 처리할 수 없는 확장자(.css, .txt 등)를 import했습니다.",
+  "fix": "fs로 읽거나 번들러/로더를 사용하세요.",
+  "bad": "import fs from \"node:fs\";\nimport { pathToFileURL } from \"node:url\";\nfs.writeFileSync(\"a.xyz\", \"\");\nawait import(pathToFileURL(\"a.xyz\"));",
+  "good": "import fs from \"node:fs\";\nfs.writeFileSync(\"a.xyz\", \"\");\nfs.readFileSync(\"a.xyz\", \"utf8\");",
+  "keywords": [
+   "확장자",
+   "loader",
+   "extension"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unknown_file_extension"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "import 대상이 JS가 아닌지 확인합니다.",
+   "테스트 환경의 asset mock 설정을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Unknown file extension",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-import-attr",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_IMPORT_ATTRIBUTE_MISSING",
+  "messages": [
+   "needs an import attribute of"
+  ],
+  "title": "JSON import 속성 누락",
+  "cause": "ESM에서 JSON을 import할 때 with { type: \"json\" }이 필요합니다.",
+  "fix": "import 속성을 추가하세요.",
+  "bad": "import d from \"data:application/json,{}\";",
+  "good": "import d from \"data:application/json,{}\" with { type: \"json\" };",
+  "keywords": [
+   "JSON import",
+   "import attribute",
+   "with type"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_import_attribute_missing"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "JSON import 문에 with 절이 있는지 확인합니다.",
+   "Node 버전의 import attributes 지원을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "needs an import attribute of",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-builtin-unknown",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_UNKNOWN_BUILTIN_MODULE",
+  "messages": [
+   "No such built-in module"
+  ],
+  "title": "존재하지 않는 내장 모듈",
+  "cause": "node: 접두사 뒤 이름이 내장 모듈이 아니거나 현재 버전에 없습니다.",
+  "fix": "이름과 Node 버전을 확인하세요.",
+  "bad": "import \"node:nothing\";",
+  "good": "import \"node:os\";",
+  "keywords": [
+   "node: 접두사",
+   "내장 모듈",
+   "builtin"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unknown_builtin_module"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "module.builtinModules로 목록을 확인합니다.",
+   "해당 모듈이 추가된 Node 버전을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "No such built-in module",
+   "mode": "node-esm",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-pkg-exports",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  "messages": [
+   "is not defined by \"exports\""
+  ],
+  "title": "exports에 없는 하위 경로",
+  "cause": "패키지의 exports 필드가 해당 subpath를 공개하지 않습니다.",
+  "fix": "공개된 진입점을 import하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.mkdirSync(\"node_modules/p\", { recursive: true });\nfs.writeFileSync(\"node_modules/p/package.json\", JSON.stringify({ name: \"p\", exports: { \".\": \"./i.js\" } }));\nrequire(\"p/x\");",
+  "good": "const fs = require(\"fs\");\nfs.mkdirSync(\"node_modules/p\", { recursive: true });\nfs.writeFileSync(\"node_modules/p/package.json\", JSON.stringify({ name: \"p\", exports: { \".\": \"./i.js\" } }));\nfs.writeFileSync(\"node_modules/p/i.js\", \"\");\nrequire(\"p\");",
+  "keywords": [
+   "exports 필드",
+   "subpath",
+   "패키지 경로"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_package_path_not_exported",
+   "https://nodejs.org/docs/latest-v22.x/api/packages.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "패키지 package.json의 exports 목록을 확인합니다.",
+   "업그레이드로 내부 경로가 막혔는지 변경 내역을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not defined by \"exports\"",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-require-esm-tla",
+  "language": "javascript",
+  "category": "module",
+  "name": "ERR_REQUIRE_ASYNC_MODULE",
+  "messages": [
+   "require() cannot be used on an ESM graph with top-level await"
+  ],
+  "title": "최상위 await 모듈의 require",
+  "cause": "require(esm)은 최상위 await가 있는 모듈 그래프를 불러올 수 없습니다.",
+  "fix": "동적 import()를 사용하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.writeFileSync(\"m.mjs\", \"await 1;\");\nrequire(\"./m.mjs\");",
+  "good": "const fs = require(\"fs\");\nfs.writeFileSync(\"m.mjs\", \"await 1;\");\nimport(\"./m.mjs\");",
+  "keywords": [
+   "require ESM",
+   "top-level await",
+   "동적 import"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_require_async_module"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대상 모듈과 의존 모듈의 최상위 await를 확인합니다.",
+   "Node 버전별 require(esm) 동작을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_REQUIRE_ASYNC_MODULE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-abort",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException AbortError",
+  "messages": [
+   "This operation was aborted"
+  ],
+  "title": "작업 중단(AbortError)",
+  "cause": "AbortController가 abort된 신호를 사용했습니다.",
+  "fix": "의도한 취소라면 err.name이 AbortError인지 확인해 처리하세요.",
+  "bad": "const c = new AbortController();\nc.abort();\nc.signal.throwIfAborted();",
+  "good": "const c = new AbortController();\nc.signal.throwIfAborted();",
+  "keywords": [
+   "AbortController",
+   "취소",
+   "AbortError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/throwIfAborted",
+   "https://webidl.spec.whatwg.org/#idl-DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "abort를 호출한 위치를 확인합니다.",
+   "재시도 시 새 AbortController를 만드는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "This operation was aborted",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-timeout",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException TimeoutError",
+  "messages": [
+   "The operation was aborted due to timeout"
+  ],
+  "title": "시간 초과 중단",
+  "cause": "AbortSignal.timeout의 제한 시간이 지났습니다.",
+  "fix": "제한 시간을 늘리거나 재시도 정책을 두세요.",
+  "bad": "const s = AbortSignal.timeout(1);\nsetTimeout(() => s.throwIfAborted(), 20);",
+  "good": "const s = AbortSignal.timeout(10000);\ns.throwIfAborted();",
+  "keywords": [
+   "타임아웃",
+   "AbortSignal",
+   "timeout"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static",
+   "https://webidl.spec.whatwg.org/#idl-DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "실제 응답 시간을 측정합니다.",
+   "서버 지연과 클라이언트 제한 중 원인을 구분합니다."
+  ],
+  "verification": {
+   "pattern": "The operation was aborted due to timeout",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-clone",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException DataCloneError",
+  "messages": [
+   "could not be cloned"
+  ],
+  "title": "복제할 수 없는 값(DataCloneError)",
+  "cause": "structuredClone이나 postMessage에 함수·Symbol 등을 전달했습니다.",
+  "fix": "복제 가능한 데이터만 전달하세요.",
+  "bad": "structuredClone({ f() {} });",
+  "good": "structuredClone({ a: 1 });",
+  "keywords": [
+   "structuredClone",
+   "postMessage",
+   "DataCloneError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
+   "https://webidl.spec.whatwg.org/#idl-DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "객체 안의 함수 속성을 찾습니다.",
+   "클래스 인스턴스는 평범한 데이터로 변환합니다."
+  ],
+  "verification": {
+   "pattern": "could not be cloned",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-char",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException InvalidCharacterError",
+  "messages": [
+   "Invalid character"
+  ],
+  "title": "잘못된 문자(atob/btoa)",
+  "cause": "atob에 base64가 아닌 문자가 있거나 btoa에 Latin1 밖 문자를 넣었습니다.",
+  "fix": "Node에서는 Buffer를, 브라우저에서는 TextEncoder를 거쳐 인코딩하세요.",
+  "bad": "btoa(\"한글\");",
+  "good": "Buffer.from(\"한글\").toString(\"base64\");",
+  "keywords": [
+   "base64",
+   "btoa",
+   "InvalidCharacterError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa",
+   "https://webidl.spec.whatwg.org/#idl-DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "입력에 한글 등 비Latin1 문자가 있는지 확인합니다.",
+   "base64url 문자(-, _)를 표준 형식으로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "Invalid character",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-event-dispatching",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException InvalidStateError",
+  "messages": [
+   "is already being dispatched"
+  ],
+  "title": "디스패치 중 이벤트 재전송",
+  "cause": "처리 중인 이벤트 객체를 다시 dispatchEvent했습니다.",
+  "fix": "새 Event 객체를 만들어 전달하세요.",
+  "bad": "const t = new EventTarget();\nlet n = 0;\nt.addEventListener(\"x\", (e) => { try { t.dispatchEvent(e); } catch (err) { console.error(err.message); process.exitCode = 1; } });\nt.dispatchEvent(new Event(\"x\"));",
+  "good": "const t = new EventTarget();\nt.dispatchEvent(new Event(\"x\"));",
+  "keywords": [
+   "EventTarget",
+   "dispatchEvent",
+   "InvalidStateError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent",
+   "https://webidl.spec.whatwg.org/#idl-DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "핸들러에서 같은 event를 재전송하는지 확인합니다.",
+   "전달 시 new Event(type)으로 복제합니다."
+  ],
+  "verification": {
+   "pattern": "is already being dispatched",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-quota",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException QuotaExceededError",
+  "messages": [
+   "QuotaExceededError"
+  ],
+  "title": "저장 용량 초과",
+  "cause": "localStorage나 IndexedDB의 할당량을 넘었습니다.",
+  "fix": "오래된 데이터를 지우고 저장 실패를 처리하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "localStorage",
+   "용량",
+   "quota"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "저장하는 데이터 크기를 확인합니다.",
+   "사생활 보호 모드의 제한을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "QuotaExceededError",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-not-allowed",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException NotAllowedError",
+  "messages": [
+   "NotAllowedError"
+  ],
+  "title": "권한 또는 사용자 동작 필요",
+  "cause": "자동 재생·클립보드 등이 사용자 제스처나 권한 없이 호출되었습니다.",
+  "fix": "클릭 핸들러 안에서 호출하고 권한을 요청하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "자동 재생",
+   "권한",
+   "NotAllowedError"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "호출이 사용자 클릭 안에서 일어나는지 확인합니다.",
+   "브라우저 사이트 권한 설정을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "NotAllowedError",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-security",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException SecurityError",
+  "messages": [
+   "SecurityError"
+  ],
+  "title": "보안 정책 차단",
+  "cause": "교차 출처 접근이나 안전하지 않은 컨텍스트에서 제한된 API를 썼습니다.",
+  "fix": "동일 출처나 HTTPS 환경에서 호출하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "동일 출처",
+   "CORS",
+   "SecurityError"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/DOMException"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "페이지와 대상의 출처를 비교합니다.",
+   "HTTPS 보안 컨텍스트인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "SecurityError",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-hierarchy",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException HierarchyRequestError",
+  "messages": [
+   "HierarchyRequestError"
+  ],
+  "title": "잘못된 DOM 삽입 위치",
+  "cause": "노드를 자신의 하위에 넣는 등 트리 규칙에 어긋납니다.",
+  "fix": "삽입 대상과 부모 관계를 확인하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "appendChild",
+   "DOM 트리",
+   "hierarchy"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "삽입 노드가 부모의 조상인지 확인합니다.",
+   "Document에 요소를 두 개 넣지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "HierarchyRequestError",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-not-found",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException NotFoundError",
+  "messages": [
+   "The node to be removed is not a child of this node"
+  ],
+  "title": "자식이 아닌 노드 제거",
+  "cause": "removeChild 대상이 해당 부모의 자식이 아닙니다.",
+  "fix": "node.remove()를 쓰거나 parentNode를 확인하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "removeChild",
+   "NotFoundError",
+   "DOM"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "이미 제거된 노드를 다시 제거하는지 확인합니다.",
+   "프레임워크와 직접 DOM 조작이 충돌하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "The node to be removed is not a child of this node",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-bad-selector",
+  "language": "javascript",
+  "category": "dom",
+  "name": "DOMException SyntaxError",
+  "messages": [
+   "is not a valid selector"
+  ],
+  "title": "잘못된 CSS 선택자 전달",
+  "cause": "querySelector에 문법에 맞지 않는 선택자를 넘겼습니다.",
+  "fix": "CSS.escape로 동적 값을 이스케이프하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "querySelector",
+   "선택자",
+   "CSS.escape"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "숫자로 시작하는 ID를 직접 선택하는지 확인합니다.",
+   "동적 문자열의 특수문자를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not a valid selector",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "브라우저 전용 API라 Node에서 실행하지 않았습니다. 메시지는 브라우저별로 다를 수 있습니다."
+  }
+ },
+ {
+  "id": "js-arg-type",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_ARG_TYPE",
+  "messages": [
+   "argument must be of type"
+  ],
+  "title": "Node API 인수 타입 오류",
+  "cause": "Node 내장 함수에 기대와 다른 타입을 전달했습니다.",
+  "fix": "메시지의 기대 타입에 맞게 값을 변환하세요.",
+  "bad": "require(\"path\").join(\"a\", undefined);",
+  "good": "require(\"path\").join(\"a\", \"b\");",
+  "keywords": [
+   "인수 타입",
+   "ERR_INVALID_ARG_TYPE",
+   "path"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_arg_type"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Received 뒤의 실제 값을 확인합니다.",
+   "환경 변수가 설정되지 않아 undefined인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_ARG_TYPE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-arg-value",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_ARG_VALUE",
+  "messages": [
+   "is invalid. Received"
+  ],
+  "title": "Node API 인수 값 오류",
+  "cause": "타입은 맞지만 허용되지 않는 값입니다.",
+  "fix": "API 문서의 허용 값을 사용하세요.",
+  "bad": "require(\"fs\").readFileSync(\"a\\u0000\");",
+  "good": "require(\"fs\").existsSync(\"a\");",
+  "keywords": [
+   "인수 값",
+   "null byte",
+   "invalid value"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_arg_value"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "경로에 NUL 문자가 섞였는지 확인합니다.",
+   "옵션 객체의 허용 값을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_ARG_VALUE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-out-of-range",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_OUT_OF_RANGE",
+  "messages": [
+   "It must be >="
+  ],
+  "title": "값이 허용 범위를 벗어남",
+  "cause": "Buffer 오프셋 등 숫자 인수가 범위 밖입니다.",
+  "fix": "길이를 확인한 뒤 접근하세요.",
+  "bad": "Buffer.alloc(4).readUInt8(10);",
+  "good": "Buffer.alloc(4).readUInt8(3);",
+  "keywords": [
+   "범위",
+   "Buffer",
+   "offset"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_out_of_range"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "버퍼 길이와 오프셋을 비교합니다.",
+   "수신 데이터가 예상보다 짧은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_OUT_OF_RANGE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-buffer-bounds",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_BUFFER_OUT_OF_BOUNDS",
+  "messages": [
+   "Attempt to access memory outside buffer bounds"
+  ],
+  "title": "Buffer 경계 밖 접근",
+  "cause": "버퍼에서 요청한 범위가 실제 크기를 넘습니다.",
+  "fix": "offset과 length를 버퍼 크기 안으로 제한하세요.",
+  "bad": "Buffer.alloc(1).readUInt32LE(0);",
+  "good": "Buffer.alloc(4).readUInt32LE(0);",
+  "keywords": [
+   "Buffer 경계",
+   "바이너리",
+   "bounds"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_buffer_out_of_bounds"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "읽는 바이트 수와 남은 길이를 확인합니다.",
+   "패킷 분할 수신을 고려합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_BUFFER_OUT_OF_BOUNDS",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unknown-encoding",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_UNKNOWN_ENCODING",
+  "messages": [
+   "Unknown encoding"
+  ],
+  "title": "지원하지 않는 인코딩",
+  "cause": "Buffer가 지원하지 않는 인코딩 이름입니다.",
+  "fix": "utf8, base64, hex 등을 쓰거나 TextDecoder를 사용하세요.",
+  "bad": "Buffer.from(\"a\", \"euc-kr\");",
+  "good": "Buffer.from(\"a\", \"utf8\");",
+  "keywords": [
+   "인코딩",
+   "euc-kr",
+   "Buffer"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unknown_encoding"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "인코딩 이름 철자를 확인합니다.",
+   "레거시 문자셋은 TextDecoder 지원을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_UNKNOWN_ENCODING",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-assertion",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_ASSERTION",
+  "messages": [
+   "Expected values to be strictly equal"
+  ],
+  "title": "assert 검증 실패",
+  "cause": "assert.strictEqual의 두 값이 다릅니다.",
+  "fix": "기대값 또는 구현을 바로잡으세요.",
+  "bad": "require(\"assert\").strictEqual(1, 2);",
+  "good": "require(\"assert\").strictEqual(1, 1);",
+  "keywords": [
+   "assert",
+   "테스트 실패",
+   "AssertionError"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_assertion"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "actual과 expected의 타입까지 비교합니다.",
+   "객체는 deepStrictEqual을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_ASSERTION",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-deep-equal",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_ASSERTION",
+  "messages": [
+   "Expected values to be strictly deep-equal"
+  ],
+  "title": "깊은 비교 실패",
+  "cause": "deepStrictEqual에서 구조나 타입이 다른 객체를 비교했습니다.",
+  "fix": "diff를 보고 값이나 기대 객체를 고치세요.",
+  "bad": "require(\"assert\").deepStrictEqual({ a: 1 }, { a: \"1\" });",
+  "good": "require(\"assert\").deepStrictEqual({ a: 1 }, { a: 1 });",
+  "keywords": [
+   "deepStrictEqual",
+   "객체 비교",
+   "assert"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_assertion"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "diff의 +/- 줄에서 다른 속성을 찾습니다.",
+   "프로토타입 차이가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_ASSERTION",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-unhandled-error-event",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_UNHANDLED_ERROR",
+  "messages": [
+   "Unhandled error. ("
+  ],
+  "title": "처리기 없는 error 이벤트",
+  "cause": "EventEmitter가 Error가 아닌 값으로 error를 발생시켰는데 리스너가 없습니다.",
+  "fix": "on(\"error\", ...) 리스너를 등록하세요.",
+  "bad": "const E = require(\"events\");\nnew E().emit(\"error\", \"boom\");",
+  "good": "const E = require(\"events\");\nconst e = new E();\ne.on(\"error\", () => {});\ne.emit(\"error\", \"boom\");",
+  "keywords": [
+   "EventEmitter",
+   "error 이벤트",
+   "listener"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_unhandled_error"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "emit하는 객체에 error 리스너가 있는지 확인합니다.",
+   "스트림마다 error 처리를 등록합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_UNHANDLED_ERROR",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-headers-sent",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_HTTP_HEADERS_SENT",
+  "messages": [
+   "after they are sent to the client"
+  ],
+  "title": "응답 전송 후 헤더 설정",
+  "cause": "이미 응답을 보낸 뒤 setHeader나 res.send를 다시 호출했습니다.",
+  "fix": "응답 분기에서 return해 한 번만 보내세요.",
+  "bad": "const http = require(\"http\");\nconst s = http.createServer((q, r) => { r.end(\"a\"); r.setHeader(\"x\", \"1\"); });\ns.listen(0, () => { http.get({ port: s.address().port }, (x) => x.resume()); });",
+  "good": "const http = require(\"http\");\nconst s = http.createServer((q, r) => { r.setHeader(\"x\", \"1\"); r.end(\"a\"); });\ns.listen(0, () => { http.get({ port: s.address().port }, (x) => { x.resume(); x.on(\"end\", () => process.exit(0)); }); });",
+  "keywords": [
+   "HTTP 헤더",
+   "중복 응답",
+   "Express"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_http_headers_sent"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "응답 호출이 여러 분기에서 실행되는지 확인합니다.",
+   "비동기 콜백이 두 번 호출되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_HTTP_HEADERS_SENT",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-server-running",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_SERVER_ALREADY_LISTEN",
+  "messages": [
+   "Listen method has been called more than once"
+  ],
+  "title": "listen 중복 호출",
+  "cause": "같은 서버 객체에 listen을 두 번 호출했습니다.",
+  "fix": "한 번만 호출하거나 close 후 다시 여세요.",
+  "bad": "const s = require(\"net\").createServer();\ns.listen(0);\ns.listen(0);",
+  "good": "const s = require(\"net\").createServer();\ns.listen(0, () => s.close());",
+  "keywords": [
+   "listen",
+   "서버",
+   "중복 호출"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_server_already_listen"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "listen 호출 위치를 검색합니다.",
+   "핫 리로드 코드가 같은 서버를 재사용하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_SERVER_ALREADY_LISTEN",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-server-not-running",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_SERVER_NOT_RUNNING",
+  "messages": [
+   "Server is not running"
+  ],
+  "title": "실행 중이 아닌 서버 close",
+  "cause": "listen하지 않았거나 이미 닫은 서버를 닫았습니다.",
+  "fix": "server.listening을 확인한 뒤 close하세요.",
+  "bad": "require(\"net\").createServer().close((e) => { if (e) throw e; });",
+  "good": "const s = require(\"net\").createServer();\ns.listen(0, () => s.close((e) => { if (e) throw e; }));",
+  "keywords": [
+   "server close",
+   "listening",
+   "종료"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_server_not_running"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "종료 핸들러가 두 번 실행되는지 확인합니다.",
+   "listen 성공 전에 close하지 않는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_SERVER_NOT_RUNNING",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-socket-bad-port",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_SOCKET_BAD_PORT",
+  "messages": [
+   "should be >= 0 and < 65536"
+  ],
+  "title": "잘못된 포트 번호",
+  "cause": "포트가 0~65535 밖이거나 숫자가 아닙니다.",
+  "fix": "Number로 변환하고 범위를 검사하세요.",
+  "bad": "require(\"net\").createServer().listen(70000);",
+  "good": "const s = require(\"net\").createServer();\ns.listen(0, () => s.close());",
+  "keywords": [
+   "포트",
+   "PORT 환경 변수",
+   "bad port"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_socket_bad_port"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "PORT 환경 변수 값을 확인합니다.",
+   "문자열에 공백이 섞였는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_SOCKET_BAD_PORT",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-stream-after-end",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_STREAM_WRITE_AFTER_END",
+  "messages": [
+   "write after end"
+  ],
+  "title": "종료된 스트림에 쓰기",
+  "cause": "end()를 호출한 writable에 write했습니다.",
+  "fix": "모든 쓰기 뒤에 end를 호출하세요.",
+  "bad": "const { PassThrough } = require(\"stream\");\nconst s = new PassThrough();\ns.end();\ns.write(\"a\");",
+  "good": "const { PassThrough } = require(\"stream\");\nconst s = new PassThrough();\ns.write(\"a\");\ns.end();",
+  "keywords": [
+   "stream",
+   "write after end",
+   "스트림"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_stream_write_after_end"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "비동기 콜백이 end 이후에도 쓰는지 확인합니다.",
+   "writableEnded를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_STREAM_WRITE_AFTER_END",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-stream-destroyed",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_STREAM_DESTROYED",
+  "messages": [
+   "after a stream was destroyed"
+  ],
+  "title": "파기된 스트림 사용",
+  "cause": "destroy된 스트림에 write했습니다.",
+  "fix": "destroyed 상태를 확인하고 새 스트림을 만드세요.",
+  "bad": "const { PassThrough } = require(\"stream\");\nconst s = new PassThrough();\ns.destroy();\ns.write(\"a\", (e) => { if (e) throw e; });",
+  "good": "const { PassThrough } = require(\"stream\");\nconst s = new PassThrough();\ns.write(\"a\", (e) => { if (e) throw e; });",
+  "keywords": [
+   "stream destroyed",
+   "연결 종료",
+   "write"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_stream_destroyed"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "먼저 발생한 error나 close 이벤트를 확인합니다.",
+   "s.destroyed를 검사합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_STREAM_DESTROYED",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-stream-premature",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_STREAM_PREMATURE_CLOSE",
+  "messages": [
+   "Premature close"
+  ],
+  "title": "스트림 조기 종료",
+  "cause": "pipeline 중 스트림이 완료 전에 닫혔습니다.",
+  "fix": "원인 스트림의 error를 처리하고 끝까지 소비하세요.",
+  "bad": "const { PassThrough, finished } = require(\"stream\");\nconst s = new PassThrough();\nfinished(s, (e) => { if (e) throw e; });\ns.destroy();",
+  "good": "const { PassThrough, finished } = require(\"stream\");\nconst s = new PassThrough();\nfinished(s, (e) => { if (e) throw e; });\ns.resume();\ns.end();",
+  "keywords": [
+   "pipeline",
+   "Premature close",
+   "스트림"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_stream_premature_close"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "클라이언트가 연결을 먼저 끊었는지 확인합니다.",
+   "파일 스트림의 선행 오류를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_STREAM_PREMATURE_CLOSE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-child-stdio-max",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_CHILD_PROCESS_STDIO_MAXBUFFER",
+  "messages": [
+   "maxBuffer length exceeded"
+  ],
+  "title": "자식 프로세스 출력 초과",
+  "cause": "exec 출력이 maxBuffer를 넘었습니다.",
+  "fix": "maxBuffer를 늘리거나 spawn으로 스트리밍하세요.",
+  "bad": "require(\"child_process\").exec(\"node -p \\\"'a'.repeat(100)\\\"\", { maxBuffer: 10 }, (e) => { if (e) throw e; });",
+  "good": "require(\"child_process\").exec(\"node -p 1\", (e) => { if (e) throw e; });",
+  "keywords": [
+   "maxBuffer",
+   "exec",
+   "child_process"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_child_process_stdio_maxbuffer"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "출력 크기를 확인합니다.",
+   "로그가 많은 명령은 spawn을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_CHILD_PROCESS_STDIO_MAXBUFFER",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-ipc-closed",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_IPC_CHANNEL_CLOSED",
+  "messages": [
+   "Channel closed"
+  ],
+  "title": "닫힌 IPC 채널에 전송",
+  "cause": "disconnect 이후 child.send를 호출했습니다.",
+  "fix": "child.connected를 확인한 뒤 보내세요.",
+  "bad": "const c = require(\"child_process\").fork(\"-e\", [], { execArgv: [\"-e\", \"\"] });\nc.disconnect();\nc.send(\"a\");",
+  "good": "const c = require(\"child_process\").spawn(process.execPath, [\"-e\", \"\"], { stdio: [\"ignore\", \"ignore\", \"ignore\", \"ipc\"] });\nif (c.connected) c.send(\"a\", () => {});",
+  "keywords": [
+   "IPC",
+   "fork",
+   "send"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_ipc_channel_closed"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "자식 프로세스 종료 시점을 확인합니다.",
+   "disconnect 이벤트 이후 전송을 중단합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_IPC_CHANNEL_CLOSED",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-worker-path",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_WORKER_PATH",
+  "messages": [
+   "The worker script or module filename must be an absolute path"
+  ],
+  "title": "Worker 경로 오류",
+  "cause": "Worker 파일 경로가 절대 경로나 ./ 형식이 아닙니다.",
+  "fix": "path.join(__dirname, ...)이나 file URL을 사용하세요.",
+  "bad": "const { Worker } = require(\"worker_threads\");\nnew Worker(\"w.js\");",
+  "good": "const { Worker } = require(\"worker_threads\");\nnew Worker(\"\", { eval: true });",
+  "keywords": [
+   "worker_threads",
+   "Worker",
+   "절대 경로"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_worker_path"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "현재 작업 디렉터리 의존 여부를 확인합니다.",
+   "빌드 후 워커 파일 위치를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_WORKER_PATH",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-invalid-url",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_URL",
+  "messages": [
+   "Invalid URL"
+  ],
+  "title": "잘못된 URL",
+  "cause": "new URL에 절대 URL이 아닌 문자열을 base 없이 전달했습니다.",
+  "fix": "base URL을 두 번째 인수로 주세요.",
+  "bad": "new URL(\"/api\");",
+  "good": "new URL(\"/api\", \"http://localhost\");",
+  "keywords": [
+   "URL 파싱",
+   "base",
+   "Invalid URL"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_url"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "input 속성에 표시된 값을 확인합니다.",
+   "환경 변수의 프로토콜 누락을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_URL",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-url-scheme",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_URL_SCHEME",
+  "messages": [
+   "The URL must be of scheme file"
+  ],
+  "title": "file 스킴이 아닌 URL",
+  "cause": "파일 API에 http 등의 URL 객체를 전달했습니다.",
+  "fix": "file: URL 또는 경로 문자열을 사용하세요.",
+  "bad": "require(\"fs\").readFileSync(new URL(\"http://a\"));",
+  "good": "require(\"url\").fileURLToPath(\"file:///tmp\");",
+  "keywords": [
+   "file URL",
+   "fileURLToPath",
+   "scheme"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_url_scheme"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "URL 객체의 protocol을 확인합니다.",
+   "원격 자원은 fetch로 가져옵니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_URL_SCHEME",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-protocol",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_PROTOCOL",
+  "messages": [
+   "Protocol \"https:\" not supported"
+  ],
+  "title": "http 모듈에 다른 프로토콜",
+  "cause": "http.get에 https URL을 전달했습니다.",
+  "fix": "https 모듈이나 fetch를 사용하세요.",
+  "bad": "require(\"http\").get(\"https://example.com\");",
+  "good": "require(\"https\").globalAgent;",
+  "keywords": [
+   "http https",
+   "protocol",
+   "요청"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_protocol"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "URL 프로토콜에 맞는 모듈인지 확인합니다.",
+   "리다이렉트 대상이 https인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_PROTOCOL",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-header-token",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_HTTP_TOKEN",
+  "messages": [
+   "Header name must be a valid HTTP token"
+  ],
+  "title": "잘못된 헤더 이름",
+  "cause": "헤더 이름에 공백이나 콜론 등이 있습니다.",
+  "fix": "RFC 토큰 문자만 사용하세요.",
+  "bad": "require(\"http\").validateHeaderName(\"a b\");",
+  "good": "require(\"http\").validateHeaderName(\"x-a\");",
+  "keywords": [
+   "헤더 이름",
+   "HTTP token",
+   "header"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_http_token"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "이름에 콜론이나 공백이 포함되었는지 확인합니다.",
+   "이름과 값을 뒤바꾸지 않았는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_HTTP_TOKEN",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-header-char",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_INVALID_CHAR",
+  "messages": [
+   "Invalid character in header content"
+  ],
+  "title": "헤더 값의 허용되지 않는 문자",
+  "cause": "헤더 값에 개행이나 비Latin1 문자가 있습니다.",
+  "fix": "encodeURIComponent로 인코딩하세요.",
+  "bad": "require(\"http\").validateHeaderValue(\"x\", \"한글\");",
+  "good": "require(\"http\").validateHeaderValue(\"x\", encodeURIComponent(\"한글\"));",
+  "keywords": [
+   "헤더 인코딩",
+   "한글 파일명",
+   "header"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_invalid_char"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Content-Disposition의 파일명을 확인합니다.",
+   "토큰 끝의 개행을 trim합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_INVALID_CHAR",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-header-value",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_HTTP_INVALID_HEADER_VALUE",
+  "messages": [
+   "Invalid value \"undefined\" for header"
+  ],
+  "title": "헤더 값이 undefined",
+  "cause": "setHeader에 undefined를 전달했습니다.",
+  "fix": "값이 있을 때만 헤더를 설정하세요.",
+  "bad": "require(\"http\").validateHeaderValue(\"x\", undefined);",
+  "good": "require(\"http\").validateHeaderValue(\"x\", \"1\");",
+  "keywords": [
+   "헤더 undefined",
+   "setHeader",
+   "인증 토큰"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_http_invalid_header_value"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "값을 읽은 변수의 정의를 확인합니다.",
+   "조건부로 헤더를 추가합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_HTTP_INVALID_HEADER_VALUE",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-crypto-digest",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_CRYPTO_INVALID_DIGEST",
+  "messages": [
+   "Invalid digest"
+  ],
+  "title": "지원하지 않는 해시 알고리즘",
+  "cause": "pbkdf2 등에 알 수 없는 digest 이름을 전달했습니다.",
+  "fix": "crypto.getHashes()의 이름을 사용하세요.",
+  "bad": "require(\"crypto\").pbkdf2Sync(\"a\", \"b\", 1, 8, \"sha999\");",
+  "good": "require(\"crypto\").pbkdf2Sync(\"a\", \"b\", 1, 8, \"sha256\");",
+  "keywords": [
+   "crypto",
+   "digest",
+   "해시"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_crypto_invalid_digest"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "crypto.getHashes()로 지원 목록을 확인합니다.",
+   "OpenSSL 3에서 제외된 알고리즘인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_CRYPTO_INVALID_DIGEST",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-crypto-timing",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH",
+  "messages": [
+   "Input buffers must have the same byte length"
+  ],
+  "title": "timingSafeEqual 길이 불일치",
+  "cause": "비교할 두 버퍼 길이가 다릅니다.",
+  "fix": "길이를 먼저 비교하거나 해시 후 비교하세요.",
+  "bad": "require(\"crypto\").timingSafeEqual(Buffer.from(\"a\"), Buffer.from(\"ab\"));",
+  "good": "require(\"crypto\").timingSafeEqual(Buffer.from(\"a\"), Buffer.from(\"a\"));",
+  "keywords": [
+   "timingSafeEqual",
+   "HMAC",
+   "서명 검증"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_crypto_timing_safe_equal_length"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "서명의 인코딩(hex/base64)이 같은지 확인합니다.",
+   "비교 전 바이트 길이를 검사합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-crypto-hash-finalized",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_CRYPTO_HASH_FINALIZED",
+  "messages": [
+   "Digest already called"
+  ],
+  "title": "digest 재호출",
+  "cause": "Hash 객체에 digest를 두 번 호출했습니다.",
+  "fix": "해시마다 새 createHash를 만드세요.",
+  "bad": "const h = require(\"crypto\").createHash(\"sha256\");\nh.digest();\nh.digest();",
+  "good": "const h = require(\"crypto\").createHash(\"sha256\");\nh.digest();",
+  "keywords": [
+   "createHash",
+   "digest",
+   "해시 재사용"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_crypto_hash_finalized"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "Hash 객체를 모듈 전역에 재사용하는지 확인합니다.",
+   "필요하면 digest 결과를 저장합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_CRYPTO_HASH_FINALIZED",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-dlopen",
+  "language": "javascript",
+  "category": "node-api",
+  "name": "ERR_DLOPEN_FAILED",
+  "messages": [
+   "invalid ELF header"
+  ],
+  "title": "네이티브 애드온 로드 실패",
+  "cause": "다른 플랫폼용이거나 손상된 .node 파일을 불러왔습니다.",
+  "fix": "현재 OS와 Node 버전에서 npm rebuild를 실행하세요.",
+  "bad": "require(\"fs\").writeFileSync(\"a.node\", \"xxxxxxxxxxxxxxxx\".repeat(8));\nrequire(\"./a.node\");",
+  "good": "require(\"fs\").writeFileSync(\"a.js\", \"\");\nrequire(\"./a.js\");",
+  "keywords": [
+   "native addon",
+   "npm rebuild",
+   "ELF"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#err_dlopen_failed"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "node_modules를 다른 OS에서 복사했는지 확인합니다.",
+   "컨테이너 안에서 다시 설치합니다."
+  ],
+  "verification": {
+   "pattern": "ERR_DLOPEN_FAILED",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-enoent",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENOENT",
+  "messages": [
+   "ENOENT: no such file or directory"
+  ],
+  "title": "파일이나 디렉터리 없음",
+  "cause": "경로가 잘못되었거나 현재 작업 디렉터리 기준 상대 경로가 다릅니다.",
+  "fix": "__dirname 기준 절대 경로를 만들고 상위 폴더를 생성하세요.",
+  "bad": "require(\"fs\").readFileSync(\"none.txt\");",
+  "good": "require(\"fs\").writeFileSync(\"a.txt\", \"\");\nrequire(\"fs\").readFileSync(\"a.txt\");",
+  "keywords": [
+   "파일 없음",
+   "ENOENT",
+   "경로"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "메시지의 path 값이 의도한 위치인지 확인합니다.",
+   "process.cwd()를 출력해 비교합니다."
+  ],
+  "verification": {
+   "pattern": "ENOENT: no such file or directory",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eexist",
+  "language": "javascript",
+  "category": "system",
+  "name": "EEXIST",
+  "messages": [
+   "EEXIST: file already exists"
+  ],
+  "title": "이미 존재하는 파일",
+  "cause": "mkdir이나 wx 플래그로 기존 항목을 만들려 했습니다.",
+  "fix": "mkdir은 recursive:true를 사용하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.mkdirSync(\"d\");\nfs.mkdirSync(\"d\");",
+  "good": "const fs = require(\"fs\");\nfs.mkdirSync(\"d\", { recursive: true });\nfs.mkdirSync(\"d\", { recursive: true });",
+  "keywords": [
+   "EEXIST",
+   "mkdir",
+   "recursive"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "같은 경로가 파일인지 폴더인지 확인합니다.",
+   "동시 실행으로 인한 경합을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EEXIST: file already exists",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eisdir",
+  "language": "javascript",
+  "category": "system",
+  "name": "EISDIR",
+  "messages": [
+   "EISDIR: illegal operation on a directory"
+  ],
+  "title": "디렉터리를 파일로 사용",
+  "cause": "readFile 등에 폴더 경로를 전달했습니다.",
+  "fix": "파일 이름까지 지정하거나 readdir을 사용하세요.",
+  "bad": "require(\"fs\").readFileSync(\".\");",
+  "good": "require(\"fs\").readdirSync(\".\");",
+  "keywords": [
+   "EISDIR",
+   "디렉터리",
+   "readFile"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "path.join 결과에 파일명이 빠졌는지 확인합니다.",
+   "stat().isDirectory()로 구분합니다."
+  ],
+  "verification": {
+   "pattern": "EISDIR: illegal operation on a directory",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-enotdir",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENOTDIR",
+  "messages": [
+   "ENOTDIR: not a directory"
+  ],
+  "title": "디렉터리가 아님",
+  "cause": "경로 중간이 파일인데 폴더처럼 사용했습니다.",
+  "fix": "경로 구성 요소를 확인하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.writeFileSync(\"f\", \"\");\nfs.readdirSync(\"f\");",
+  "good": "require(\"fs\").readdirSync(\".\");",
+  "keywords": [
+   "ENOTDIR",
+   "경로",
+   "readdir"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "경로의 각 단계가 폴더인지 확인합니다.",
+   "같은 이름의 파일이 생성되어 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ENOTDIR: not a directory",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-enotempty",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENOTEMPTY",
+  "messages": [
+   "ENOTEMPTY: directory not empty"
+  ],
+  "title": "비어 있지 않은 디렉터리 삭제",
+  "cause": "rmdir은 내용이 있는 폴더를 지우지 못합니다.",
+  "fix": "fs.rm에 recursive:true를 사용하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.mkdirSync(\"d\");\nfs.writeFileSync(\"d/a\", \"\");\nfs.rmdirSync(\"d\");",
+  "good": "const fs = require(\"fs\");\nfs.mkdirSync(\"d\");\nfs.writeFileSync(\"d/a\", \"\");\nfs.rmSync(\"d\", { recursive: true });",
+  "keywords": [
+   "ENOTEMPTY",
+   "rmdir",
+   "삭제"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "삭제 대상 내용을 먼저 확인합니다.",
+   "다른 프로세스가 파일을 만드는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ENOTEMPTY: directory not empty",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-ebadf",
+  "language": "javascript",
+  "category": "system",
+  "name": "EBADF",
+  "messages": [
+   "EBADF: bad file descriptor"
+  ],
+  "title": "잘못된 파일 디스크립터",
+  "cause": "이미 닫은 fd를 다시 사용했습니다.",
+  "fix": "close 이후 접근을 막고 FileHandle을 사용하세요.",
+  "bad": "const fs = require(\"fs\");\nconst fd = fs.openSync(\"a\", \"w\");\nfs.closeSync(fd);\nfs.writeSync(fd, \"x\");",
+  "good": "const fs = require(\"fs\");\nconst fd = fs.openSync(\"a\", \"w\");\nfs.writeSync(fd, \"x\");\nfs.closeSync(fd);",
+  "keywords": [
+   "EBADF",
+   "file descriptor",
+   "close"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "close가 두 번 호출되는지 확인합니다.",
+   "읽기 모드로 연 fd에 쓰는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EBADF: bad file descriptor",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-enametoolong",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENAMETOOLONG",
+  "messages": [
+   "ENAMETOOLONG: name too long"
+  ],
+  "title": "파일 이름이 너무 김",
+  "cause": "파일 시스템의 이름 길이 한도를 넘었습니다.",
+  "fix": "이름을 줄이거나 해시를 사용하세요.",
+  "bad": "require(\"fs\").writeFileSync(\"a\".repeat(300), \"\");",
+  "good": "require(\"fs\").writeFileSync(\"a\".repeat(100), \"\");",
+  "keywords": [
+   "ENAMETOOLONG",
+   "파일명",
+   "길이"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "바이트 기준 길이를 확인합니다(한글은 3바이트).",
+   "데이터를 파일명 대신 내용에 저장합니다."
+  ],
+  "verification": {
+   "pattern": "ENAMETOOLONG: name too long",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eloop",
+  "language": "javascript",
+  "category": "system",
+  "name": "ELOOP",
+  "messages": [
+   "ELOOP: too many symbolic links"
+  ],
+  "title": "심볼릭 링크 순환",
+  "cause": "링크가 서로를 가리켜 해석할 수 없습니다.",
+  "fix": "순환하는 링크를 제거하고 다시 만드세요.",
+  "bad": "const fs = require(\"fs\");\nfs.symlinkSync(\"l\", \"l\");\nfs.readFileSync(\"l\");",
+  "good": "const fs = require(\"fs\");\nfs.writeFileSync(\"t\", \"\");\nfs.symlinkSync(\"t\", \"l\");\nfs.readFileSync(\"l\");",
+  "keywords": [
+   "ELOOP",
+   "symlink",
+   "링크 순환"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "ls -l로 링크 대상을 추적합니다.",
+   "배포 스크립트의 링크 생성 순서를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ELOOP: too many symbolic links",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-exdev",
+  "language": "javascript",
+  "category": "system",
+  "name": "EXDEV",
+  "messages": [
+   "EXDEV: cross-device link not permitted"
+  ],
+  "title": "다른 파일 시스템 간 rename",
+  "cause": "rename은 파일 시스템 경계를 넘지 못합니다.",
+  "fix": "copyFile 후 원본을 삭제하세요.",
+  "bad": "const fs = require(\"fs\");\nfs.writeFileSync(\"/dev/shm/errix-x\", \"\");\nfs.renameSync(\"/dev/shm/errix-x\", \"./x\");",
+  "good": "const fs = require(\"fs\");\nfs.writeFileSync(\"a\", \"\");\nfs.renameSync(\"a\", \"b\");",
+  "keywords": [
+   "EXDEV",
+   "rename",
+   "마운트"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "원본과 대상의 마운트 지점을 확인합니다.",
+   "Docker 볼륨 경계를 넘는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EXDEV: cross-device link not permitted",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eaddrinuse",
+  "language": "javascript",
+  "category": "system",
+  "name": "EADDRINUSE",
+  "messages": [
+   "EADDRINUSE: address already in use"
+  ],
+  "title": "포트가 이미 사용 중",
+  "cause": "다른 프로세스나 이전 서버가 같은 포트를 점유합니다.",
+  "fix": "점유 프로세스를 종료하거나 다른 포트를 쓰세요.",
+  "bad": "const net = require(\"net\");\nconst a = net.createServer().listen(0, () => net.createServer().listen(a.address().port));\na.unref();",
+  "good": "const s = require(\"net\").createServer();\ns.listen(0, () => s.close());",
+  "keywords": [
+   "EADDRINUSE",
+   "포트 충돌",
+   "listen"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "lsof -i:포트 또는 netstat으로 점유 프로세스를 찾습니다.",
+   "종료 시 server.close가 호출되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EADDRINUSE: address already in use",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eaddrnotavail",
+  "language": "javascript",
+  "category": "system",
+  "name": "EADDRNOTAVAIL",
+  "messages": [
+   "EADDRNOTAVAIL: address not available"
+  ],
+  "title": "사용할 수 없는 주소에 바인딩",
+  "cause": "이 호스트의 인터페이스에 없는 IP로 listen했습니다.",
+  "fix": "0.0.0.0이나 127.0.0.1에 바인딩하세요.",
+  "bad": "require(\"net\").createServer().listen(0, \"203.0.113.1\");",
+  "good": "const s = require(\"net\").createServer();\ns.listen(0, \"127.0.0.1\", () => s.close());",
+  "keywords": [
+   "EADDRNOTAVAIL",
+   "바인딩",
+   "IP"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "ip addr로 인터페이스 주소를 확인합니다.",
+   "컨테이너에서 호스트 IP를 지정하지 않았는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EADDRNOTAVAIL: address not available",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-econnrefused",
+  "language": "javascript",
+  "category": "system",
+  "name": "ECONNREFUSED",
+  "messages": [
+   "connect ECONNREFUSED"
+  ],
+  "title": "연결 거부",
+  "cause": "대상 포트에 수신 중인 서버가 없습니다.",
+  "fix": "서버 실행 상태와 호스트·포트를 확인하세요.",
+  "bad": "const net = require(\"net\");\nconst s = net.createServer().listen(0, \"127.0.0.1\", () => { const p = s.address().port; s.close(() => net.connect(p, \"127.0.0.1\")); });",
+  "good": "const net = require(\"net\");\nconst s = net.createServer((c) => c.end()).listen(0, \"127.0.0.1\", () => { net.connect(s.address().port, \"127.0.0.1\").on(\"close\", () => s.close()).resume(); });",
+  "keywords": [
+   "ECONNREFUSED",
+   "연결 거부",
+   "DB 연결"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "대상 서비스가 해당 포트에서 listen 중인지 확인합니다.",
+   "localhost가 ::1로 해석되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "connect ECONNREFUSED",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-enotfound",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENOTFOUND",
+  "messages": [
+   "getaddrinfo ENOTFOUND"
+  ],
+  "title": "도메인 이름 확인 실패",
+  "cause": "DNS에서 호스트 이름을 찾지 못했습니다.",
+  "fix": "호스트 이름과 DNS 설정을 확인하세요.",
+  "bad": "require(\"dns\").lookup(\"nohost.invalid\", (e) => { if (e) throw e; });",
+  "good": "require(\"dns\").lookup(\"localhost\", (e) => { if (e) throw e; });",
+  "keywords": [
+   "ENOTFOUND",
+   "DNS",
+   "getaddrinfo"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "호스트에 프로토콜이나 경로가 포함되었는지 확인합니다.",
+   "nslookup으로 같은 이름을 조회합니다."
+  ],
+  "verification": {
+   "pattern": "getaddrinfo ENOTFOUND",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-e2big",
+  "language": "javascript",
+  "category": "system",
+  "name": "E2BIG",
+  "messages": [
+   "spawn E2BIG"
+  ],
+  "title": "인수 목록이 너무 김",
+  "cause": "자식 프로세스에 전달한 인수·환경이 OS 한도를 넘었습니다.",
+  "fix": "stdin이나 파일로 데이터를 전달하세요.",
+  "bad": "require(\"child_process\").spawnSync(\"true\", [\"a\".repeat(200000)]).error && (() => { throw require(\"child_process\").spawnSync(\"true\", [\"a\".repeat(200000)]).error; })();",
+  "good": "require(\"child_process\").spawnSync(\"true\", [\"a\"]);",
+  "keywords": [
+   "E2BIG",
+   "spawn",
+   "인수 길이"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "인수와 env 크기를 확인합니다.",
+   "큰 JSON은 stdin으로 넘깁니다."
+  ],
+  "verification": {
+   "pattern": "E2BIG",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-spawn-enoent",
+  "language": "javascript",
+  "category": "system",
+  "name": "ENOENT",
+  "messages": [
+   "syscall: 'spawn"
+  ],
+  "title": "실행 파일을 찾지 못함",
+  "cause": "spawn한 명령이 PATH에 없거나 cwd가 존재하지 않습니다.",
+  "fix": "명령 설치 여부와 PATH, cwd를 확인하세요.",
+  "bad": "require(\"child_process\").spawn(\"nosuchcmd\");",
+  "good": "require(\"child_process\").spawn(process.execPath, [\"-e\", \"\"]);",
+  "keywords": [
+   "spawn ENOENT",
+   "PATH",
+   "child_process"
+  ],
+  "environment": "Node.js 22.24.0",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "Node.js 22.24.0"
+  ],
+  "checks": [
+   "which 명령으로 실행 파일 위치를 확인합니다.",
+   "cwd 옵션의 폴더가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "syscall: 'spawn nosuchcmd'",
+   "mode": "node",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "js-eacces",
+  "language": "javascript",
+  "category": "system",
+  "name": "EACCES",
+  "messages": [
+   "EACCES: permission denied"
+  ],
+  "title": "권한 없음",
+  "cause": "파일 권한이나 1024 미만 포트 바인딩 권한이 없습니다.",
+  "fix": "소유권과 권한을 고치고, 높은 포트를 사용하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "EACCES",
+   "권한",
+   "chmod"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "ls -l로 소유자와 모드를 확인합니다.",
+   "sudo npm으로 생긴 root 소유 파일을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EACCES: permission denied",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "root 실행 환경에서는 권한 거부를 재현할 수 없어 공식 문서로 확인했습니다."
+  }
+ },
+ {
+  "id": "js-econnreset",
+  "language": "javascript",
+  "category": "system",
+  "name": "ECONNRESET",
+  "messages": [
+   "read ECONNRESET"
+  ],
+  "title": "상대가 연결을 강제 종료",
+  "cause": "원격이 RST로 연결을 끊었습니다. 서버 재시작이나 프록시 타임아웃이 원인일 수 있습니다.",
+  "fix": "error 이벤트를 처리하고 멱등 요청만 재시도하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "ECONNRESET",
+   "연결 끊김",
+   "socket hang up"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "서버와 프록시 로그의 같은 시각을 확인합니다.",
+   "keep-alive 유휴 시간을 비교합니다."
+  ],
+  "verification": {
+   "pattern": "read ECONNRESET",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "네트워크 상태나 OS 조건에 의존해 결정적으로 재현하지 않았습니다."
+  }
+ },
+ {
+  "id": "js-epipe",
+  "language": "javascript",
+  "category": "system",
+  "name": "EPIPE",
+  "messages": [
+   "write EPIPE"
+  ],
+  "title": "끊어진 파이프에 쓰기",
+  "cause": "읽는 쪽이 이미 닫힌 소켓이나 파이프에 썼습니다.",
+  "fix": "error 이벤트를 처리하고 연결 상태를 확인하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "EPIPE",
+   "broken pipe",
+   "stdout"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "head 등이 파이프를 먼저 닫는지 확인합니다.",
+   "쓰기 전 writableEnded를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "write EPIPE",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "네트워크 상태나 OS 조건에 의존해 결정적으로 재현하지 않았습니다."
+  }
+ },
+ {
+  "id": "js-etimedout",
+  "language": "javascript",
+  "category": "system",
+  "name": "ETIMEDOUT",
+  "messages": [
+   "connect ETIMEDOUT"
+  ],
+  "title": "연결 시간 초과",
+  "cause": "상대의 응답 없이 연결 시도가 만료되었습니다.",
+  "fix": "방화벽·보안 그룹과 주소를 확인하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "ETIMEDOUT",
+   "방화벽",
+   "타임아웃"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "대상 포트까지 경로를 nc로 확인합니다.",
+   "보안 그룹 인바운드 규칙을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "connect ETIMEDOUT",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "네트워크 상태나 OS 조건에 의존해 결정적으로 재현하지 않았습니다."
+  }
+ },
+ {
+  "id": "js-emfile",
+  "language": "javascript",
+  "category": "system",
+  "name": "EMFILE",
+  "messages": [
+   "EMFILE: too many open files"
+  ],
+  "title": "열린 파일 한도 초과",
+  "cause": "파일이나 소켓을 닫지 않았거나 동시에 너무 많이 열었습니다.",
+  "fix": "동시성을 제한하고 핸들을 닫으세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "EMFILE",
+   "ulimit",
+   "파일 핸들"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "ulimit -n 값을 확인합니다.",
+   "반복문에서 동시 open 수를 제한합니다."
+  ],
+  "verification": {
+   "pattern": "EMFILE: too many open files",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "네트워크 상태나 OS 조건에 의존해 결정적으로 재현하지 않았습니다."
+  }
+ },
+ {
+  "id": "js-eperm",
+  "language": "javascript",
+  "category": "system",
+  "name": "EPERM",
+  "messages": [
+   "EPERM: operation not permitted"
+  ],
+  "title": "허용되지 않는 작업",
+  "cause": "권한 상승이 필요하거나 다른 프로세스가 파일을 잠갔습니다(Windows).",
+  "fix": "잠금 프로세스를 종료하거나 권한을 확인하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "EPERM",
+   "Windows",
+   "잠금"
+  ],
+  "environment": "공식 문서",
+  "sources": [
+   "https://nodejs.org/docs/latest-v22.x/api/errors.html#common-system-errors"
+  ],
+  "severity": "error",
+  "versions": [
+   "공식 문서 기준"
+  ],
+  "checks": [
+   "백신이나 에디터가 파일을 잡고 있는지 확인합니다.",
+   "대상 파일 속성과 권한을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "EPERM: operation not permitted",
+   "mode": "none",
+   "status": "definition-reviewed",
+   "note": "네트워크 상태나 OS 조건에 의존해 결정적으로 재현하지 않았습니다."
+  }
+ }
+]

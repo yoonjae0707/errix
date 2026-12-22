@@ -1,0 +1,1992 @@
+[
+ {
+  "id": "python-json-decode",
+  "language": "python",
+  "category": "runtime",
+  "name": "JSONDecodeError",
+  "messages": [
+   "Expecting property name enclosed in double quotes"
+  ],
+  "title": "JSON 키에 큰따옴표가 없는 오류",
+  "cause": "JSON 객체의 키를 작은따옴표로 감쌌거나 따옴표 없이 썼습니다.",
+  "fix": "키와 문자열 값을 큰따옴표로 감싸거나, 파이썬 객체라면 json.dumps로 JSON을 만드세요.",
+  "bad": "import json\njson.loads(\"{'a': 1}\")",
+  "good": "import json\njson.loads('{\"a\": 1}')",
+  "keywords": [
+   "JSON 파싱",
+   "큰따옴표",
+   "json decode"
+  ],
+  "checks": [
+   "파싱하려는 문자열을 repr로 출력해 작은따옴표 키가 있는지 확인합니다.",
+   "데이터를 직접 조립하지 말고 json.dumps로 생성합니다.",
+   "json.loads를 다시 실행해 결과 타입을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/json.html#json.JSONDecodeError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-json-extra-data",
+  "language": "python",
+  "category": "runtime",
+  "name": "JSONDecodeError",
+  "messages": [
+   "json.decoder.JSONDecodeError: Extra data"
+  ],
+  "title": "JSON 뒤에 추가 데이터가 있는 오류",
+  "cause": "JSON 값 하나가 끝난 뒤 다른 값이 이어집니다. JSON Lines를 통째로 파싱할 때 흔합니다.",
+  "fix": "줄 단위로 json.loads를 호출하거나 전체를 하나의 배열로 만드세요.",
+  "bad": "import json\njson.loads('{\"a\": 1}{\"a\": 2}')",
+  "good": "import json\njson.loads('[{\"a\": 1}, {\"a\": 2}]')",
+  "keywords": [
+   "Extra data",
+   "JSON Lines",
+   "json 파싱"
+  ],
+  "checks": [
+   "오류 위치의 column 뒤에 무엇이 있는지 확인합니다.",
+   "파일이 JSON Lines 형식인지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/json.html#json.JSONDecodeError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-json-empty",
+  "language": "python",
+  "category": "runtime",
+  "name": "JSONDecodeError",
+  "messages": [
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  "title": "빈 문자열이나 HTML을 JSON으로 파싱",
+  "cause": "파싱 대상이 비어 있거나 HTML 오류 페이지처럼 JSON이 아닙니다.",
+  "fix": "파싱 전에 응답 상태와 본문을 확인하세요.",
+  "bad": "import json\njson.loads(\"\")",
+  "good": "import json\njson.loads(\"{}\")",
+  "keywords": [
+   "Expecting value",
+   "빈 응답",
+   "json"
+  ],
+  "checks": [
+   "파싱 직전 문자열을 repr로 출력합니다.",
+   "HTTP 응답이라면 상태 코드와 Content-Type을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/json.html#json.JSONDecodeError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-json-serialize",
+  "language": "python",
+  "category": "runtime",
+  "name": "TypeError",
+  "messages": [
+   "is not JSON serializable"
+  ],
+  "title": "JSON으로 직렬화할 수 없는 객체",
+  "cause": "set, datetime, 사용자 객체처럼 json이 모르는 타입을 dumps에 전달했습니다.",
+  "fix": "기본 타입으로 변환하거나 default 함수를 지정하세요.",
+  "bad": "import json\njson.dumps({\"tags\": {1, 2}})",
+  "good": "import json\njson.dumps({\"tags\": sorted({1, 2})})",
+  "keywords": [
+   "JSON 직렬화",
+   "set",
+   "json dumps"
+  ],
+  "checks": [
+   "메시지의 타입 이름이 어느 값인지 찾습니다.",
+   "default= 함수나 사전 변환을 적용한 뒤 결과를 loads로 되읽습니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/json.html#py-to-json-table"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-sqlite-operational",
+  "language": "python",
+  "category": "runtime",
+  "name": "sqlite3.OperationalError",
+  "messages": [
+   "sqlite3.OperationalError: no such table"
+  ],
+  "title": "SQLite 테이블이 없음",
+  "cause": "조회한 테이블이 생성되지 않았거나 다른 DB 파일에 연결했습니다.",
+  "fix": "DB 경로를 확인하고 스키마를 먼저 생성하세요.",
+  "bad": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"select * from users\")",
+  "good": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"create table users(id)\")\ndb.execute(\"select * from users\")",
+  "keywords": [
+   "no such table",
+   "SQLite 테이블",
+   "sqlite3"
+  ],
+  "checks": [
+   "connect에 전달한 경로가 의도한 파일인지 절대 경로로 확인합니다.",
+   "sqlite_master에서 테이블 목록을 조회합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/sqlite3.html#exceptions"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-sqlite-integrity",
+  "language": "python",
+  "category": "runtime",
+  "name": "sqlite3.IntegrityError",
+  "messages": [
+   "UNIQUE constraint failed"
+  ],
+  "title": "UNIQUE 제약 조건 위반",
+  "cause": "고유해야 하는 열에 이미 있는 값을 삽입했습니다.",
+  "fix": "중복을 먼저 처리하거나 ON CONFLICT 절을 사용하세요.",
+  "bad": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"create table u(id unique)\")\ndb.execute(\"insert into u values(1)\")\ndb.execute(\"insert into u values(1)\")",
+  "good": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"create table u(id unique)\")\ndb.execute(\"insert into u values(1)\")\ndb.execute(\"insert or ignore into u values(1)\")",
+  "keywords": [
+   "UNIQUE 제약",
+   "중복 삽입",
+   "IntegrityError"
+  ],
+  "checks": [
+   "메시지의 테이블.열에 같은 값이 있는지 조회합니다.",
+   "재시도 로직이 같은 행을 두 번 넣지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/sqlite3.html#exceptions"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-sqlite-programming",
+  "language": "python",
+  "category": "runtime",
+  "name": "sqlite3.ProgrammingError",
+  "messages": [
+   "Incorrect number of bindings supplied"
+  ],
+  "title": "SQL 바인딩 개수 불일치",
+  "cause": "SQL의 ? 개수와 전달한 매개변수 개수가 다릅니다. 문자열을 튜플 없이 넘긴 경우도 해당합니다.",
+  "fix": "자리표시자 수만큼 튜플로 전달하세요.",
+  "bad": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"select ?\", \"ab\")",
+  "good": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"select ?\", (\"ab\",))",
+  "keywords": [
+   "바인딩 개수",
+   "매개변수",
+   "sqlite3"
+  ],
+  "checks": [
+   "값이 하나일 때 (value,) 형태인지 확인합니다.",
+   "SQL의 ? 개수와 튜플 길이를 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/sqlite3.html#sqlite3-placeholders"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-sqlite-closed",
+  "language": "python",
+  "category": "runtime",
+  "name": "sqlite3.ProgrammingError",
+  "messages": [
+   "Cannot operate on a closed database"
+  ],
+  "title": "닫힌 SQLite 연결 사용",
+  "cause": "close 이후의 연결이나 커서로 쿼리를 실행했습니다.",
+  "fix": "작업이 끝난 뒤에 닫거나 새 연결을 여세요.",
+  "bad": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.close()\ndb.execute(\"select 1\")",
+  "good": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"select 1\")\ndb.close()",
+  "keywords": [
+   "closed database",
+   "연결 종료",
+   "sqlite3"
+  ],
+  "checks": [
+   "close를 호출하는 위치를 모두 확인합니다.",
+   "with 문은 sqlite3 연결을 닫지 않고 트랜잭션만 관리한다는 점을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/sqlite3.html#exceptions"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-decimal-divzero",
+  "language": "python",
+  "category": "runtime",
+  "name": "decimal.DivisionByZero",
+  "messages": [
+   "decimal.DivisionByZero"
+  ],
+  "title": "Decimal 0 나누기",
+  "cause": "0이 아닌 Decimal을 0으로 나눴습니다.",
+  "fix": "나누기 전에 분모가 0인지 검사하세요.",
+  "bad": "from decimal import Decimal\nDecimal(1) / Decimal(0)",
+  "good": "from decimal import Decimal\nd = Decimal(0)\nprint(Decimal(1) / d if d else None)",
+  "keywords": [
+   "Decimal",
+   "0으로 나누기",
+   "DivisionByZero"
+  ],
+  "checks": [
+   "분모가 만들어지는 입력과 반올림 단계를 확인합니다.",
+   "0일 때의 업무 규칙을 정해 분기합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/decimal.html#signals"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-decimal-invalid",
+  "language": "python",
+  "category": "runtime",
+  "name": "decimal.InvalidOperation",
+  "messages": [
+   "decimal.InvalidOperation"
+  ],
+  "title": "Decimal 잘못된 연산",
+  "cause": "숫자가 아닌 문자열을 Decimal로 변환하는 등 정의되지 않은 연산을 했습니다.",
+  "fix": "입력 형식을 정리하고 예외를 처리하세요.",
+  "bad": "from decimal import Decimal\nDecimal(\"1,000\")",
+  "good": "from decimal import Decimal\nDecimal(\"1,000\".replace(\",\", \"\"))",
+  "keywords": [
+   "InvalidOperation",
+   "Decimal 변환",
+   "ConversionSyntax"
+  ],
+  "checks": [
+   "Decimal에 전달하는 문자열을 repr로 확인합니다.",
+   "쉼표, 통화 기호, 빈 값을 제거하는 전처리를 점검합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/decimal.html#signals"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-subprocess-timeout",
+  "language": "python",
+  "category": "runtime",
+  "name": "subprocess.TimeoutExpired",
+  "messages": [
+   "subprocess.TimeoutExpired"
+  ],
+  "title": "하위 프로세스 실행 시간 초과",
+  "cause": "timeout 안에 명령이 끝나지 않았습니다. 입력을 기다리며 멈춘 경우도 있습니다.",
+  "fix": "입력과 종료 조건을 확인하고 필요한 만큼 timeout을 조정하세요.",
+  "bad": "import subprocess, sys\nsubprocess.run([sys.executable, \"-c\", \"import time; time.sleep(5)\"], timeout=0.5)",
+  "good": "import subprocess, sys\nsubprocess.run([sys.executable, \"-c\", \"pass\"], timeout=10)",
+  "keywords": [
+   "TimeoutExpired",
+   "subprocess timeout",
+   "프로세스 멈춤"
+  ],
+  "checks": [
+   "명령을 터미널에서 직접 실행해 프롬프트가 뜨는지 확인합니다.",
+   "stdin을 DEVNULL로 지정하거나 input을 제공합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/subprocess.html#subprocess.TimeoutExpired"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-subprocess-nofile",
+  "language": "python",
+  "category": "os",
+  "name": "FileNotFoundError",
+  "messages": [
+   "FileNotFoundError: [Errno 2] No such file or directory: 'errix-no-such-cmd'"
+  ],
+  "title": "실행할 명령을 찾지 못함",
+  "cause": "subprocess에 지정한 프로그램이 PATH에 없거나 명령 전체를 문자열 하나로 전달했습니다.",
+  "fix": "실행 파일 경로를 확인하고 인자를 리스트로 분리하세요.",
+  "bad": "import subprocess\nsubprocess.run([\"errix-no-such-cmd\"])",
+  "good": "import subprocess, sys\nsubprocess.run([sys.executable, \"--version\"])",
+  "keywords": [
+   "subprocess",
+   "명령 없음",
+   "PATH"
+  ],
+  "checks": [
+   "shutil.which로 명령이 검색되는지 확인합니다.",
+   "\"ls -l\" 같은 문자열을 [\"ls\", \"-l\"]로 나눴는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/subprocess.html#subprocess.Popen"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-socket-gaierror",
+  "language": "python",
+  "category": "os",
+  "name": "socket.gaierror",
+  "messages": [
+   "socket.gaierror: [Errno"
+  ],
+  "title": "호스트 이름 해석 실패",
+  "cause": "DNS에서 호스트 이름을 찾지 못했거나 네트워크 설정에 문제가 있습니다.",
+  "fix": "호스트 철자와 DNS, 프록시 설정을 확인하세요.",
+  "bad": "import socket\nsocket.getaddrinfo(\"no-such-host.invalid\", 80)",
+  "good": "import socket\nsocket.getaddrinfo(\"localhost\", 80)",
+  "keywords": [
+   "gaierror",
+   "DNS",
+   "Name or service not known"
+  ],
+  "checks": [
+   "호스트 문자열에 http:// 나 경로가 섞이지 않았는지 확인합니다.",
+   "같은 컴퓨터에서 nslookup으로 이름이 풀리는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/socket.html#socket.gaierror"
+  ],
+  "kind": "none",
+  "note": "DNS 환경에 따라 결과가 달라 실행하지 않음"
+ },
+ {
+  "id": "python-ssl-cert",
+  "language": "python",
+  "category": "os",
+  "name": "ssl.SSLCertVerificationError",
+  "messages": [
+   "certificate verify failed"
+  ],
+  "title": "SSL 인증서 검증 실패",
+  "cause": "서버 인증서 체인을 신뢰 저장소로 검증하지 못했습니다. 사설 CA, 만료, 호스트 불일치가 원인일 수 있습니다.",
+  "fix": "올바른 CA 번들을 지정하세요. 검증 비활성화는 해결책이 아닙니다.",
+  "bad": "import urllib.request\nurllib.request.urlopen(\"https://self-signed.example\")",
+  "good": "import ssl\nctx = ssl.create_default_context(cafile=None)",
+  "keywords": [
+   "인증서 검증",
+   "SSL",
+   "CERTIFICATE_VERIFY_FAILED"
+  ],
+  "checks": [
+   "메시지 뒤의 상세 사유(만료, 자체 서명 등)를 확인합니다.",
+   "회사 프록시를 쓰면 해당 CA를 SSL_CERT_FILE로 지정합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/ssl.html#ssl.SSLCertVerificationError"
+  ],
+  "kind": "none",
+  "note": "외부 네트워크와 인증서가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-ssl-wrong-version",
+  "language": "python",
+  "category": "os",
+  "name": "ssl.SSLError",
+  "messages": [
+   "WRONG_VERSION_NUMBER"
+  ],
+  "title": "TLS가 아닌 포트에 SSL 접속",
+  "cause": "HTTP 포트에 HTTPS로 접속했거나 프록시 URL 스킴이 잘못된 경우가 많습니다.",
+  "fix": "서버가 해당 포트에서 TLS를 제공하는지 확인하고 스킴을 맞추세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "WRONG_VERSION_NUMBER",
+   "TLS",
+   "프록시"
+  ],
+  "checks": [
+   "접속 URL의 스킴과 포트를 확인합니다.",
+   "HTTPS_PROXY 값이 실제 프록시 프로토콜과 맞는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/ssl.html#ssl.SSLError"
+  ],
+  "kind": "none",
+  "note": "네트워크 서버가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-csv-field-limit",
+  "language": "python",
+  "category": "runtime",
+  "name": "csv.Error",
+  "messages": [
+   "field larger than field limit"
+  ],
+  "title": "CSV 필드 크기 제한 초과",
+  "cause": "한 필드가 기본 제한보다 깁니다. 닫히지 않은 따옴표 때문에 여러 줄이 합쳐지기도 합니다.",
+  "fix": "따옴표 오류를 먼저 확인하고 정상 데이터라면 field_size_limit을 늘리세요.",
+  "bad": "import csv\nlist(csv.reader([\"a\" * 200000]))",
+  "good": "import csv\ncsv.field_size_limit(1_000_000)\nlist(csv.reader([\"a\" * 200000]))",
+  "keywords": [
+   "CSV 필드 제한",
+   "field_size_limit",
+   "따옴표"
+  ],
+  "checks": [
+   "해당 줄 근처에 짝이 안 맞는 따옴표가 있는지 확인합니다.",
+   "구분자 설정이 파일과 일치하는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/csv.html#csv.field_size_limit"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-csv-bytes",
+  "language": "python",
+  "category": "runtime",
+  "name": "csv.Error",
+  "messages": [
+   "iterator should return strings, not bytes"
+  ],
+  "title": "CSV를 바이너리 모드로 읽음",
+  "cause": "csv.reader에 바이트 줄을 전달했습니다.",
+  "fix": "newline=\"\" 텍스트 모드로 파일을 여세요.",
+  "bad": "import csv, io\nlist(csv.reader(io.BytesIO(b\"a,b\\n\")))",
+  "good": "import csv, io\nlist(csv.reader(io.StringIO(\"a,b\\n\")))",
+  "keywords": [
+   "csv bytes",
+   "텍스트 모드",
+   "csv.Error"
+  ],
+  "checks": [
+   "open 호출에 \"rb\"가 있는지 확인합니다.",
+   "encoding을 명시해 다시 엽니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/csv.html#csv.reader"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-zip-bad",
+  "language": "python",
+  "category": "file",
+  "name": "zipfile.BadZipFile",
+  "messages": [
+   "zipfile.BadZipFile: File is not a zip file"
+  ],
+  "title": "ZIP 파일이 아님",
+  "cause": "파일이 손상되었거나 다른 형식 또는 HTML 오류 응답을 저장한 것입니다.",
+  "fix": "원본을 다시 받고 is_zipfile로 확인하세요.",
+  "bad": "import zipfile, io\nzipfile.ZipFile(io.BytesIO(b\"not a zip\"))",
+  "good": "import zipfile, io\nb = io.BytesIO()\nzipfile.ZipFile(b, \"w\").close()\nzipfile.ZipFile(b)",
+  "keywords": [
+   "BadZipFile",
+   "압축 파일 손상",
+   "zip"
+  ],
+  "checks": [
+   "파일 첫 바이트가 PK인지 확인합니다.",
+   "다운로드 크기와 체크섬을 원본과 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/zipfile.html#zipfile.BadZipFile"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-zip-missing-member",
+  "language": "python",
+  "category": "file",
+  "name": "KeyError",
+  "messages": [
+   "There is no item named"
+  ],
+  "title": "ZIP 안에 해당 항목이 없음",
+  "cause": "read나 getinfo에 전달한 이름이 아카이브 내부 경로와 다릅니다.",
+  "fix": "namelist로 실제 경로를 확인해 사용하세요.",
+  "bad": "import zipfile, io\nz = zipfile.ZipFile(io.BytesIO(), \"w\")\nz.read(\"a.txt\")",
+  "good": "import zipfile, io\nz = zipfile.ZipFile(io.BytesIO(), \"w\")\nz.writestr(\"a.txt\", \"x\")\nz.read(\"a.txt\")",
+  "keywords": [
+   "zip 항목 없음",
+   "namelist",
+   "KeyError"
+  ],
+  "checks": [
+   "namelist 출력에서 폴더 접두어와 대소문자를 확인합니다.",
+   "Windows식 역슬래시 대신 /를 사용합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/zipfile.html#zipfile.ZipFile.getinfo"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-zip64",
+  "language": "python",
+  "category": "file",
+  "name": "zipfile.LargeZipFile",
+  "messages": [
+   "LargeZipFile"
+  ],
+  "title": "ZIP64가 필요한 크기",
+  "cause": "allowZip64=False인 상태에서 ZIP 크기 제한을 넘겼습니다.",
+  "fix": "allowZip64 기본값(True)을 사용하세요.",
+  "bad": "",
+  "good": "import zipfile, io\nzipfile.ZipFile(io.BytesIO(), \"w\", allowZip64=True).close()",
+  "keywords": [
+   "LargeZipFile",
+   "ZIP64",
+   "대용량 압축"
+  ],
+  "checks": [
+   "ZipFile 생성 시 allowZip64=False를 지정했는지 확인합니다.",
+   "압축을 푸는 쪽 도구가 ZIP64를 지원하는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/zipfile.html#zipfile.LargeZipFile"
+  ],
+  "kind": "none",
+  "note": "4GB 이상의 데이터가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-tar-read",
+  "language": "python",
+  "category": "file",
+  "name": "tarfile.ReadError",
+  "messages": [
+   "tarfile.ReadError"
+  ],
+  "title": "tar 파일을 열 수 없음",
+  "cause": "tar 형식이 아니거나 손상되었거나 압축 방식이 지정 모드와 다릅니다.",
+  "fix": "파일 형식을 확인하고 자동 판별 모드 \"r:*\"를 사용하세요.",
+  "bad": "import tarfile, io\ntarfile.open(fileobj=io.BytesIO(b\"x\" * 1024), mode=\"r:gz\")",
+  "good": "import tarfile, io\nb = io.BytesIO()\ntarfile.open(fileobj=b, mode=\"w:gz\").close()\nb.seek(0)\ntarfile.open(fileobj=b, mode=\"r:*\")",
+  "keywords": [
+   "tarfile",
+   "ReadError",
+   "압축 해제"
+  ],
+  "checks": [
+   "file 명령이나 첫 바이트로 실제 압축 형식을 확인합니다.",
+   "다운로드가 중간에 끊기지 않았는지 크기를 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/tarfile.html#tarfile.ReadError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-tar-outside",
+  "language": "python",
+  "category": "file",
+  "name": "tarfile.OutsideDestinationError",
+  "messages": [
+   "OutsideDestinationError"
+  ],
+  "title": "tar 항목이 대상 폴더를 벗어남",
+  "cause": "extractall의 data 필터가 대상 밖으로 나가는 경로를 차단했습니다.",
+  "fix": "신뢰할 수 없는 아카이브로 간주하고 내용을 확인하세요. 필터를 끄지 마세요.",
+  "bad": "import tarfile, io\nb = io.BytesIO()\nw = tarfile.open(fileobj=b, mode=\"w\")\nw.addfile(tarfile.TarInfo(\"../x\"))\nw.close()\nb.seek(0)\ntarfile.open(fileobj=b).extractall(\"out\", filter=\"data\")",
+  "good": "import tarfile, io\nb = io.BytesIO()\nw = tarfile.open(fileobj=b, mode=\"w\")\nw.addfile(tarfile.TarInfo(\"x\"))\nw.close()\nb.seek(0)\ntarfile.open(fileobj=b).extractall(\"out\", filter=\"data\")",
+  "keywords": [
+   "extraction filter",
+   "경로 탈출",
+   "tar 보안"
+  ],
+  "checks": [
+   "getnames 결과에 .. 또는 절대 경로가 있는지 확인합니다.",
+   "아카이브 출처를 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/tarfile.html#tarfile.OutsideDestinationError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-pickle-local",
+  "language": "python",
+  "category": "runtime",
+  "name": "AttributeError",
+  "messages": [
+   "Can't get local object"
+  ],
+  "title": "지역 객체는 pickle 불가",
+  "cause": "함수 안에서 정의한 함수·클래스나 lambda를 직렬화했습니다. multiprocessing에서 자주 발생합니다.",
+  "fix": "모듈 최상위에 정의하세요.",
+  "bad": "import pickle\ndef f():\n    def g(): pass\n    pickle.dumps(g)\nf()",
+  "good": "import pickle\ndef g(): pass\npickle.dumps(g)",
+  "keywords": [
+   "pickle",
+   "지역 함수",
+   "multiprocessing"
+  ],
+  "checks": [
+   "pickle 대상이 lambda나 중첩 함수인지 확인합니다.",
+   "프로세스 풀에 넘기는 함수를 모듈 수준으로 옮깁니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-pickle-unpickling",
+  "language": "python",
+  "category": "runtime",
+  "name": "pickle.UnpicklingError",
+  "messages": [
+   "UnpicklingError: invalid load key"
+  ],
+  "title": "pickle 데이터가 아님",
+  "cause": "pickle 형식이 아닌 파일이나 손상된 데이터를 load했습니다.",
+  "fix": "파일의 실제 형식을 확인하세요. 신뢰할 수 없는 pickle은 load하지 마세요.",
+  "bad": "import pickle\npickle.loads(b\"<html>\")",
+  "good": "import pickle\npickle.loads(pickle.dumps(\"hello\"))",
+  "keywords": [
+   "UnpicklingError",
+   "invalid load key",
+   "pickle"
+  ],
+  "checks": [
+   "파일을 \"rb\"로 열었는지 확인합니다.",
+   "Git LFS 포인터나 HTML이 저장된 것은 아닌지 첫 줄을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/pickle.html#pickle.UnpicklingError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-pickle-truncated",
+  "language": "python",
+  "category": "runtime",
+  "name": "EOFError",
+  "messages": [
+   "EOFError: Ran out of input"
+  ],
+  "title": "빈 pickle 파일 로드",
+  "cause": "비어 있거나 잘린 파일에서 pickle.load를 호출했습니다.",
+  "fix": "저장이 완료됐는지 확인하고 파일 크기를 검사하세요.",
+  "bad": "import pickle, io\npickle.load(io.BytesIO())",
+  "good": "import pickle, io\npickle.load(io.BytesIO(pickle.dumps(1)))",
+  "keywords": [
+   "Ran out of input",
+   "빈 파일",
+   "pickle"
+  ],
+  "checks": [
+   "파일 크기가 0인지 확인합니다.",
+   "쓰기 모드 \"wb\"로 열어 내용을 지운 뒤 읽지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/pickle.html#pickle.load"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-urllib-urlerror",
+  "language": "python",
+  "category": "os",
+  "name": "urllib.error.URLError",
+  "messages": [
+   "urllib.error.URLError: <urlopen error"
+  ],
+  "title": "URL 접속 실패",
+  "cause": "네트워크 연결, DNS, 프록시, 지원하지 않는 스킴 등으로 요청을 열지 못했습니다.",
+  "fix": "reason 속성으로 하위 원인을 확인하세요.",
+  "bad": "import urllib.request\nurllib.request.urlopen(\"foo://x\")",
+  "good": "import urllib.request\nurllib.request.urlopen(\"data:,ok\")",
+  "keywords": [
+   "urlopen error",
+   "URLError",
+   "접속 실패"
+  ],
+  "checks": [
+   "e.reason의 내용(거부, DNS, 인증서)을 확인합니다.",
+   "URL 스킴과 프록시 환경 변수를 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/urllib.error.html#urllib.error.URLError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-urllib-httperror",
+  "language": "python",
+  "category": "os",
+  "name": "urllib.error.HTTPError",
+  "messages": [
+   "urllib.error.HTTPError: HTTP Error"
+  ],
+  "title": "HTTP 4xx·5xx 응답",
+  "cause": "서버가 오류 상태 코드를 반환했습니다.",
+  "fix": "상태 코드에 맞게 URL, 인증, 요청 본문을 수정하세요.",
+  "bad": "import urllib.request\nurllib.request.urlopen(\"https://example.com/missing\")",
+  "good": "import urllib.error\nprint(urllib.error.HTTPError)",
+  "keywords": [
+   "HTTPError",
+   "404",
+   "403"
+  ],
+  "checks": [
+   "e.code와 e.read()로 응답 본문을 확인합니다.",
+   "403이면 인증 정보와 요청 헤더 요구 사항을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/urllib.error.html#urllib.error.HTTPError"
+  ],
+  "kind": "none",
+  "note": "외부 서버가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-urllib-unknown-url",
+  "language": "python",
+  "category": "runtime",
+  "name": "ValueError",
+  "messages": [
+   "ValueError: unknown url type"
+  ],
+  "title": "스킴 없는 URL",
+  "cause": "example.com처럼 http:// 없이 URL을 전달했습니다.",
+  "fix": "스킴을 포함한 전체 URL을 사용하세요.",
+  "bad": "import urllib.request\nurllib.request.urlopen(\"example.com\")",
+  "good": "import urllib.request\nurllib.request.Request(\"https://example.com\")",
+  "keywords": [
+   "unknown url type",
+   "스킴 누락",
+   "urllib"
+  ],
+  "checks": [
+   "URL 문자열의 앞부분을 repr로 확인합니다.",
+   "설정값에 따옴표나 공백이 섞이지 않았는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-http-remote-disconnected",
+  "language": "python",
+  "category": "os",
+  "name": "http.client.RemoteDisconnected",
+  "messages": [
+   "Remote end closed connection without response"
+  ],
+  "title": "서버가 응답 없이 연결 종료",
+  "cause": "응답 상태 줄을 받기 전에 서버나 중간 프록시가 연결을 닫았습니다.",
+  "fix": "서버 로그를 확인하고 멱등 요청만 제한적으로 재시도하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "RemoteDisconnected",
+   "연결 끊김",
+   "http.client"
+  ],
+  "checks": [
+   "같은 요청을 curl로 보내 결과를 비교합니다.",
+   "서버의 User-Agent 차단과 keep-alive 만료를 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/http.client.html#http.client.RemoteDisconnected"
+  ],
+  "kind": "none",
+  "note": "연결을 끊는 서버가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-http-incomplete-read",
+  "language": "python",
+  "category": "os",
+  "name": "http.client.IncompleteRead",
+  "messages": [
+   "IncompleteRead("
+  ],
+  "title": "응답 본문이 중간에 끊김",
+  "cause": "Content-Length나 청크 전송이 끝나기 전에 연결이 종료되었습니다.",
+  "fix": "다시 요청하고 받은 길이를 검증하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "IncompleteRead",
+   "다운로드 중단",
+   "청크"
+  ],
+  "checks": [
+   "예외의 partial 길이와 예상 길이를 비교합니다.",
+   "프록시나 로드 밸런서의 타임아웃을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/http.client.html#http.client.IncompleteRead"
+  ],
+  "kind": "none",
+  "note": "불완전한 응답을 보내는 서버가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-http-cannot-send",
+  "language": "python",
+  "category": "os",
+  "name": "http.client.CannotSendRequest",
+  "messages": [
+   "CannotSendRequest"
+  ],
+  "title": "이전 응답을 읽지 않고 재요청",
+  "cause": "한 HTTPConnection에서 응답을 처리하기 전에 다음 요청을 보냈습니다.",
+  "fix": "getresponse().read()를 마친 뒤 요청하거나 새 연결을 만드세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "CannotSendRequest",
+   "HTTPConnection",
+   "연결 재사용"
+  ],
+  "checks": [
+   "request와 getresponse가 짝을 이루는지 확인합니다.",
+   "여러 스레드가 연결 객체를 공유하지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/http.client.html#http.client.CannotSendRequest"
+  ],
+  "kind": "none",
+  "note": "HTTP 서버가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-futures-timeout",
+  "language": "python",
+  "category": "async",
+  "name": "concurrent.futures.TimeoutError",
+  "messages": [
+   "raise TimeoutError()"
+  ],
+  "title": "Future 결과 대기 시간 초과",
+  "cause": "result(timeout) 안에 작업이 끝나지 않았습니다. 작업은 취소되지 않고 계속 실행됩니다.",
+  "fix": "timeout을 조정하고 작업 자체의 종료 조건을 두세요.",
+  "bad": "from concurrent.futures import ThreadPoolExecutor\nimport time\nwith ThreadPoolExecutor() as p:\n    p.submit(time.sleep, 1).result(timeout=0.1)",
+  "good": "from concurrent.futures import ThreadPoolExecutor\nimport time\nwith ThreadPoolExecutor() as p:\n    p.submit(time.sleep, 0.1).result(timeout=5)",
+  "keywords": [
+   "future timeout",
+   "TimeoutError",
+   "스레드 풀"
+  ],
+  "checks": [
+   "작업이 I/O에서 멈추는지 단독 실행으로 확인합니다.",
+   "3.11부터 내장 TimeoutError와 같은 클래스임을 고려해 except 절을 작성합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/concurrent.futures.html#exception-classes"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-futures-broken-pool",
+  "language": "python",
+  "category": "async",
+  "name": "concurrent.futures.process.BrokenProcessPool",
+  "messages": [
+   "BrokenProcessPool"
+  ],
+  "title": "프로세스 풀이 중단됨",
+  "cause": "워커 프로세스가 비정상 종료(메모리 부족, os._exit 등)하여 풀을 더 쓸 수 없습니다.",
+  "fix": "종료 원인을 해결하고 새 풀을 만드세요.",
+  "bad": "import os\nfrom concurrent.futures import ProcessPoolExecutor\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor(1) as p:\n        p.submit(os._exit, 1).result()",
+  "good": "from concurrent.futures import ProcessPoolExecutor\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor(1) as p:\n        p.submit(abs, -1).result()",
+  "keywords": [
+   "BrokenProcessPool",
+   "워커 종료",
+   "multiprocessing"
+  ],
+  "checks": [
+   "시스템 로그에서 OOM 종료 여부를 확인합니다.",
+   "같은 입력을 풀 없이 직접 실행해 크래시를 재현합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.process.BrokenProcessPool"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-cfg-nosection",
+  "language": "python",
+  "category": "runtime",
+  "name": "configparser.NoSectionError",
+  "messages": [
+   "configparser.NoSectionError: No section"
+  ],
+  "title": "설정 섹션 없음",
+  "cause": "요청한 섹션이 파일에 없거나 read가 파일을 찾지 못해 조용히 건너뛰었습니다.",
+  "fix": "read의 반환 목록과 섹션 이름을 확인하세요.",
+  "bad": "import configparser\nconfigparser.ConfigParser().get(\"db\", \"host\")",
+  "good": "import configparser\nc = configparser.ConfigParser()\nc.read_string(\"[db]\\nhost=x\")\nc.get(\"db\", \"host\")",
+  "keywords": [
+   "NoSectionError",
+   "설정 파일",
+   "configparser"
+  ],
+  "checks": [
+   "read()가 빈 리스트를 반환하는지 확인합니다.",
+   "섹션 이름의 대소문자를 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/configparser.html#configparser.NoSectionError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-cfg-nooption",
+  "language": "python",
+  "category": "runtime",
+  "name": "configparser.NoOptionError",
+  "messages": [
+   "configparser.NoOptionError: No option"
+  ],
+  "title": "설정 항목 없음",
+  "cause": "섹션은 있지만 요청한 키가 없습니다.",
+  "fix": "키를 추가하거나 fallback을 지정하세요.",
+  "bad": "import configparser\nc = configparser.ConfigParser()\nc.read_string(\"[db]\")\nc.get(\"db\", \"host\")",
+  "good": "import configparser\nc = configparser.ConfigParser()\nc.read_string(\"[db]\")\nc.get(\"db\", \"host\", fallback=\"localhost\")",
+  "keywords": [
+   "NoOptionError",
+   "fallback",
+   "설정 키"
+  ],
+  "checks": [
+   "해당 섹션의 options 목록을 출력합니다.",
+   "환경별 설정 파일에 키가 빠지지 않았는지 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/configparser.html#configparser.NoOptionError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-cfg-noheader",
+  "language": "python",
+  "category": "runtime",
+  "name": "configparser.MissingSectionHeaderError",
+  "messages": [
+   "File contains no section headers"
+  ],
+  "title": "섹션 머리글 없는 설정 파일",
+  "cause": "첫 설정 줄 앞에 [section]이 없습니다. BOM이 원인인 경우도 있습니다.",
+  "fix": "섹션 머리글을 추가하거나 encoding=\"utf-8-sig\"로 읽으세요.",
+  "bad": "import configparser\nconfigparser.ConfigParser().read_string(\"host=x\")",
+  "good": "import configparser\nconfigparser.ConfigParser().read_string(\"[db]\\nhost=x\")",
+  "keywords": [
+   "section header",
+   "ini 파일",
+   "BOM"
+  ],
+  "checks": [
+   "파일 첫 줄에 대괄호 섹션이 있는지 확인합니다.",
+   "repr로 첫 줄에 \\ufeff가 있는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/configparser.html#configparser.MissingSectionHeaderError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-cfg-duplicate",
+  "language": "python",
+  "category": "runtime",
+  "name": "configparser.DuplicateOptionError",
+  "messages": [
+   "configparser.DuplicateOptionError"
+  ],
+  "title": "설정 키 중복",
+  "cause": "같은 섹션에 같은 키가 두 번 있습니다. 키는 기본적으로 대소문자를 구분하지 않습니다.",
+  "fix": "중복 키 중 하나를 삭제하세요.",
+  "bad": "import configparser\nconfigparser.ConfigParser().read_string(\"[a]\\nk=1\\nK=2\")",
+  "good": "import configparser\nconfigparser.ConfigParser().read_string(\"[a]\\nk=1\")",
+  "keywords": [
+   "DuplicateOptionError",
+   "중복 키",
+   "configparser"
+  ],
+  "checks": [
+   "메시지의 줄 번호와 섹션을 확인합니다.",
+   "자동 생성 도구가 키를 덧붙이지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/configparser.html#configparser.DuplicateOptionError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-cfg-interpolation",
+  "language": "python",
+  "category": "runtime",
+  "name": "configparser.InterpolationSyntaxError",
+  "messages": [
+   "'%' must be followed by '%' or '('"
+  ],
+  "title": "설정 값의 % 보간 오류",
+  "cause": "값의 % 문자가 보간 문법으로 해석되었습니다. 비밀번호와 로그 형식에서 흔합니다.",
+  "fix": "%%로 이스케이프하거나 interpolation=None을 사용하세요.",
+  "bad": "import configparser\nc = configparser.ConfigParser()\nc.read_string(\"[a]\\np=50%\")\nc.get(\"a\", \"p\")",
+  "good": "import configparser\nc = configparser.ConfigParser(interpolation=None)\nc.read_string(\"[a]\\np=50%\")\nc.get(\"a\", \"p\")",
+  "keywords": [
+   "보간",
+   "퍼센트 이스케이프",
+   "InterpolationSyntaxError"
+  ],
+  "checks": [
+   "문제 키의 값에 단독 %가 있는지 확인합니다.",
+   "보간 기능이 실제로 필요한지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/configparser.html#interpolation-of-values"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-xml-parse",
+  "language": "python",
+  "category": "runtime",
+  "name": "xml.etree.ElementTree.ParseError",
+  "messages": [
+   "xml.etree.ElementTree.ParseError: mismatched tag"
+  ],
+  "title": "XML 태그 짝이 맞지 않음",
+  "cause": "여는 태그와 닫는 태그 이름이나 순서가 다릅니다.",
+  "fix": "올바른 XML 생성기를 쓰고 태그 중첩을 바로잡으세요.",
+  "bad": "import xml.etree.ElementTree as ET\nET.fromstring(\"<a><b></a>\")",
+  "good": "import xml.etree.ElementTree as ET\nET.fromstring(\"<a><b/></a>\")",
+  "keywords": [
+   "XML 파싱",
+   "mismatched tag",
+   "ParseError"
+  ],
+  "checks": [
+   "예외의 position(줄, 열) 주변을 확인합니다.",
+   "HTML을 XML 파서로 읽고 있지 않은지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/xml.etree.elementtree.html#xml.etree.ElementTree.ParseError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-xml-token",
+  "language": "python",
+  "category": "runtime",
+  "name": "xml.etree.ElementTree.ParseError",
+  "messages": [
+   "not well-formed (invalid token)"
+  ],
+  "title": "XML에 잘못된 문자",
+  "cause": "& 를 이스케이프하지 않았거나 인코딩이 선언과 다릅니다.",
+  "fix": "&amp;로 이스케이프하고 인코딩을 맞추세요.",
+  "bad": "import xml.etree.ElementTree as ET\nET.fromstring(\"<a>x & y</a>\")",
+  "good": "import xml.etree.ElementTree as ET\nET.fromstring(\"<a>x &amp; y</a>\")",
+  "keywords": [
+   "invalid token",
+   "XML 이스케이프",
+   "인코딩"
+  ],
+  "checks": [
+   "표시된 열의 문자가 &, < 인지 확인합니다.",
+   "바이트로 읽어 XML 선언의 encoding과 비교합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/xml.etree.elementtree.html#xml.etree.ElementTree.ParseError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-expat",
+  "language": "python",
+  "category": "runtime",
+  "name": "xml.parsers.expat.ExpatError",
+  "messages": [
+   "xml.parsers.expat.ExpatError: no element found"
+  ],
+  "title": "비어 있거나 잘린 XML",
+  "cause": "루트 요소가 없거나 문서가 끝까지 전달되지 않았습니다.",
+  "fix": "입력 전체를 읽었는지 확인하세요.",
+  "bad": "import xml.dom.minidom\nxml.dom.minidom.parseString(\"\")",
+  "good": "import xml.dom.minidom\nxml.dom.minidom.parseString(\"<a/>\")",
+  "keywords": [
+   "no element found",
+   "ExpatError",
+   "minidom"
+  ],
+  "checks": [
+   "입력 길이를 출력해 비어 있는지 확인합니다.",
+   "파일 객체를 두 번 읽어 두 번째가 비지 않았는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/pyexpat.html#xml.parsers.expat.ExpatError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-struct-error",
+  "language": "python",
+  "category": "runtime",
+  "name": "struct.error",
+  "messages": [
+   "struct.error: unpack requires a buffer of"
+  ],
+  "title": "바이너리 언팩 길이 불일치",
+  "cause": "format이 요구하는 바이트 수와 버퍼 길이가 다릅니다.",
+  "fix": "calcsize로 필요한 길이를 확인해 읽으세요.",
+  "bad": "import struct\nstruct.unpack(\"<I\", b\"ab\")",
+  "good": "import struct\nstruct.unpack(\"<I\", b\"abcd\")",
+  "keywords": [
+   "struct.error",
+   "unpack",
+   "바이너리"
+  ],
+  "checks": [
+   "struct.calcsize(fmt)와 len(data)를 비교합니다.",
+   "바이트 순서 접두어 없이 정렬 패딩이 생기지 않았는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/struct.html#struct.error"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-zlib-error",
+  "language": "python",
+  "category": "runtime",
+  "name": "zlib.error",
+  "messages": [
+   "zlib.error: Error -3 while decompressing data"
+  ],
+  "title": "압축 데이터 해제 실패",
+  "cause": "데이터가 zlib 형식이 아니거나 손상되었습니다. gzip·raw deflate를 혼동하기도 합니다.",
+  "fix": "형식에 맞는 wbits나 gzip 모듈을 사용하세요.",
+  "bad": "import zlib\nzlib.decompress(b\"not compressed\")",
+  "good": "import zlib\nzlib.decompress(zlib.compress(b\"x\"))",
+  "keywords": [
+   "zlib",
+   "incorrect header check",
+   "압축 해제"
+  ],
+  "checks": [
+   "첫 바이트로 zlib(78)과 gzip(1f8b)을 구분합니다.",
+   "텍스트 모드로 저장해 바이트가 변형되지 않았는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/zlib.html#zlib.error"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-gzip-bad",
+  "language": "python",
+  "category": "file",
+  "name": "gzip.BadGzipFile",
+  "messages": [
+   "gzip.BadGzipFile: Not a gzipped file"
+  ],
+  "title": "gzip 파일이 아님",
+  "cause": "gzip 매직 번호가 없는 데이터를 해제했습니다.",
+  "fix": "실제 형식을 확인하고 일반 파일은 그대로 읽으세요.",
+  "bad": "import gzip\ngzip.decompress(b\"plain\")",
+  "good": "import gzip\ngzip.decompress(gzip.compress(b\"plain\"))",
+  "keywords": [
+   "BadGzipFile",
+   "gzip",
+   "매직 번호"
+  ],
+  "checks": [
+   "파일이 1f 8b로 시작하는지 확인합니다.",
+   "HTTP 클라이언트가 이미 압축을 풀었는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/gzip.html#gzip.BadGzipFile"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-binascii-padding",
+  "language": "python",
+  "category": "runtime",
+  "name": "binascii.Error",
+  "messages": [
+   "binascii.Error: Incorrect padding"
+  ],
+  "title": "base64 패딩 오류",
+  "cause": "base64 문자열이 잘렸거나 = 패딩이 빠졌습니다.",
+  "fix": "원본 전체를 전달하거나 길이를 4의 배수로 패딩하세요.",
+  "bad": "import base64\nbase64.b64decode(\"YWI\")",
+  "good": "import base64\nbase64.b64decode(\"YWI=\")",
+  "keywords": [
+   "Incorrect padding",
+   "base64",
+   "디코딩"
+  ],
+  "checks": [
+   "문자열 길이를 4로 나눈 나머지를 확인합니다.",
+   "URL-safe 형식이면 urlsafe_b64decode를 사용합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/binascii.html#binascii.Error"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-statistics-error",
+  "language": "python",
+  "category": "runtime",
+  "name": "statistics.StatisticsError",
+  "messages": [
+   "statistics.StatisticsError"
+  ],
+  "title": "통계 계산에 데이터 부족",
+  "cause": "빈 데이터의 평균이나 값 하나의 표본분산을 계산했습니다.",
+  "fix": "데이터 개수를 먼저 검사하세요.",
+  "bad": "import statistics\nstatistics.mean([])",
+  "good": "import statistics\nstatistics.mean([1])",
+  "keywords": [
+   "StatisticsError",
+   "빈 데이터",
+   "평균"
+  ],
+  "checks": [
+   "계산 직전 len(data)를 확인합니다.",
+   "필터 조건이 모든 값을 제거하지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/statistics.html#statistics.StatisticsError"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-io-unsupported",
+  "language": "python",
+  "category": "file",
+  "name": "io.UnsupportedOperation",
+  "messages": [
+   "io.UnsupportedOperation: not writable"
+  ],
+  "title": "읽기 전용 파일에 쓰기",
+  "cause": "열기 모드가 허용하지 않는 작업을 했습니다.",
+  "fix": "목적에 맞는 모드(w, a, r+)로 여세요.",
+  "bad": "open(\"f\", \"w\").close()\nopen(\"f\").write(\"x\")",
+  "good": "with open(\"f\", \"w\") as f:\n    f.write(\"x\")",
+  "keywords": [
+   "UnsupportedOperation",
+   "파일 모드",
+   "not writable"
+  ],
+  "checks": [
+   "open의 mode 인자를 확인합니다.",
+   "표준 입력처럼 방향이 정해진 스트림에 쓰고 있지 않은지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/io.html#io.UnsupportedOperation"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-queue-empty",
+  "language": "python",
+  "category": "async",
+  "name": "queue.Empty",
+  "messages": [
+   "_queue.Empty"
+  ],
+  "title": "빈 큐에서 가져오기",
+  "cause": "get_nowait나 timeout이 지난 get을 빈 큐에서 호출했습니다.",
+  "fix": "except queue.Empty로 처리하고 종료 신호를 설계하세요.",
+  "bad": "import queue\nqueue.Queue().get_nowait()",
+  "good": "import queue\nq = queue.Queue()\nq.put(1)\nq.get_nowait()",
+  "keywords": [
+   "queue.Empty",
+   "get_nowait",
+   "생산자 소비자"
+  ],
+  "checks": [
+   "생산자가 실제로 put 했는지 확인합니다.",
+   "empty() 검사 후 get 하는 경쟁 조건 대신 예외를 처리합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/queue.html#queue.Empty"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-argparse-required",
+  "language": "python",
+  "category": "runtime",
+  "name": "argparse error",
+  "messages": [
+   "the following arguments are required"
+  ],
+  "title": "필수 명령행 인자 누락",
+  "cause": "argparse에 정의한 필수 인자를 전달하지 않았습니다.",
+  "fix": "--help로 사용법을 확인해 인자를 넘기세요.",
+  "bad": "import argparse\np = argparse.ArgumentParser()\np.add_argument(\"path\")\np.parse_args([])",
+  "good": "import argparse\np = argparse.ArgumentParser()\np.add_argument(\"path\")\np.parse_args([\"a\"])",
+  "keywords": [
+   "argparse",
+   "필수 인자",
+   "CLI"
+  ],
+  "checks": [
+   "usage 줄에서 필수 인자를 확인합니다.",
+   "IDE 실행 설정에 인자가 전달되는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/argparse.html"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-nospace",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 28]"
+  ],
+  "title": "디스크 공간 부족 (ENOSPC)",
+  "cause": "파일 시스템의 블록이나 inode가 모두 사용되었습니다.",
+  "fix": "불필요한 파일을 정리하거나 저장 위치를 바꾸세요.",
+  "bad": "import errno, os\nraise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))",
+  "good": "import errno, os\nprint(os.strerror(errno.ENOSPC))",
+  "keywords": [
+   "ENOSPC",
+   "디스크 가득",
+   "No space left"
+  ],
+  "checks": [
+   "df -h와 df -i로 용량과 inode를 확인합니다.",
+   "TMPDIR이 가득 찬 파티션인지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.ENOSPC"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-addrinuse",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 98]"
+  ],
+  "title": "포트가 이미 사용 중 (EADDRINUSE)",
+  "cause": "다른 프로세스가 같은 주소와 포트를 사용합니다.",
+  "fix": "기존 프로세스를 확인해 종료하거나 다른 포트를 지정하세요.",
+  "bad": "import errno, os\nraise OSError(errno.EADDRINUSE, os.strerror(errno.EADDRINUSE))",
+  "good": "import errno, os\nprint(os.strerror(errno.EADDRINUSE))",
+  "keywords": [
+   "EADDRINUSE",
+   "Address already in use",
+   "포트 충돌"
+  ],
+  "checks": [
+   "ss -ltnp 또는 lsof -i로 점유 프로세스를 확인합니다.",
+   "이전 서버 인스턴스가 남아 있는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EADDRINUSE"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-addrnotavail",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 99]"
+  ],
+  "title": "할당할 수 없는 주소 (EADDRNOTAVAIL)",
+  "cause": "현재 컴퓨터에 없는 IP에 bind하려 했습니다.",
+  "fix": "127.0.0.1, 0.0.0.0 또는 실제 인터페이스 주소를 사용하세요.",
+  "bad": "import errno, os\nraise OSError(errno.EADDRNOTAVAIL, os.strerror(errno.EADDRNOTAVAIL))",
+  "good": "import errno, os\nprint(os.strerror(errno.EADDRNOTAVAIL))",
+  "keywords": [
+   "EADDRNOTAVAIL",
+   "bind",
+   "IP 주소"
+  ],
+  "checks": [
+   "ip addr의 주소와 설정값을 비교합니다.",
+   "컨테이너 안에서 호스트 IP를 bind하지 않는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EADDRNOTAVAIL"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-emfile",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 24]"
+  ],
+  "title": "열린 파일이 너무 많음 (EMFILE)",
+  "cause": "프로세스의 파일 디스크립터 한도에 도달했습니다.",
+  "fix": "파일·소켓을 닫도록 with를 사용하고 누수를 고치세요.",
+  "bad": "import errno, os\nraise OSError(errno.EMFILE, os.strerror(errno.EMFILE))",
+  "good": "import errno, os\nprint(os.strerror(errno.EMFILE))",
+  "keywords": [
+   "EMFILE",
+   "Too many open files",
+   "fd 누수"
+  ],
+  "checks": [
+   "/proc/<pid>/fd 개수가 계속 늘어나는지 확인합니다.",
+   "ulimit -n 값을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EMFILE"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-notempty",
+  "language": "python",
+  "category": "file",
+  "name": "OSError",
+  "messages": [
+   "[Errno 39]"
+  ],
+  "title": "비어 있지 않은 디렉터리 삭제",
+  "cause": "os.rmdir은 빈 디렉터리만 삭제합니다.",
+  "fix": "내용을 확인한 뒤 shutil.rmtree를 신중히 사용하세요.",
+  "bad": "import errno, os\nraise OSError(errno.ENOTEMPTY, os.strerror(errno.ENOTEMPTY))",
+  "good": "import errno, os\nprint(os.strerror(errno.ENOTEMPTY))",
+  "keywords": [
+   "ENOTEMPTY",
+   "Directory not empty",
+   "rmdir"
+  ],
+  "checks": [
+   "숨김 파일을 포함해 목록을 확인합니다.",
+   "삭제 대상 경로가 의도한 곳인지 출력합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.ENOTEMPTY"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-nametoolong",
+  "language": "python",
+  "category": "file",
+  "name": "OSError",
+  "messages": [
+   "[Errno 36]"
+  ],
+  "title": "파일 이름이 너무 긺",
+  "cause": "경로 구성 요소가 파일 시스템 제한을 넘었습니다.",
+  "fix": "이름을 줄이거나 해시를 사용하세요.",
+  "bad": "import errno, os\nraise OSError(errno.ENAMETOOLONG, os.strerror(errno.ENAMETOOLONG))",
+  "good": "import errno, os\nprint(os.strerror(errno.ENAMETOOLONG))",
+  "keywords": [
+   "ENAMETOOLONG",
+   "File name too long",
+   "긴 파일명"
+  ],
+  "checks": [
+   "UTF-8 바이트 길이를 확인합니다.",
+   "파일 내용이 실수로 경로 인자로 전달되지 않았는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.ENAMETOOLONG"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-rofs",
+  "language": "python",
+  "category": "file",
+  "name": "OSError",
+  "messages": [
+   "[Errno 30]"
+  ],
+  "title": "읽기 전용 파일 시스템 (EROFS)",
+  "cause": "읽기 전용으로 마운트된 위치에 쓰려 했습니다.",
+  "fix": "쓰기 가능한 디렉터리를 사용하세요.",
+  "bad": "import errno, os\nraise OSError(errno.EROFS, os.strerror(errno.EROFS))",
+  "good": "import errno, os\nprint(os.strerror(errno.EROFS))",
+  "keywords": [
+   "EROFS",
+   "Read-only file system",
+   "컨테이너"
+  ],
+  "checks": [
+   "mount 출력에서 ro 옵션을 확인합니다.",
+   "서버리스·컨테이너 환경이면 /tmp 등 허용된 경로를 씁니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EROFS"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-xdev",
+  "language": "python",
+  "category": "file",
+  "name": "OSError",
+  "messages": [
+   "[Errno 18]"
+  ],
+  "title": "다른 장치 간 이름 변경 (EXDEV)",
+  "cause": "os.rename·replace로 서로 다른 파일 시스템 사이를 이동했습니다.",
+  "fix": "shutil.move를 사용하세요.",
+  "bad": "import errno, os\nraise OSError(errno.EXDEV, os.strerror(errno.EXDEV))",
+  "good": "import errno, os\nprint(os.strerror(errno.EXDEV))",
+  "keywords": [
+   "EXDEV",
+   "Invalid cross-device link",
+   "shutil.move"
+  ],
+  "checks": [
+   "원본과 대상의 마운트 지점을 비교합니다.",
+   "원자적 교체가 필요하면 임시 파일을 대상 폴더에 만듭니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EXDEV"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-netunreach",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 101]"
+  ],
+  "title": "네트워크에 도달할 수 없음",
+  "cause": "목적지로 가는 경로가 없습니다. IPv6 경로가 없는 환경에서도 발생합니다.",
+  "fix": "네트워크 연결과 라우팅을 확인하세요.",
+  "bad": "import errno, os\nraise OSError(errno.ENETUNREACH, os.strerror(errno.ENETUNREACH))",
+  "good": "import errno, os\nprint(os.strerror(errno.ENETUNREACH))",
+  "keywords": [
+   "ENETUNREACH",
+   "Network is unreachable",
+   "라우팅"
+  ],
+  "checks": [
+   "ip route에 기본 경로가 있는지 확인합니다.",
+   "IPv6 주소로만 접속을 시도하는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.ENETUNREACH"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-errno-hostunreach",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[Errno 113]"
+  ],
+  "title": "호스트에 도달할 수 없음 (EHOSTUNREACH)",
+  "cause": "대상 호스트까지의 경로가 없거나 방화벽이 거부합니다.",
+  "fix": "대상 전원, 방화벽, VPN 상태를 확인하세요.",
+  "bad": "import errno, os\nraise OSError(errno.EHOSTUNREACH, os.strerror(errno.EHOSTUNREACH))",
+  "good": "import errno, os\nprint(os.strerror(errno.EHOSTUNREACH))",
+  "keywords": [
+   "EHOSTUNREACH",
+   "No route to host",
+   "방화벽"
+  ],
+  "checks": [
+   "같은 망에서 ping과 포트 접속을 시험합니다.",
+   "방화벽의 reject 규칙을 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/errno.html#errno.EHOSTUNREACH"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-winerror-32",
+  "language": "python",
+  "category": "os",
+  "name": "PermissionError",
+  "messages": [
+   "[WinError 32]"
+  ],
+  "title": "다른 프로세스가 파일 사용 중 (WinError 32)",
+  "cause": "Windows에서 열려 있는 파일을 삭제하거나 이름을 바꾸려 했습니다.",
+  "fix": "파일을 with로 닫고 점유 프로그램을 종료하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "WinError 32",
+   "파일 잠김",
+   "Windows"
+  ],
+  "checks": [
+   "삭제 전에 모든 파일 객체가 닫혔는지 확인합니다.",
+   "백신, 편집기, 동기화 프로그램의 점유를 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/exceptions.html#OSError.winerror"
+  ],
+  "kind": "none",
+  "note": "Windows 전용이라 실행하지 않음"
+ },
+ {
+  "id": "python-winerror-10048",
+  "language": "python",
+  "category": "os",
+  "name": "OSError",
+  "messages": [
+   "[WinError 10048]"
+  ],
+  "title": "Windows 소켓 주소 중복 사용",
+  "cause": "같은 주소와 포트에 이미 바인딩된 소켓이 있습니다.",
+  "fix": "점유 프로세스를 종료하거나 포트를 바꾸세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "WinError 10048",
+   "포트 충돌",
+   "Windows"
+  ],
+  "checks": [
+   "netstat -ano로 PID를 확인합니다.",
+   "서버가 중복 실행되었는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/exceptions.html#OSError.winerror"
+  ],
+  "kind": "none",
+  "note": "Windows 전용이라 실행하지 않음"
+ },
+ {
+  "id": "python-pip-resolution-impossible",
+  "language": "python",
+  "category": "pip",
+  "name": "ResolutionImpossible",
+  "messages": [
+   "ResolutionImpossible"
+  ],
+  "title": "의존성 버전 충돌",
+  "cause": "요청한 패키지들의 버전 제약을 동시에 만족하는 조합이 없습니다.",
+  "fix": "충돌하는 제약을 완화하거나 호환 버전을 지정하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "ResolutionImpossible",
+   "의존성 충돌",
+   "pip"
+  ],
+  "checks": [
+   "메시지에 나열된 상충 요구사항을 찾습니다.",
+   "새 가상 환경에서 최소 목록부터 설치합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/topics/dependency-resolution/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-subprocess-build",
+  "language": "python",
+  "category": "pip",
+  "name": "subprocess-exited-with-error",
+  "messages": [
+   "subprocess-exited-with-error"
+  ],
+  "title": "패키지 빌드 하위 프로세스 실패",
+  "cause": "소스 배포판을 빌드하다가 컴파일러, 헤더, 빌드 의존성 문제로 실패했습니다.",
+  "fix": "위쪽 첫 오류를 확인해 도구를 설치하거나 wheel이 있는 버전을 쓰세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "subprocess-exited-with-error",
+   "빌드 실패",
+   "wheel"
+  ],
+  "checks": [
+   "로그에서 최초의 error 줄을 찾습니다.",
+   "현재 Python 버전용 wheel이 배포되는지 확인합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/reference/build-system/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-wheel-failed",
+  "language": "python",
+  "category": "pip",
+  "name": "Failed to build",
+  "messages": [
+   "Failed to build installable wheels"
+  ],
+  "title": "wheel 빌드 실패",
+  "cause": "네이티브 확장 컴파일 등에 필요한 환경이 없습니다.",
+  "fix": "운영체제용 컴파일러와 개발 헤더를 설치하거나 지원 버전을 사용하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "wheel 빌드",
+   "컴파일러",
+   "pip install"
+  ],
+  "checks": [
+   "실패한 패키지 이름을 확인합니다.",
+   "패키지 문서의 빌드 요구 도구를 확인합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/reference/build-system/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-hash-mismatch",
+  "language": "python",
+  "category": "pip",
+  "name": "pip hash mismatch",
+  "messages": [
+   "THESE PACKAGES DO NOT MATCH THE HASHES"
+  ],
+  "title": "패키지 해시 불일치",
+  "cause": "내려받은 파일이 requirements의 --hash 값과 다릅니다.",
+  "fix": "출처와 변조 여부를 확인한 뒤에만 해시를 갱신하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "해시 검증",
+   "pip --hash",
+   "보안"
+  ],
+  "checks": [
+   "pip 캐시를 지우고 다시 받아 봅니다.",
+   "인덱스 URL이 의도한 저장소인지 확인합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/topics/secure-installs/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-permission",
+  "language": "python",
+  "category": "pip",
+  "name": "pip PermissionError",
+  "messages": [
+   "Could not install packages due to an OSError"
+  ],
+  "title": "설치 중 OSError",
+  "cause": "설치 경로 권한이 없거나 파일이 사용 중이거나 경로가 너무 깁니다.",
+  "fix": "가상 환경에 설치하고 관리자 권한 설치는 피하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "pip 권한",
+   "OSError",
+   "가상 환경"
+  ],
+  "checks": [
+   "메시지의 Errno와 경로를 확인합니다.",
+   "python -m pip -V로 설치 대상 환경을 확인합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/user_guide/#user-installs"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-ssl",
+  "language": "python",
+  "category": "pip",
+  "name": "pip SSL warning",
+  "messages": [
+   "SSLError(SSLCertVerificationError"
+  ],
+  "title": "pip의 인증서 검증 실패",
+  "cause": "프록시나 사설 인덱스의 CA를 pip가 신뢰하지 않습니다.",
+  "fix": "--cert 또는 pip 설정의 cert에 올바른 CA 번들을 지정하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "pip 인증서",
+   "프록시",
+   "--cert"
+  ],
+  "checks": [
+   "pip config list로 인덱스와 프록시를 확인합니다.",
+   "--trusted-host로 검증을 우회하지 말고 CA를 설치합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/topics/https-certificates/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-pip-requires-python",
+  "language": "python",
+  "category": "pip",
+  "name": "Requires-Python",
+  "messages": [
+   "Ignored the following versions that require a different python version"
+  ],
+  "title": "Python 버전 조건 불일치",
+  "cause": "패키지의 Requires-Python이 현재 인터프리터를 제외합니다.",
+  "fix": "지원되는 Python 버전의 환경을 쓰거나 호환 패키지 버전을 지정하세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "Requires-Python",
+   "버전 호환",
+   "pip"
+  ],
+  "checks": [
+   "python --version과 패키지의 지원 버전을 비교합니다.",
+   "가상 환경이 의도한 인터프리터로 만들어졌는지 확인합니다."
+  ],
+  "sources": [
+   "https://pip.pypa.io/en/stable/cli/pip_install/"
+  ],
+  "kind": "none",
+  "note": "pip 설치 환경과 패키지 인덱스가 필요해 실행하지 않음"
+ },
+ {
+  "id": "python-module-no-main",
+  "language": "python",
+  "category": "module",
+  "name": "No module named __main__",
+  "messages": [
+   "is a package and cannot be directly executed"
+  ],
+  "title": "패키지를 직접 실행할 수 없음",
+  "cause": "__main__.py가 없는 패키지를 python -m으로 실행했습니다.",
+  "fix": "__main__.py를 추가하거나 실행할 하위 모듈을 지정하세요.",
+  "bad": "import os, sys, subprocess\nos.mkdir(\"pkg\")\nopen(\"pkg/__init__.py\", \"w\").close()\nsys.exit(subprocess.run([sys.executable, \"-m\", \"pkg\"]).returncode)",
+  "good": "import os, sys, subprocess\nos.mkdir(\"pkg\")\nopen(\"pkg/__init__.py\", \"w\").close()\nopen(\"pkg/__main__.py\", \"w\").close()\nsys.exit(subprocess.run([sys.executable, \"-m\", \"pkg\"]).returncode)",
+  "keywords": [
+   "__main__",
+   "python -m",
+   "패키지 실행"
+  ],
+  "checks": [
+   "패키지 폴더에 __main__.py가 있는지 확인합니다.",
+   "실행하려던 모듈 경로를 점으로 연결해 지정했는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/__main__.html"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-module-relative",
+  "language": "python",
+  "category": "module",
+  "name": "ImportError",
+  "messages": [
+   "attempted relative import with no known parent package"
+  ],
+  "title": "패키지 없이 상대 import",
+  "cause": "패키지 내부 모듈을 파일 경로로 직접 실행했습니다.",
+  "fix": "프로젝트 루트에서 python -m 패키지.모듈로 실행하세요.",
+  "bad": "from . import helper",
+  "good": "import os",
+  "keywords": [
+   "상대 import",
+   "parent package",
+   "python -m"
+  ],
+  "checks": [
+   "실행 명령이 파일 경로인지 -m 형식인지 확인합니다.",
+   "패키지 루트가 sys.path에 있는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/reference/import.html#package-relative-imports"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-module-circular",
+  "language": "python",
+  "category": "module",
+  "name": "AttributeError",
+  "messages": [
+   "partially initialized module"
+  ],
+  "title": "순환 import",
+  "cause": "모듈이 초기화를 마치기 전에 서로를 참조합니다. 표준 모듈과 같은 파일 이름도 원인입니다.",
+  "fix": "공통 코드를 분리하거나 import 위치를 옮기고 가리는 파일 이름을 바꾸세요.",
+  "bad": "import os, sys\nos.mkdir(\"lib\")\nsys.path.append(\"lib\")\nopen(\"lib/a.py\", \"w\").write(\"import b\\nX = 1\\n\")\nopen(\"lib/b.py\", \"w\").write(\"import a\\nprint(a.X)\\n\")\nimport a",
+  "good": "import os, sys\nos.mkdir(\"lib\")\nsys.path.append(\"lib\")\nopen(\"lib/a.py\", \"w\").write(\"import b\\nX = 1\\n\")\nopen(\"lib/b.py\", \"w\").write(\"Y = 2\\n\")\nimport a",
+  "keywords": [
+   "순환 참조",
+   "circular import",
+   "partially initialized"
+  ],
+  "checks": [
+   "traceback의 import 순서에서 고리를 찾습니다.",
+   "random.py 같은 파일이 표준 모듈을 가리는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/faq/programming.html#how-can-i-have-modules-that-mutually-import-each-other"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-module-not-package",
+  "language": "python",
+  "category": "module",
+  "name": "ModuleNotFoundError",
+  "messages": [
+   "is not a package"
+  ],
+  "title": "모듈을 패키지처럼 import",
+  "cause": "하위 모듈을 가져오려는 대상이 단일 파일 모듈입니다. 같은 이름의 로컬 파일이 가리는 경우가 많습니다.",
+  "fix": "로컬 파일 이름을 바꾸거나 올바른 import 경로를 사용하세요.",
+  "bad": "import os.path.sub",
+  "good": "import os.path",
+  "keywords": [
+   "is not a package",
+   "이름 충돌",
+   "import"
+  ],
+  "checks": [
+   "import한 모듈의 __file__ 위치를 출력합니다.",
+   "프로젝트에 라이브러리와 같은 이름의 .py가 있는지 확인합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/reference/import.html#packages"
+  ],
+  "kind": "python"
+ },
+ {
+  "id": "python-venv-ensurepip",
+  "language": "python",
+  "category": "pip",
+  "name": "ensurepip is not available",
+  "messages": [
+   "ensurepip is not available"
+  ],
+  "title": "venv 생성 시 ensurepip 없음",
+  "cause": "일부 Linux 배포판은 venv에 필요한 ensurepip를 별도 패키지로 제공합니다.",
+  "fix": "배포판의 python3-venv 패키지를 설치한 뒤 다시 만드세요.",
+  "bad": "",
+  "good": "",
+  "keywords": [
+   "ensurepip",
+   "python3-venv",
+   "가상 환경"
+  ],
+  "checks": [
+   "python3 --version에 맞는 venv 패키지를 확인합니다.",
+   "실패로 남은 가상 환경 폴더를 지우고 재생성합니다."
+  ],
+  "sources": [
+   "https://docs.python.org/3/library/venv.html"
+  ],
+  "kind": "none",
+  "note": "배포판 패키지 구성이 필요해 실행하지 않음"
+ }
+]

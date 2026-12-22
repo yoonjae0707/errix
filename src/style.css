@@ -358,3 +358,13 @@ progress { width: 100%; height: 8px; accent-color: var(--link); }
 .load-more { display: flex; margin: 16px auto 0; }
 .official-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin-top: 8px; list-style: none; }
 .official-sources a { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: .89rem; }
+
+.log-analysis { padding: 14px 16px; margin-bottom: 14px; display: grid; gap: 8px; }
+.log-analysis h3, .log-analysis p { margin: 0; }
+.log-analysis > ol { list-style: none; margin: 0; padding: 0; }
+.log-analysis > ol > li { display: grid; gap: 5px; padding: 10px 0; border-top: 1px solid var(--border); min-width: 0; }
+.log-analysis .metadata { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.log-analysis ul { margin: 0; padding-left: 18px; }
+.log-analysis ul a { display: inline-block; padding-block: 6px; }
+.analysis-message { overflow-wrap: anywhere; font-size: .85rem; }
+.first-fix { color: var(--accent-foreground); }

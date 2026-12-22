@@ -1,0 +1,5370 @@
+[
+ {
+  "id": "ts-2322",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2322",
+  "messages": [
+   "is not assignable to type"
+  ],
+  "title": "대입하는 값의 타입이 선언과 다른 오류",
+  "cause": "변수·속성의 선언 타입에 대입할 수 없는 타입의 값을 넣었습니다.",
+  "fix": "값을 선언 타입에 맞게 만들거나 선언 타입을 실제 데이터에 맞게 수정하세요.",
+  "bad": "const n: number = 'a';",
+  "good": "const n: number = 1;",
+  "checks": [
+   "오류 메시지의 두 타입 중 어느 쪽이 의도한 것인지 정합니다.",
+   "객체라면 중첩 속성까지 내려가 처음 어긋나는 속성을 찾습니다."
+  ],
+  "keywords": [
+   "타입 불일치",
+   "대입",
+   "assignable",
+   "TS2322"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2322",
+  "spec_ids": [
+   "TS2322"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2345",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2345",
+  "messages": [
+   "is not assignable to parameter of type"
+  ],
+  "title": "인수 타입이 매개변수와 맞지 않는 오류",
+  "cause": "함수 호출에 넘긴 인수의 타입이 시그니처의 매개변수 타입에 대입되지 않습니다.",
+  "fix": "호출 전에 값을 변환하거나 좁히고, 필요하면 매개변수 타입을 넓히세요.",
+  "bad": "function f(n: number) {}\nf('1');",
+  "good": "function f(n: number) {}\nf(Number('1'));",
+  "checks": [
+   "몇 번째 인수가 표시됐는지 확인합니다.",
+   "문자열 입력값이라면 Number 등으로 변환했는지 확인합니다."
+  ],
+  "keywords": [
+   "인수 타입",
+   "함수 호출",
+   "argument",
+   "TS2345"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2345",
+  "spec_ids": [
+   "TS2345"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2339",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2339",
+  "messages": [
+   "does not exist on type"
+  ],
+  "title": "타입에 없는 속성에 접근하는 오류",
+  "cause": "선언된 타입에 존재하지 않는 속성 이름을 사용했습니다.",
+  "fix": "속성 이름의 오타를 고치거나 타입에 속성을 선언하고, 유니언이면 먼저 타입을 좁히세요.",
+  "bad": "const u = { name: 'a' };\nu.age;",
+  "good": "const u = { name: 'a', age: 1 };\nu.age;",
+  "checks": [
+   "유니언 타입의 일부 멤버에만 있는 속성인지 확인합니다.",
+   "DOM 요소라면 HTMLInputElement처럼 구체 타입인지 확인합니다."
+  ],
+  "keywords": [
+   "속성 없음",
+   "property",
+   "존재하지 않음",
+   "TS2339"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2339",
+  "spec_ids": [
+   "TS2339"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2304",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2304",
+  "messages": [
+   "Cannot find name"
+  ],
+  "title": "선언되지 않은 이름을 사용하는 오류",
+  "cause": "현재 스코프와 포함된 라이브러리 어디에도 해당 이름의 선언이 없습니다.",
+  "fix": "오타를 고치거나 import·선언을 추가하고, 런타임 전역이라면 타입 패키지를 설치하세요.",
+  "bad": "missingValue;",
+  "good": "const missingValue = 1;\nmissingValue;",
+  "checks": [
+   "이름이 다른 모듈의 export라면 import가 있는지 확인합니다.",
+   "tsconfig의 lib와 types에 필요한 선언이 포함됐는지 확인합니다."
+  ],
+  "keywords": [
+   "이름 찾기 실패",
+   "cannot find name",
+   "선언 누락",
+   "TS2304"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2304",
+  "spec_ids": [
+   "TS2304"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2552",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2552",
+  "messages": [
+   "'. Did you mean '"
+  ],
+  "title": "비슷한 이름을 잘못 입력한 참조 오류",
+  "cause": "선언되지 않은 이름을 썼으며 컴파일러가 유사한 선언을 발견했습니다.",
+  "fix": "제안된 이름이 의도한 대상인지 확인하고 철자를 바로잡으세요.",
+  "bad": "const counter = 1;\ncountr;",
+  "good": "const counter = 1;\ncounter;",
+  "checks": [
+   "대소문자까지 정확히 같은지 비교합니다.",
+   "제안 이름이 다른 의미의 변수는 아닌지 확인합니다."
+  ],
+  "keywords": [
+   "오타",
+   "did you mean",
+   "이름 제안",
+   "TS2552"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2552",
+  "spec_ids": [
+   "TS2552"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2551",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2551",
+  "messages": [
+   "'? Did you mean"
+  ],
+  "title": "속성 이름 오타가 의심되는 오류",
+  "cause": "타입에 없는 속성을 참조했고 이름이 비슷한 속성이 존재합니다.",
+  "fix": "제안된 속성 이름으로 수정하거나 새 속성이 필요하면 타입에 추가하세요.",
+  "bad": "const u = { username: 'a' };\nu.userName;",
+  "good": "const u = { username: 'a' };\nu.username;",
+  "checks": [
+   "API 응답 필드의 실제 철자를 확인합니다.",
+   "단수·복수와 대소문자 차이를 확인합니다."
+  ],
+  "keywords": [
+   "속성 오타",
+   "did you mean",
+   "property typo",
+   "TS2551"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2551",
+  "spec_ids": [
+   "TS2551"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2307",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2307",
+  "messages": [
+   "or its corresponding type declarations"
+  ],
+  "title": "모듈을 찾지 못하는 오류",
+  "cause": "import 경로에 해당하는 파일, 패키지 또는 타입 선언을 해석할 수 없습니다.",
+  "fix": "패키지를 설치하고 경로·확장자·moduleResolution·paths 설정을 확인하세요.",
+  "bad": "import { a } from './nope';\na;",
+  "good": "const a = 1;\na;\nexport {};",
+  "checks": [
+   "상대 경로가 현재 파일 기준으로 맞는지 확인합니다.",
+   "tsc --traceResolution으로 탐색한 위치를 확인합니다."
+  ],
+  "keywords": [
+   "모듈 못 찾음",
+   "cannot find module",
+   "import",
+   "TS2307"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2307",
+  "spec_ids": [
+   "TS2307"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2554",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2554",
+  "messages": [
+   "arguments, but got"
+  ],
+  "title": "인수 개수가 맞지 않는 오류",
+  "cause": "함수가 요구하는 것보다 적거나 많은 인수를 전달했습니다.",
+  "fix": "필수 매개변수를 모두 전달하거나 선택적·나머지 매개변수로 선언하세요.",
+  "bad": "function f(a: number, b: number) {}\nf(1);",
+  "good": "function f(a: number, b = 0) {}\nf(1);",
+  "checks": [
+   "시그니처의 ? 표시와 기본값을 확인합니다.",
+   "콜백 등록 대신 실수로 직접 호출하지 않았는지 확인합니다."
+  ],
+  "keywords": [
+   "인수 개수",
+   "expected arguments",
+   "파라미터",
+   "TS2554"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2554",
+  "spec_ids": [
+   "TS2554"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2555",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2555",
+  "messages": [
+   "Expected at least"
+  ],
+  "title": "나머지 매개변수 함수에 필수 인수가 부족한 오류",
+  "cause": "가변 인수 함수에도 반드시 필요한 앞쪽 인수가 있는데 생략했습니다.",
+  "fix": "나머지 매개변수 앞의 필수 인수를 모두 전달하세요.",
+  "bad": "function f(a: string, ...rest: number[]) {}\nf();",
+  "good": "function f(a: string, ...rest: number[]) {}\nf('a');",
+  "checks": [
+   "... 앞에 선언된 매개변수 개수를 셉니다.",
+   "빈 배열을 전개해 호출하는 경로가 없는지 확인합니다."
+  ],
+  "keywords": [
+   "가변 인수",
+   "at least",
+   "rest 파라미터",
+   "TS2555"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2555",
+  "spec_ids": [
+   "TS2555"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2556",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2556",
+  "messages": [
+   "A spread argument must either have a tuple type or be passed to a rest parameter"
+  ],
+  "title": "전개 인수를 고정 매개변수에 넘기는 오류",
+  "cause": "길이를 알 수 없는 배열을 전개해 고정 개수 매개변수에 전달했습니다.",
+  "fix": "배열을 튜플 타입(as const 등)으로 만들거나 함수가 나머지 매개변수를 받게 하세요.",
+  "bad": "function f(a: number, b: number) {}\nconst xs = [1, 2];\nf(...xs);",
+  "good": "function f(a: number, b: number) {}\nconst xs = [1, 2] as const;\nf(...xs);",
+  "checks": [
+   "배열의 타입이 number[]처럼 길이 미정인지 확인합니다.",
+   "as const 적용 후 요소 타입이 맞는지 확인합니다."
+  ],
+  "keywords": [
+   "spread",
+   "전개 연산자",
+   "튜플",
+   "TS2556"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2556",
+  "spec_ids": [
+   "TS2556"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2558",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2558",
+  "messages": [
+   "type arguments, but got"
+  ],
+  "title": "타입 인수 개수가 맞지 않는 오류",
+  "cause": "제네릭 함수에 선언된 타입 매개변수와 다른 개수의 타입 인수를 지정했습니다.",
+  "fix": "타입 인수 개수를 맞추거나 생략해 추론에 맡기세요.",
+  "bad": "function f<T>(x: T) {}\nf<string, number>('a');",
+  "good": "function f<T>(x: T) {}\nf<string>('a');",
+  "checks": [
+   "타입 매개변수의 기본값 유무를 확인합니다.",
+   "라이브러리 버전 변경으로 시그니처가 바뀌었는지 확인합니다."
+  ],
+  "keywords": [
+   "타입 인수",
+   "type arguments",
+   "제네릭",
+   "TS2558"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2558",
+  "spec_ids": [
+   "TS2558"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7006",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7006",
+  "messages": [
+   "implicitly has an"
+  ],
+  "title": "매개변수가 암시적으로 any가 되는 오류",
+  "cause": "noImplicitAny 상태에서 타입을 추론할 근거가 없는 매개변수를 선언했습니다.",
+  "fix": "매개변수에 타입을 명시하거나 문맥 타입을 주는 선언에 콜백을 연결하세요.",
+  "bad": "function f(x) { return x; }",
+  "good": "function f(x: number) { return x; }",
+  "checks": [
+   "콜백이 타입이 지정된 위치에서 정의됐는지 확인합니다.",
+   "외부 라이브러리 콜백이면 타입 패키지 설치를 확인합니다."
+  ],
+  "keywords": [
+   "implicit any",
+   "암시적 any",
+   "noImplicitAny",
+   "TS7006"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7006",
+  "spec_ids": [
+   "TS7006"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7005",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7005",
+  "messages": [
+   "' implicitly has an '"
+  ],
+  "title": "변수가 암시적 any가 되는 오류",
+  "cause": "타입 선언과 추론 근거가 없는 변수가 any로 남는데 noImplicitAny가 켜져 있습니다.",
+  "fix": "변수에 타입을 선언하거나 초기값을 지정하세요.",
+  "bad": "declare const v;",
+  "good": "declare const v: string;",
+  "checks": [
+   "declare 선언이나 export 변수인지 확인합니다.",
+   "초기화 시점에 타입이 정해지는지 확인합니다."
+  ],
+  "keywords": [
+   "implicit any",
+   "변수 타입",
+   "noImplicitAny",
+   "TS7005"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7005",
+  "spec_ids": [
+   "TS7005"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7008",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS7008",
+  "messages": [
+   "Member '"
+  ],
+  "title": "클래스·타입 멤버가 암시적 any인 오류",
+  "cause": "타입 표기와 초기값 모두 없는 멤버를 선언했습니다.",
+  "fix": "멤버 타입을 명시하거나 초기값을 지정하세요.",
+  "bad": "interface A { x; }",
+  "good": "interface A { x: number; }",
+  "checks": [
+   "생성자에서 대입해 추론되는지 확인합니다.",
+   "인터페이스 멤버의 타입 누락을 확인합니다."
+  ],
+  "keywords": [
+   "implicit any",
+   "멤버",
+   "member",
+   "TS7008"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7008",
+  "spec_ids": [
+   "TS7008"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7010",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS7010",
+  "messages": [
+   ", which lacks return-type annotation, implicitly has an"
+  ],
+  "title": "반환 타입이 없어 암시적 any가 되는 오류",
+  "cause": "본문이 없는 함수 선언에 반환 타입이 없습니다.",
+  "fix": "선언에 반환 타입을 명시하세요.",
+  "bad": "declare function f();",
+  "good": "declare function f(): void;",
+  "checks": [
+   "declare 함수와 오버로드 시그니처를 점검합니다.",
+   "값을 반환하지 않으면 void를 지정합니다."
+  ],
+  "keywords": [
+   "반환 타입",
+   "return type",
+   "implicit any",
+   "TS7010"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7010",
+  "spec_ids": [
+   "TS7010"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7031",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7031",
+  "messages": [
+   "Binding element '"
+  ],
+  "title": "구조 분해 요소가 암시적 any인 오류",
+  "cause": "타입 표기 없는 객체·배열 패턴 매개변수의 요소 타입을 추론할 수 없습니다.",
+  "fix": "패턴 전체에 타입을 지정하세요.",
+  "bad": "function f({ a }) { return a; }",
+  "good": "function f({ a }: { a: number }) { return a; }",
+  "checks": [
+   "{a}: T 형태인지, {a: T} 로 잘못 쓰지 않았는지 확인합니다.",
+   "컴포넌트 props 타입을 선언했는지 확인합니다."
+  ],
+  "keywords": [
+   "binding element",
+   "구조 분해",
+   "destructuring",
+   "TS7031"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7031",
+  "spec_ids": [
+   "TS7031"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7034",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7034",
+  "messages": [
+   "in some locations where its type cannot be determined"
+  ],
+  "title": "빈 배열의 타입이 결정되지 않는 오류",
+  "cause": "빈 배열이 다른 함수에서 참조되기 전까지 요소 타입을 확정할 수 없습니다.",
+  "fix": "선언 시점에 배열 타입을 명시하세요.",
+  "bad": "function g() {\n  let xs = [];\n  const read = () => xs;\n  return read;\n}",
+  "good": "function g() {\n  let xs: number[] = [];\n  const read = () => xs;\n  return read;\n}",
+  "checks": [
+   "let x = [] 선언을 찾습니다.",
+   "클로저가 채워지기 전의 배열을 읽는지 확인합니다."
+  ],
+  "keywords": [
+   "evolving array",
+   "빈 배열",
+   "any[]",
+   "TS7034"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7034",
+  "spec_ids": [
+   "TS7034"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7053",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS7053",
+  "messages": [
+   "Element implicitly has an 'any' type because expression of type"
+  ],
+  "title": "문자열 키 인덱싱이 암시적 any가 되는 오류",
+  "cause": "객체 타입에 없는 임의의 string 키로 접근해 결과 타입을 알 수 없습니다.",
+  "fix": "키를 keyof 타입으로 좁히거나 Record 같은 인덱스 시그니처를 사용하세요.",
+  "bad": "const o = { a: 1 };\nfunction f(k: string) { return o[k]; }",
+  "good": "const o = { a: 1 };\nfunction f(k: keyof typeof o) { return o[k]; }",
+  "checks": [
+   "키 변수의 타입이 string인지 확인합니다.",
+   "Object.keys 결과를 그대로 인덱싱하는지 확인합니다."
+  ],
+  "keywords": [
+   "index signature",
+   "keyof",
+   "element implicitly any",
+   "TS7053"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7053",
+  "spec_ids": [
+   "TS7053"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7030",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS7030",
+  "messages": [
+   "Not all code paths return a value"
+  ],
+  "title": "일부 경로가 값을 반환하지 않는 오류",
+  "cause": "noImplicitReturns에서 어떤 분기는 값을 반환하고 다른 분기는 함수 끝에 도달합니다.",
+  "fix": "모든 경로에서 값을 반환하거나 명시적으로 undefined를 반환하세요.",
+  "bad": "function f(x: boolean) {\n  if (x) return 1;\n}",
+  "good": "function f(x: boolean) {\n  if (x) return 1;\n  return 0;\n}",
+  "checks": [
+   "else 없는 if와 switch의 누락 case를 확인합니다.",
+   "throw로 끝나야 하는 경로인지 검토합니다."
+  ],
+  "keywords": [
+   "noImplicitReturns",
+   "return 누락",
+   "code paths",
+   "TS7030"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7030",
+  "spec_ids": [
+   "TS7030"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noImplicitReturns"
+  ]
+ },
+ {
+  "id": "ts-7027",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS7027",
+  "messages": [
+   "Unreachable code detected"
+  ],
+  "title": "도달할 수 없는 코드 오류",
+  "cause": "return·throw·break 뒤처럼 실행되지 않는 문장이 있고 allowUnreachableCode가 false입니다.",
+  "fix": "불필요한 코드를 지우거나 제어 흐름을 수정하세요.",
+  "bad": "function f() {\n  return 1;\n  console;\n}",
+  "good": "function f() {\n  return 1;\n}",
+  "checks": [
+   "자동 세미콜론 삽입으로 return 뒤 값이 분리됐는지 확인합니다.",
+   "디버깅용 조기 return이 남았는지 확인합니다."
+  ],
+  "keywords": [
+   "unreachable",
+   "도달 불가",
+   "allowUnreachableCode",
+   "TS7027"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7027",
+  "spec_ids": [
+   "TS7027"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--allowUnreachableCode",
+   "false"
+  ]
+ },
+ {
+  "id": "ts-7029",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS7029",
+  "messages": [
+   "Fallthrough case in switch"
+  ],
+  "title": "switch case가 다음으로 흘러내리는 오류",
+  "cause": "noFallthroughCasesInSwitch에서 본문이 있는 case에 break·return이 없습니다.",
+  "fix": "case 끝에 break나 return을 추가하세요.",
+  "bad": "function f(n: number) {\n  switch (n) {\n    case 1:\n      console.log(1);\n    case 2:\n      return 2;\n  }\n}",
+  "good": "function f(n: number) {\n  switch (n) {\n    case 1:\n      console.log(1);\n      break;\n    case 2:\n      return 2;\n  }\n}",
+  "checks": [
+   "의도한 fallthrough라면 case를 본문 없이 연속 배치합니다.",
+   "마지막 case 이전의 모든 분기를 확인합니다."
+  ],
+  "keywords": [
+   "fallthrough",
+   "switch",
+   "break 누락",
+   "TS7029"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7029",
+  "spec_ids": [
+   "TS7029"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noFallthroughCasesInSwitch",
+   "--lib",
+   "es2022,dom"
+  ]
+ },
+ {
+  "id": "ts-6133",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS6133",
+  "messages": [
+   "is declared but its value is never read"
+  ],
+  "title": "선언 후 읽지 않는 이름 오류",
+  "cause": "noUnusedLocals 또는 noUnusedParameters에서 값이 사용되지 않습니다.",
+  "fix": "선언을 제거하거나 실제로 사용하고, 의도한 미사용 매개변수는 _ 접두어를 붙이세요.",
+  "bad": "function f() {\n  const unused = 1;\n}\nf();",
+  "good": "function f() {\n  const used = 1;\n  return used;\n}\nf();",
+  "checks": [
+   "리팩터링 뒤 남은 import·변수인지 확인합니다.",
+   "할당만 하고 읽지 않는지 확인합니다."
+  ],
+  "keywords": [
+   "noUnusedLocals",
+   "미사용 변수",
+   "unused",
+   "TS6133"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS6133",
+  "spec_ids": [
+   "TS6133"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noUnusedLocals"
+  ]
+ },
+ {
+  "id": "ts-6192",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS6192",
+  "messages": [
+   "All imports in import declaration are unused"
+  ],
+  "title": "import 선언 전체가 사용되지 않는 오류",
+  "cause": "noUnusedLocals에서 한 import 문의 모든 바인딩이 쓰이지 않습니다.",
+  "fix": "해당 import 문을 삭제하거나, 부수 효과만 필요하면 바인딩 없이 import하세요.",
+  "bad": "declare module 'm' { export const a: number; export const b: number; }\nexport {};\nimport { a, b } from 'm';",
+  "good": "declare namespace M { const a: number; }\nM.a;\nexport {};",
+  "checks": [
+   "IDE의 organize imports로 정리합니다.",
+   "타입 전용 사용인지 확인합니다."
+  ],
+  "keywords": [
+   "unused imports",
+   "import 미사용",
+   "noUnusedLocals",
+   "TS6192"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS6192",
+  "spec_ids": [
+   "TS6192"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noUnusedLocals",
+   "--target",
+   "es2022",
+   "--module",
+   "es2022"
+  ]
+ },
+ {
+  "id": "ts-6196",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS6196",
+  "messages": [
+   "is declared but never used"
+  ],
+  "title": "선언한 타입이 사용되지 않는 오류",
+  "cause": "noUnusedLocals에서 로컬 인터페이스·타입 별칭이 참조되지 않습니다.",
+  "fix": "타입 선언을 제거하거나 export·사용하세요.",
+  "bad": "export {};\ntype T = string;",
+  "good": "export type T = string;",
+  "checks": [
+   "함수 내부에 남은 임시 타입인지 확인합니다.",
+   "외부에서 써야 하면 export합니다."
+  ],
+  "keywords": [
+   "declared but never used",
+   "타입 미사용",
+   "unused type",
+   "TS6196"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS6196",
+  "spec_ids": [
+   "TS6196"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noUnusedLocals"
+  ]
+ },
+ {
+  "id": "ts-6198",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS6198",
+  "messages": [
+   "All destructured elements are unused"
+  ],
+  "title": "구조 분해한 값이 모두 미사용인 오류",
+  "cause": "noUnusedLocals에서 구조 분해 선언의 모든 요소를 읽지 않습니다.",
+  "fix": "구조 분해 문을 제거하거나 필요한 요소를 사용하세요.",
+  "bad": "export function f(o: { a: number; b: number }) {\n  const { a, b } = o;\n}",
+  "good": "export function f(o: { a: number; b: number }) {\n  const { a, b } = o;\n  return a + b;\n}",
+  "checks": [
+   "훅·함수 호출의 부수 효과만 필요한지 확인합니다.",
+   "필요한 요소만 남깁니다."
+  ],
+  "keywords": [
+   "destructured unused",
+   "구조 분해",
+   "noUnusedLocals",
+   "TS6198"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS6198",
+  "spec_ids": [
+   "TS6198"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noUnusedLocals"
+  ]
+ },
+ {
+  "id": "ts-2531",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2531",
+  "messages": [
+   "Object is possibly 'null"
+  ],
+  "title": "null일 수 있는 값을 사용하는 오류",
+  "cause": "strictNullChecks에서 null이 포함된 식의 멤버에 접근했습니다.",
+  "fix": "if 검사, ?. 또는 ??로 null을 처리하세요.",
+  "bad": "declare function get(): { a: number } | null;\nget().a;",
+  "good": "declare function get(): { a: number } | null;\nget()?.a;",
+  "checks": [
+   "식의 타입에 null이 들어오는 경로를 확인합니다.",
+   "비동기 콜백에서 좁히기가 풀렸는지 확인합니다."
+  ],
+  "keywords": [
+   "Object is possibly null",
+   "null 검사",
+   "strictNullChecks",
+   "TS2531"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2531",
+  "spec_ids": [
+   "TS2531"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2532",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2532",
+  "messages": [
+   "Object is possibly 'undefined"
+  ],
+  "title": "undefined일 수 있는 식을 사용하는 오류",
+  "cause": "undefined 가능성이 있는 식 결과의 멤버를 바로 사용했습니다.",
+  "fix": "변수에 담아 검사하거나 옵셔널 체이닝을 사용하세요.",
+  "bad": "[{ a: 1 }].find(x => x.a > 0).a;",
+  "good": "[{ a: 1 }].find(x => x.a > 0)?.a;",
+  "checks": [
+   "Map.get, find 결과인지 확인합니다.",
+   "noUncheckedIndexedAccess가 켜졌는지 확인합니다."
+  ],
+  "keywords": [
+   "Object is possibly undefined",
+   "옵셔널 체이닝",
+   "undefined",
+   "TS2532"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2532",
+  "spec_ids": [
+   "TS2532"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-18047",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS18047",
+  "messages": [
+   "is possibly 'null"
+  ],
+  "title": "null 가능성이 있는 변수 접근 오류",
+  "cause": "타입에 null이 포함된 이름을 검사 없이 사용했습니다.",
+  "fix": "null 여부를 먼저 검사하거나 기본값을 지정하세요.",
+  "bad": "function f(s: string | null) { return s.length; }",
+  "good": "function f(s: string | null) { return s?.length ?? 0; }",
+  "checks": [
+   "document.getElementById 같은 null 반환 API인지 확인합니다.",
+   "단언(!) 대신 실제 검사가 가능한지 검토합니다."
+  ],
+  "keywords": [
+   "is possibly null",
+   "null 가드",
+   "getElementById",
+   "TS18047"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS18047",
+  "spec_ids": [
+   "TS18047"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-18048",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS18048",
+  "messages": [
+   "is possibly 'undefined"
+  ],
+  "title": "undefined 가능성이 있는 변수 접근 오류",
+  "cause": "선택적 속성·매개변수처럼 undefined일 수 있는 이름을 그대로 사용했습니다.",
+  "fix": "조건문으로 좁히거나 기본값을 지정하세요.",
+  "bad": "function f(s?: string) { return s.length; }",
+  "good": "function f(s = '') { return s.length; }",
+  "checks": [
+   "?가 붙은 매개변수인지 확인합니다.",
+   "기본 매개변수로 대체할 수 있는지 확인합니다."
+  ],
+  "keywords": [
+   "is possibly undefined",
+   "선택적 매개변수",
+   "optional",
+   "TS18048"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS18048",
+  "spec_ids": [
+   "TS18048"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-18049",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS18049",
+  "messages": [
+   "is possibly 'null' or 'undefined"
+  ],
+  "title": "null 또는 undefined일 수 있는 값 오류",
+  "cause": "값의 타입에 null과 undefined가 모두 포함됩니다.",
+  "fix": "?.와 ??를 사용하거나 == null 검사로 함께 제외하세요.",
+  "bad": "function f(s: string | null | undefined) { return s.length; }",
+  "good": "function f(s: string | null | undefined) { return s?.length ?? 0; }",
+  "checks": [
+   "API 타입의 nullable 정의를 확인합니다.",
+   "두 값의 의미가 다른지 확인합니다."
+  ],
+  "keywords": [
+   "possibly null or undefined",
+   "nullish",
+   "??",
+   "TS18049"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS18049",
+  "spec_ids": [
+   "TS18049"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2721",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2721",
+  "messages": [
+   "Cannot invoke an object which is possibly 'null"
+  ],
+  "title": "null일 수 있는 함수를 호출하는 오류",
+  "cause": "함수 타입에 null이 포함된 값을 바로 호출했습니다.",
+  "fix": "호출 전에 검사하거나 ?.()를 사용하세요.",
+  "bad": "function f(cb: (() => void) | null) { cb(); }",
+  "good": "function f(cb: (() => void) | null) { cb?.(); }",
+  "checks": [
+   "콜백이 초기화 전에 호출될 수 있는지 확인합니다.",
+   "cleanup에서 null로 바꾸는 코드를 확인합니다."
+  ],
+  "keywords": [
+   "invoke possibly null",
+   "콜백 null",
+   "optional call",
+   "TS2721"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2721",
+  "spec_ids": [
+   "TS2721"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2722",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2722",
+  "messages": [
+   "Cannot invoke an object which is possibly 'undefined"
+  ],
+  "title": "undefined일 수 있는 함수를 호출하는 오류",
+  "cause": "선택적 콜백을 존재 확인 없이 호출했습니다.",
+  "fix": "cb?.()를 쓰거나 기본 함수를 지정하세요.",
+  "bad": "function f(cb?: () => void) { cb(); }",
+  "good": "function f(cb?: () => void) { cb?.(); }",
+  "checks": [
+   "옵션 객체의 선택적 메서드인지 확인합니다.",
+   "필수여야 한다면 ?를 제거합니다."
+  ],
+  "keywords": [
+   "invoke possibly undefined",
+   "선택적 콜백",
+   "optional call",
+   "TS2722"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2722",
+  "spec_ids": [
+   "TS2722"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2454",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2454",
+  "messages": [
+   "is used before being assigned"
+  ],
+  "title": "값 할당 전에 변수를 사용하는 오류",
+  "cause": "일부 실행 경로에서 let 변수가 대입되지 않은 채 읽힙니다.",
+  "fix": "선언 시 초기화하거나 모든 분기에서 대입하세요.",
+  "bad": "function f(c: boolean) {\n  let x: number;\n  if (c) x = 1;\n  return x;\n}",
+  "good": "function f(c: boolean) {\n  let x = 0;\n  if (c) x = 1;\n  return x;\n}",
+  "checks": [
+   "if·switch·try에서 빠진 경로를 확인합니다.",
+   "타입에 undefined를 포함할지 검토합니다."
+  ],
+  "keywords": [
+   "used before being assigned",
+   "초기화",
+   "definite assignment",
+   "TS2454"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2454",
+  "spec_ids": [
+   "TS2454"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2448",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS2448",
+  "messages": [
+   "used before its declaration"
+  ],
+  "title": "블록 스코프 변수를 선언 전에 사용하는 오류",
+  "cause": "let·const를 선언문보다 위에서 참조했습니다(TDZ).",
+  "fix": "선언을 사용 위치 위로 옮기세요.",
+  "bad": "x;\nlet x = 1;",
+  "good": "let x = 1;\nx;",
+  "checks": [
+   "모듈 순환 참조도 함께 확인합니다.",
+   "var에서 let으로 바꾼 직후인지 확인합니다."
+  ],
+  "keywords": [
+   "used before declaration",
+   "TDZ",
+   "호이스팅",
+   "TS2448"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2448",
+  "spec_ids": [
+   "TS2448"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2449",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2449",
+  "messages": [
+   "error TS2449"
+  ],
+  "title": "클래스를 선언 전에 사용하는 오류",
+  "cause": "클래스는 호이스팅되어도 초기화 전에는 접근할 수 없습니다.",
+  "fix": "클래스 선언을 사용 위치보다 앞에 두세요.",
+  "bad": "new A();\nclass A {}",
+  "good": "class A {}\nnew A();",
+  "checks": [
+   "extends 대상이 아래에 정의됐는지 확인합니다.",
+   "파일 간 순환 import를 확인합니다."
+  ],
+  "keywords": [
+   "class used before declaration",
+   "클래스 호이스팅",
+   "TDZ",
+   "TS2449"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2449",
+  "spec_ids": [
+   "TS2449"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2450",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2450",
+  "messages": [
+   "error TS2450"
+  ],
+  "title": "enum을 선언 전에 사용하는 오류",
+  "cause": "enum 객체가 생성되기 전에 멤버를 참조했습니다.",
+  "fix": "enum 선언을 먼저 배치하세요.",
+  "bad": "E.A;\nenum E { A }",
+  "good": "enum E { A }\nE.A;",
+  "checks": [
+   "상수 초기화 순서를 확인합니다.",
+   "순환 import가 있는지 확인합니다."
+  ],
+  "keywords": [
+   "enum used before declaration",
+   "열거형",
+   "초기화 순서",
+   "TS2450"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2450",
+  "spec_ids": [
+   "TS2450"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2451",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2451",
+  "messages": [
+   "Cannot redeclare block-scoped variable"
+  ],
+  "title": "블록 스코프 변수를 중복 선언하는 오류",
+  "cause": "같은 스코프에 같은 이름의 let·const가 두 번 선언됐습니다.",
+  "fix": "하나를 제거하거나 이름을 바꾸고, 전역 스크립트 충돌이면 모듈로 만드세요.",
+  "bad": "let a = 1;\nlet a = 2;",
+  "good": "let a = 1;\na = 2;",
+  "checks": [
+   "다른 파일의 전역 선언과 겹치는지 확인합니다.",
+   "파일에 import/export가 없어 전역 스크립트인지 확인합니다."
+  ],
+  "keywords": [
+   "redeclare",
+   "중복 선언",
+   "block-scoped",
+   "TS2451"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2451",
+  "spec_ids": [
+   "TS2451"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2300",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2300",
+  "messages": [
+   "Duplicate identifier"
+  ],
+  "title": "식별자가 중복 선언된 오류",
+  "cause": "같은 스코프에 병합할 수 없는 동일 이름 선언이 여러 개 있습니다.",
+  "fix": "중복 선언을 제거하거나 이름을 분리하세요.",
+  "bad": "type A = string;\ntype A = number;",
+  "good": "type A = string | number;",
+  "checks": [
+   "type 별칭은 interface와 달리 병합되지 않음을 확인합니다.",
+   "@types 패키지 버전 중복을 확인합니다."
+  ],
+  "keywords": [
+   "duplicate identifier",
+   "중복 식별자",
+   "선언 병합",
+   "TS2300"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2300",
+  "spec_ids": [
+   "TS2300"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2588",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS2588",
+  "messages": [
+   "because it is a constant"
+  ],
+  "title": "상수에 다시 대입하는 오류",
+  "cause": "const로 선언한 이름에 값을 대입하거나 ++를 적용했습니다.",
+  "fix": "재대입이 필요하면 let으로 선언하세요.",
+  "bad": "const a = 1;\na = 2;",
+  "good": "let a = 1;\na = 2;",
+  "checks": [
+   "루프 카운터를 const로 선언했는지 확인합니다.",
+   "객체 속성 변경과 변수 재대입을 구분합니다."
+  ],
+  "keywords": [
+   "constant assign",
+   "const 재대입",
+   "let",
+   "TS2588"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2588",
+  "spec_ids": [
+   "TS2588"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2540",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2540",
+  "messages": [
+   "because it is a read-only property"
+  ],
+  "title": "읽기 전용 속성에 대입하는 오류",
+  "cause": "readonly 속성이나 getter만 있는 속성에 값을 넣었습니다.",
+  "fix": "새 객체를 만들거나 변경이 필요하면 readonly 설계를 조정하세요.",
+  "bad": "const o: { readonly a: number } = { a: 1 };\no.a = 2;",
+  "good": "const o: { a: number } = { a: 1 };\no.a = 2;",
+  "checks": [
+   "Readonly<T>, as const 적용 여부를 확인합니다.",
+   "setter가 누락된 접근자인지 확인합니다."
+  ],
+  "keywords": [
+   "readonly",
+   "읽기 전용",
+   "immutable",
+   "TS2540"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2540",
+  "spec_ids": [
+   "TS2540"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2542",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2542",
+  "messages": [
+   "Index signature in type"
+  ],
+  "title": "읽기 전용 인덱스에 대입하는 오류",
+  "cause": "readonly 인덱스 시그니처를 가진 타입의 요소를 수정했습니다.",
+  "fix": "복사본을 만들어 수정하거나 가변 타입을 사용하세요.",
+  "bad": "const xs: readonly number[] = [1];\nxs[0] = 2;",
+  "good": "const xs: number[] = [1];\nxs[0] = 2;",
+  "checks": [
+   "ReadonlyArray 또는 readonly T[]인지 확인합니다.",
+   "원본 불변 계약을 깨지 않는지 확인합니다."
+  ],
+  "keywords": [
+   "readonly array",
+   "index signature",
+   "불변 배열",
+   "TS2542"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2542",
+  "spec_ids": [
+   "TS2542"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2353",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2353",
+  "messages": [
+   "Object literal may only specify known properties, and"
+  ],
+  "title": "객체 리터럴에 알 수 없는 속성이 있는 오류",
+  "cause": "초과 속성 검사에서 대상 타입에 없는 속성이 객체 리터럴에 포함됐습니다.",
+  "fix": "오타를 고치거나 타입에 속성을 추가하세요.",
+  "bad": "const a: { x: number } = { x: 1, y: 2 };",
+  "good": "const a: { x: number; y?: number } = { x: 1, y: 2 };",
+  "checks": [
+   "옵션 이름 철자를 타입 정의와 비교합니다.",
+   "타입 단언으로 숨기지 말고 타입 선언을 확인합니다."
+  ],
+  "keywords": [
+   "excess property",
+   "초과 속성",
+   "object literal",
+   "TS2353"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2353",
+  "spec_ids": [
+   "TS2353"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2561",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2561",
+  "messages": [
+   "Object literal may only specify known properties, but"
+  ],
+  "title": "객체 리터럴 속성 이름 오타 오류",
+  "cause": "대상 타입에 없는 속성을 작성했고 비슷한 속성이 있습니다.",
+  "fix": "제안된 속성 이름으로 고치세요.",
+  "bad": "const a: { color?: string } = { colr: 'red' };",
+  "good": "const a: { color?: string } = { color: 'red' };",
+  "checks": [
+   "선택적 속성이라 오타가 조용히 무시될 수 있었는지 확인합니다.",
+   "타입 정의의 철자를 복사해 사용합니다."
+  ],
+  "keywords": [
+   "excess property",
+   "오타",
+   "did you mean to write",
+   "TS2561"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2561",
+  "spec_ids": [
+   "TS2561"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2559",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2559",
+  "messages": [
+   "has no properties in common with type"
+  ],
+  "title": "약한 타입과 공통 속성이 없는 오류",
+  "cause": "모든 속성이 선택적인 타입에 겹치는 속성이 하나도 없는 값을 대입했습니다.",
+  "fix": "옵션 객체를 전달하거나 속성 이름을 맞추세요.",
+  "bad": "interface O { a?: number }\nconst v = { b: 1 };\nconst o: O = v;",
+  "good": "interface O { a?: number }\nconst v = { a: 1 };\nconst o: O = v;",
+  "checks": [
+   "값 대신 객체를 넘겨야 하는지 확인합니다.",
+   "함수를 호출해 결과를 넘겨야 하는지 확인합니다."
+  ],
+  "keywords": [
+   "weak type",
+   "no properties in common",
+   "옵션 객체",
+   "TS2559"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2559",
+  "spec_ids": [
+   "TS2559"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2314",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2314",
+  "messages": [
+   "type argument(s)"
+  ],
+  "title": "제네릭 타입 인수를 빠뜨린 오류",
+  "cause": "타입 매개변수가 필수인 제네릭 타입을 인수 없이 사용했습니다.",
+  "fix": "타입 인수를 지정하거나 타입 매개변수에 기본값을 선언하세요.",
+  "bad": "interface B<T> { v: T }\nlet b: B;",
+  "good": "interface B<T> { v: T }\nlet b: B<string>;",
+  "checks": [
+   "선언의 <T> 개수와 기본값을 확인합니다.",
+   "라이브러리 타입 업그레이드로 매개변수가 늘었는지 확인합니다."
+  ],
+  "keywords": [
+   "generic type requires",
+   "타입 인수 누락",
+   "제네릭",
+   "TS2314"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2314",
+  "spec_ids": [
+   "TS2314"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2315",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2315",
+  "messages": [
+   "is not generic"
+  ],
+  "title": "제네릭이 아닌 타입에 타입 인수를 준 오류",
+  "cause": "타입 매개변수가 없는 타입 뒤에 <...>를 붙였습니다.",
+  "fix": "타입 인수를 제거하거나 타입을 제네릭으로 선언하세요.",
+  "bad": "interface B { v: string }\nlet b: B<string>;",
+  "good": "interface B { v: string }\nlet b: B;",
+  "checks": [
+   "같은 이름의 다른 타입이 import됐는지 확인합니다.",
+   "@types 버전과 문서의 버전이 같은지 확인합니다."
+  ],
+  "keywords": [
+   "type is not generic",
+   "제네릭 아님",
+   "타입 인수",
+   "TS2315"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2315",
+  "spec_ids": [
+   "TS2315"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2344",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2344",
+  "messages": [
+   "does not satisfy the constraint"
+  ],
+  "title": "타입 인수가 제약을 만족하지 않는 오류",
+  "cause": "extends 제약이 있는 타입 매개변수에 맞지 않는 타입을 넘겼습니다.",
+  "fix": "제약을 만족하는 타입을 전달하거나 제약을 완화하세요.",
+  "bad": "type N<T extends number> = T;\ntype X = N<string>;",
+  "good": "type N<T extends number> = T;\ntype X = N<1>;",
+  "checks": [
+   "제약 타입의 필수 속성을 확인합니다.",
+   "제네릭을 전달하는 중간 선언에도 같은 제약이 필요한지 확인합니다."
+  ],
+  "keywords": [
+   "constraint",
+   "제약 조건",
+   "extends",
+   "TS2344"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2344",
+  "spec_ids": [
+   "TS2344"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2313",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2313",
+  "messages": [
+   "has a circular constraint"
+  ],
+  "title": "타입 매개변수가 순환 제약을 갖는 오류",
+  "cause": "타입 매개변수의 제약이 직접 또는 간접적으로 자기 자신입니다.",
+  "fix": "제약을 구체 타입이나 재귀 객체 구조로 바꾸세요.",
+  "bad": "function f<T extends T>(x: T) {}",
+  "good": "function f<T extends { next?: T }>(x: T) {}",
+  "checks": [
+   "T extends U, U extends T 형태를 찾습니다.",
+   "객체 속성 안에서의 재귀는 허용됨을 활용합니다."
+  ],
+  "keywords": [
+   "circular constraint",
+   "순환 제약",
+   "재귀 제네릭",
+   "TS2313"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2313",
+  "spec_ids": [
+   "TS2313"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2589",
+  "language": "typescript",
+  "category": "typeops",
+  "name": "TS2589",
+  "messages": [
+   "Type instantiation is excessively deep and possibly infinite"
+  ],
+  "title": "타입 인스턴스화가 지나치게 깊은 오류",
+  "cause": "재귀 조건부·매핑 타입이 컴파일러의 깊이 제한을 넘었습니다.",
+  "fix": "재귀에 종료 조건과 깊이 제한을 두거나 타입을 단순화하세요.",
+  "bad": "type B<N extends number, A extends unknown[] = []> = A['length'] extends N ? A : B<N, [...A, 0]>;\ntype X = B<2000>;",
+  "good": "type B<N extends number, A extends unknown[] = []> = A['length'] extends N ? A : B<N, [...A, 0]>;\ntype X = B<10>;",
+  "checks": [
+   "재귀 타입의 종료 조건을 확인합니다.",
+   "tsc --extendedDiagnostics로 비용이 큰 지점을 확인합니다."
+  ],
+  "keywords": [
+   "instantiation too deep",
+   "재귀 타입",
+   "무한",
+   "TS2589"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2589",
+  "spec_ids": [
+   "TS2589"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2456",
+  "language": "typescript",
+  "category": "typeops",
+  "name": "TS2456",
+  "messages": [
+   "circularly references itself"
+  ],
+  "title": "타입 별칭이 자기 자신을 순환 참조하는 오류",
+  "cause": "별칭을 해석하려면 자기 자신이 먼저 필요해 타입이 확정되지 않습니다.",
+  "fix": "객체·배열 속성 안으로 재귀를 옮기거나 interface를 사용하세요.",
+  "bad": "type A = A | string;",
+  "good": "type A = string | A[];",
+  "checks": [
+   "유니언에 자기 별칭이 직접 있는지 확인합니다.",
+   "상호 참조하는 별칭을 추적합니다."
+  ],
+  "keywords": [
+   "circularly references itself",
+   "순환 참조",
+   "type alias",
+   "TS2456"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2456",
+  "spec_ids": [
+   "TS2456"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2502",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2502",
+  "messages": [
+   "is referenced directly or indirectly in its own type annotation"
+  ],
+  "title": "타입 표기가 자기 자신을 참조하는 오류",
+  "cause": "변수의 타입 표기가 typeof 등으로 그 변수에 의존합니다.",
+  "fix": "독립된 타입을 먼저 정의해 사용하세요.",
+  "bad": "let a: typeof a;",
+  "good": "let a: string;",
+  "checks": [
+   "typeof 대상이 선언 중인 이름인지 확인합니다.",
+   "명시적 인터페이스로 분리합니다."
+  ],
+  "keywords": [
+   "referenced in its own type annotation",
+   "순환 타입",
+   "typeof",
+   "TS2502"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2502",
+  "spec_ids": [
+   "TS2502"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7022",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7022",
+  "messages": [
+   "implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer"
+  ],
+  "title": "초기화식이 자신을 참조해 any가 되는 오류",
+  "cause": "타입 표기 없는 변수의 초기값 안에서 그 변수를 참조해 추론이 순환합니다.",
+  "fix": "변수나 콜백 반환값에 타입을 명시하세요.",
+  "bad": "declare function g<T>(v: T): T;\nconst a = g(a);",
+  "good": "declare function g<T>(v: T): T;\nconst a = g(1);",
+  "checks": [
+   "재귀 객체·함수 정의인지 확인합니다.",
+   "타입 표기를 추가해 순환을 끊습니다."
+  ],
+  "keywords": [
+   "referenced in its own initializer",
+   "추론 순환",
+   "implicit any",
+   "TS7022"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7022",
+  "spec_ids": [
+   "TS7022"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-7023",
+  "language": "typescript",
+  "category": "inference",
+  "name": "TS7023",
+  "messages": [
+   "implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions"
+  ],
+  "title": "재귀 함수의 반환 타입이 any가 되는 오류",
+  "cause": "반환 타입 표기 없이 자기 호출 결과를 반환식에 사용해 추론이 순환합니다.",
+  "fix": "함수 반환 타입을 명시하세요.",
+  "bad": "function f(n: number) { return n ? f(n - 1) : f(n); }",
+  "good": "function f(n: number): number { return n ? f(n - 1) : 0; }",
+  "checks": [
+   "재귀 호출이 반환식에 있는지 확인합니다.",
+   "상호 재귀 함수에도 타입을 지정합니다."
+  ],
+  "keywords": [
+   "implicitly has return type any",
+   "재귀 함수",
+   "return type",
+   "TS7023"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS7023",
+  "spec_ids": [
+   "TS7023"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2355",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2355",
+  "messages": [
+   "A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value"
+  ],
+  "title": "반환 타입이 있는데 값을 반환하지 않는 오류",
+  "cause": "void·undefined·any가 아닌 반환 타입의 함수에 return 값이 없습니다.",
+  "fix": "값을 반환하거나 반환 타입을 void로 바꾸세요.",
+  "bad": "function f(): number {}",
+  "good": "function f(): number { return 1; }",
+  "checks": [
+   "블록 본문 화살표 함수에서 return 누락을 확인합니다.",
+   "throw만 하는 함수는 never를 사용합니다."
+  ],
+  "keywords": [
+   "must return a value",
+   "return 누락",
+   "반환값",
+   "TS2355"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2355",
+  "spec_ids": [
+   "TS2355"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2366",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2366",
+  "messages": [
+   "Function lacks ending return statement and return type does not include 'undefined"
+  ],
+  "title": "끝 return이 빠진 함수 오류",
+  "cause": "반환 타입에 undefined가 없는데 일부 경로가 함수 끝에 도달합니다.",
+  "fix": "마지막 분기에서 값을 반환하거나 never 검사로 모든 경우를 처리하세요.",
+  "bad": "function f(x: boolean): number {\n  if (x) return 1;\n}",
+  "good": "function f(x: boolean): number {\n  if (x) return 1;\n  return 0;\n}",
+  "checks": [
+   "switch가 유니언의 모든 값을 다루는지 확인합니다.",
+   "반환 타입에 undefined가 필요한지 검토합니다."
+  ],
+  "keywords": [
+   "lacks ending return",
+   "반환 누락",
+   "exhaustive",
+   "TS2366"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2366",
+  "spec_ids": [
+   "TS2366"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2391",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2391",
+  "messages": [
+   "Function implementation is missing or not immediately following the declaration"
+  ],
+  "title": "함수 구현이 없는 선언 오류",
+  "cause": "오버로드 시그니처나 메서드 선언 바로 뒤에 구현이 없습니다.",
+  "fix": "구현 본문을 작성하거나 declare·abstract로 선언하세요.",
+  "bad": "function f(a: string): void;",
+  "good": "function f(a: string): void;\nfunction f(a: string) {}",
+  "checks": [
+   "오버로드와 구현의 이름이 같은지 확인합니다.",
+   "선언과 구현 사이에 다른 문장이 없는지 확인합니다."
+  ],
+  "keywords": [
+   "implementation is missing",
+   "오버로드 구현",
+   "overload",
+   "TS2391"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2391",
+  "spec_ids": [
+   "TS2391"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2394",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2394",
+  "messages": [
+   "This overload signature is not compatible with its implementation signature"
+  ],
+  "title": "오버로드가 구현 시그니처와 호환되지 않는 오류",
+  "cause": "오버로드 선언의 매개변수나 반환 타입을 구현 시그니처가 포괄하지 못합니다.",
+  "fix": "구현 시그니처를 모든 오버로드를 수용하도록 넓히세요.",
+  "bad": "function f(a: string): void;\nfunction f(a: number) {}",
+  "good": "function f(a: string): void;\nfunction f(a: string | number) {}",
+  "checks": [
+   "각 오버로드를 구현 타입에 대입할 수 있는지 확인합니다.",
+   "반환 타입 유니언을 확인합니다."
+  ],
+  "keywords": [
+   "overload signature not compatible",
+   "오버로드",
+   "구현 시그니처",
+   "TS2394"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2394",
+  "spec_ids": [
+   "TS2394"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2393",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2393",
+  "messages": [
+   "Duplicate function implementation"
+  ],
+  "title": "함수 구현이 중복된 오류",
+  "cause": "같은 이름의 함수 본문이 두 번 이상 정의됐습니다.",
+  "fix": "하나로 합치거나 이름을 바꾸세요. 타입별 분기는 오버로드 선언을 사용합니다.",
+  "bad": "function f() {}\nfunction f() {}",
+  "good": "function f() {}\nfunction g() {}",
+  "checks": [
+   "다른 전역 스크립트 파일과 충돌하는지 확인합니다.",
+   "클래스의 같은 메서드 이름을 확인합니다."
+  ],
+  "keywords": [
+   "duplicate function implementation",
+   "중복 함수",
+   "redefinition",
+   "TS2393"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2393",
+  "spec_ids": [
+   "TS2393"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2769",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2769",
+  "messages": [
+   "No overload matches this call"
+  ],
+  "title": "일치하는 오버로드가 없는 호출 오류",
+  "cause": "어떤 오버로드 시그니처도 전달한 인수 조합을 받지 못합니다.",
+  "fix": "원하는 오버로드 하나를 골라 인수 타입과 개수를 맞추세요.",
+  "bad": "function f(a: string): void;\nfunction f(a: number): void;\nfunction f(a: any) {}\nf(true);",
+  "good": "function f(a: string): void;\nfunction f(a: number): void;\nfunction f(a: any) {}\nf(1);",
+  "checks": [
+   "오류에 나열된 각 시그니처의 거부 이유를 확인합니다.",
+   "유니언 인수를 좁혀 호출해야 하는지 확인합니다."
+  ],
+  "keywords": [
+   "no overload matches",
+   "오버로드 불일치",
+   "overload",
+   "TS2769"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2769",
+  "spec_ids": [
+   "TS2769"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2575",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2575",
+  "messages": [
+   "arguments, but overloads do exist that expect either"
+  ],
+  "title": "해당 인수 개수의 오버로드가 없는 오류",
+  "cause": "오버로드들이 다른 개수의 인수만 받습니다.",
+  "fix": "존재하는 개수의 형태로 호출하거나 오버로드를 추가하세요.",
+  "bad": "function f(a: number): void;\nfunction f(a: number, b: number, c: number): void;\nfunction f(...a: number[]) {}\nf(1, 2);",
+  "good": "function f(a: number): void;\nfunction f(a: number, b: number, c: number): void;\nfunction f(...a: number[]) {}\nf(1, 2, 3);",
+  "checks": [
+   "1개와 3개처럼 중간 개수가 빠졌는지 확인합니다.",
+   "선택적 매개변수로 합칠 수 있는지 검토합니다."
+  ],
+  "keywords": [
+   "no overload expects",
+   "인수 개수",
+   "overload",
+   "TS2575"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2575",
+  "spec_ids": [
+   "TS2575"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2349",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2349",
+  "messages": [
+   "This expression is not callable"
+  ],
+  "title": "호출할 수 없는 식을 호출한 오류",
+  "cause": "함수 타입이 아닌 값에 ()를 붙였습니다.",
+  "fix": "함수인지 확인하고 속성 접근이면 괄호를 제거하세요.",
+  "bad": "const s = 'a';\ns();",
+  "good": "const s = 'a';\ns.toUpperCase();",
+  "checks": [
+   "getter를 메서드처럼 호출하는지 확인합니다.",
+   "default/named import를 혼동했는지 확인합니다."
+  ],
+  "keywords": [
+   "not callable",
+   "호출 불가",
+   "call signature",
+   "TS2349"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2349",
+  "spec_ids": [
+   "TS2349"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2348",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2348",
+  "messages": [
+   "is not callable. Did you mean to include 'new'?"
+  ],
+  "title": "클래스를 new 없이 호출한 오류",
+  "cause": "생성자 타입의 값을 일반 함수처럼 호출했습니다.",
+  "fix": "new를 붙여 인스턴스를 생성하세요.",
+  "bad": "class A {}\nA();",
+  "good": "class A {}\nnew A();",
+  "checks": [
+   "팩터리 함수로 착각한 것인지 확인합니다.",
+   "클래스 참조를 전달하는 곳과 구분합니다."
+  ],
+  "keywords": [
+   "not callable without new",
+   "new 누락",
+   "생성자",
+   "TS2348"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2348",
+  "spec_ids": [
+   "TS2348"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2351",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2351",
+  "messages": [
+   "This expression is not constructable"
+  ],
+  "title": "생성할 수 없는 식에 new를 사용한 오류",
+  "cause": "생성 시그니처가 없는 값에 new를 적용했습니다.",
+  "fix": "클래스인지 확인하거나 new를 제거하세요.",
+  "bad": "const a = { x: 1 };\nnew a();",
+  "good": "class A { x = 1 }\nnew A();",
+  "checks": [
+   "모듈 import 방식 때문에 네임스페이스 객체를 생성하는지 확인합니다.",
+   "인스턴스를 다시 new 하는지 확인합니다."
+  ],
+  "keywords": [
+   "not constructable",
+   "construct signature",
+   "new",
+   "TS2351"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2351",
+  "spec_ids": [
+   "TS2351"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2347",
+  "language": "typescript",
+  "category": "generics",
+  "name": "TS2347",
+  "messages": [
+   "Untyped function calls may not accept type arguments"
+  ],
+  "title": "타입이 없는 함수에 타입 인수를 준 오류",
+  "cause": "any로 타입이 지정된 함수 호출에 <T>를 붙였습니다.",
+  "fix": "함수에 제네릭 타입을 선언하거나 타입 인수를 제거하세요.",
+  "bad": "declare const f: any;\nf<string>();",
+  "good": "declare const f: <T>() => T;\nf<string>();",
+  "checks": [
+   "require나 선언 파일 없는 모듈에서 왔는지 확인합니다.",
+   "@types 설치를 확인합니다."
+  ],
+  "keywords": [
+   "untyped function calls",
+   "any 호출",
+   "타입 인수",
+   "TS2347"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2347",
+  "spec_ids": [
+   "TS2347"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2367",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2367",
+  "messages": [
+   "This comparison appears to be unintentional because the types"
+  ],
+  "title": "겹치지 않는 타입을 비교하는 오류",
+  "cause": "두 피연산자 타입에 공통 값이 없어 비교 결과가 항상 같습니다.",
+  "fix": "비교 대상 리터럴이나 타입 선언을 바로잡으세요.",
+  "bad": "function f(s: 'a' | 'b') { return s === 'c'; }",
+  "good": "function f(s: 'a' | 'b') { return s === 'b'; }",
+  "checks": [
+   "이전 조건에서 타입이 이미 좁혀졌는지 확인합니다.",
+   "문자열과 숫자를 비교하는지 확인합니다."
+  ],
+  "keywords": [
+   "no overlap",
+   "항상 false",
+   "comparison",
+   "TS2367"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2367",
+  "spec_ids": [
+   "TS2367"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2365",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2365",
+  "messages": [
+   "cannot be applied to types"
+  ],
+  "title": "연산자를 적용할 수 없는 타입 조합 오류",
+  "cause": "해당 타입들에는 사용한 이항 연산자가 정의되지 않습니다.",
+  "fix": "같은 타입으로 변환한 뒤 연산하세요.",
+  "bad": "const x = 1n + 1;",
+  "good": "const x = 1n + BigInt(1);",
+  "checks": [
+   "bigint와 number 혼용을 확인합니다.",
+   "객체를 직접 비교·덧셈하는지 확인합니다."
+  ],
+  "keywords": [
+   "operator cannot be applied",
+   "연산자",
+   "bigint",
+   "TS2365"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2365",
+  "spec_ids": [
+   "TS2365"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2362",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2362",
+  "messages": [
+   "The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type"
+  ],
+  "title": "산술 연산 좌변이 숫자가 아닌 오류",
+  "cause": "-, *, / 연산의 왼쪽 피연산자가 number·bigint·any·enum이 아닙니다.",
+  "fix": "Number 변환이나 Date의 getTime 등 숫자 값을 사용하세요.",
+  "bad": "const r = 'a' * 2;",
+  "good": "const r = Number('1') * 2;",
+  "checks": [
+   "문자열 입력을 변환했는지 확인합니다.",
+   "Date 객체를 직접 빼는지 확인합니다."
+  ],
+  "keywords": [
+   "left-hand side arithmetic",
+   "산술 연산",
+   "타입 변환",
+   "TS2362"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2362",
+  "spec_ids": [
+   "TS2362"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2363",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2363",
+  "messages": [
+   "The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type"
+  ],
+  "title": "산술 연산 우변이 숫자가 아닌 오류",
+  "cause": "산술 연산의 오른쪽 피연산자가 숫자 계열이 아닙니다.",
+  "fix": "오른쪽 값을 숫자로 변환하세요.",
+  "bad": "const r = 2 - true;",
+  "good": "const r = 2 - Number(true);",
+  "checks": [
+   "boolean이나 string이 섞였는지 확인합니다.",
+   "+new Date()처럼 명시 변환을 확인합니다."
+  ],
+  "keywords": [
+   "right-hand side arithmetic",
+   "산술 연산",
+   "숫자 변환",
+   "TS2363"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2363",
+  "spec_ids": [
+   "TS2363"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2356",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2356",
+  "messages": [
+   "An arithmetic operand must be of type 'any', 'number', 'bigint' or an enum type"
+  ],
+  "title": "증감 연산 대상이 숫자가 아닌 오류",
+  "cause": "++·--를 숫자 계열이 아닌 값에 적용했습니다.",
+  "fix": "변수 타입을 number로 만들거나 명시적으로 계산하세요.",
+  "bad": "let s = 'a';\ns++;",
+  "good": "let s = 1;\ns++;",
+  "checks": [
+   "문자열 카운터인지 확인합니다.",
+   "Number 변환 후 증감합니다."
+  ],
+  "keywords": [
+   "arithmetic operand",
+   "증감 연산자",
+   "increment",
+   "TS2356"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2356",
+  "spec_ids": [
+   "TS2356"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2357",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS2357",
+  "messages": [
+   "The operand of an increment or decrement operator must be a variable or a property access"
+  ],
+  "title": "증감 연산 대상이 변수가 아닌 오류",
+  "cause": "++·--를 리터럴이나 호출 결과처럼 대입할 수 없는 식에 적용했습니다.",
+  "fix": "변수나 속성을 대상으로 사용하세요.",
+  "bad": "let a = 1;\n++(a + 1);",
+  "good": "let a = 1;\n++a;",
+  "checks": [
+   "++a++ 같은 중첩 증감을 확인합니다.",
+   "호출 반환값을 직접 증가시키는지 확인합니다."
+  ],
+  "keywords": [
+   "increment operand must be variable",
+   "증감",
+   "l-value",
+   "TS2357"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2357",
+  "spec_ids": [
+   "TS2357"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2364",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS2364",
+  "messages": [
+   "The left-hand side of an assignment expression must be a variable or a property access"
+  ],
+  "title": "대입 좌변이 변수가 아닌 오류",
+  "cause": "값을 대입할 수 없는 식을 = 왼쪽에 두었습니다.",
+  "fix": "비교 의도면 ===를 쓰고, 대입이면 변수·속성을 왼쪽에 두세요.",
+  "bad": "let a = 1;\n(a + 1) = 2;",
+  "good": "let a = 1;\na = 2;",
+  "checks": [
+   "조건문의 = 와 === 혼동을 확인합니다.",
+   "함수 호출 결과에 대입하는지 확인합니다."
+  ],
+  "keywords": [
+   "left-hand side of assignment",
+   "대입 연산",
+   "l-value",
+   "TS2364"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2364",
+  "spec_ids": [
+   "TS2364"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2779",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS2779",
+  "messages": [
+   "The left-hand side of an assignment expression may not be an optional property access"
+  ],
+  "title": "옵셔널 체이닝에 대입하는 오류",
+  "cause": "?. 접근 결과는 대입 대상이 될 수 없습니다.",
+  "fix": "객체 존재를 if로 확인한 뒤 일반 접근으로 대입하세요.",
+  "bad": "function f(o?: { a: number }) { o?.a = 1; }",
+  "good": "function f(o?: { a: number }) { if (o) o.a = 1; }",
+  "checks": [
+   "저장 로직의 ?.=를 찾습니다.",
+   "객체가 없을 때의 처리를 정합니다."
+  ],
+  "keywords": [
+   "optional property access assignment",
+   "옵셔널 체이닝",
+   "대입",
+   "TS2779"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2779",
+  "spec_ids": [
+   "TS2779"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2358",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2358",
+  "messages": [
+   "The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter"
+  ],
+  "title": "instanceof 좌변이 원시 타입인 오류",
+  "cause": "원시값에는 instanceof 검사를 적용할 수 없습니다.",
+  "fix": "원시값은 typeof로 검사하세요.",
+  "bad": "const s = 'a';\ns instanceof String;",
+  "good": "const s = 'a';\ntypeof s === 'string';",
+  "checks": [
+   "string 값을 String과 비교하는지 확인합니다.",
+   "좌변 타입을 unknown으로 받아야 하는지 확인합니다."
+  ],
+  "keywords": [
+   "instanceof left-hand",
+   "typeof",
+   "원시 타입",
+   "TS2358"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2358",
+  "spec_ids": [
+   "TS2358"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2359",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2359",
+  "messages": [
+   "The right-hand side of an 'instanceof' expression must be either of type 'any', a class, function, or other type assignable to the 'Function' interface type, or an object type with a 'Symbol.hasInstance' method"
+  ],
+  "title": "instanceof 우변이 생성자가 아닌 오류",
+  "cause": "instanceof 오른쪽에는 생성자 함수나 클래스가 필요합니다.",
+  "fix": "인터페이스 검사는 in 연산자나 타입 가드를 사용하세요.",
+  "bad": "const o = {};\no instanceof o;",
+  "good": "const o = {};\no instanceof Object;",
+  "checks": [
+   "타입만 있는 이름과 값 이름을 구분합니다.",
+   "객체 리터럴을 우변에 두었는지 확인합니다."
+  ],
+  "keywords": [
+   "instanceof right-hand",
+   "타입 가드",
+   "in 연산자",
+   "TS2359"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2359",
+  "spec_ids": [
+   "TS2359"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2872",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2872",
+  "messages": [
+   "This kind of expression is always truthy"
+  ],
+  "title": "항상 참인 조건식 오류",
+  "cause": "객체·함수 리터럴처럼 항상 truthy인 값을 조건으로 사용했습니다.",
+  "fix": "실제 검사하려는 속성이나 비교식을 작성하세요.",
+  "bad": "if ({}) {}",
+  "good": "if (Object.keys({}).length) {}",
+  "checks": [
+   "길이·값 비교가 빠졌는지 확인합니다.",
+   "OR 연산 왼쪽에 항상 참인 값이 있는지 확인합니다."
+  ],
+  "keywords": [
+   "always truthy",
+   "항상 참",
+   "조건식",
+   "TS2872"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2872",
+  "spec_ids": [
+   "TS2872"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2801",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2801",
+  "messages": [
+   "This condition will always return true since this"
+  ],
+  "title": "Promise를 조건식에 그대로 쓴 오류",
+  "cause": "항상 정의된 Promise 객체를 검사해 조건이 항상 참입니다.",
+  "fix": "await로 결과를 얻은 뒤 검사하세요.",
+  "bad": "async function ok() { return false; }\nasync function f() {\n  if (ok()) ok;\n}",
+  "good": "async function ok() { return false; }\nasync function f() {\n  if (await ok()) ok;\n}",
+  "checks": [
+   "async 함수 호출 앞 await 누락을 확인합니다.",
+   "Promise 존재 자체를 검사하려는 의도인지 확인합니다."
+  ],
+  "keywords": [
+   "condition always true",
+   "await 누락",
+   "Promise",
+   "TS2801"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2801",
+  "spec_ids": [
+   "TS2801"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2774",
+  "language": "typescript",
+  "category": "narrowing",
+  "name": "TS2774",
+  "messages": [
+   "This condition will always return true since this function is always defined. Did you mean to call it instead?"
+  ],
+  "title": "함수를 호출하지 않고 조건에 쓴 오류",
+  "cause": "항상 정의된 함수를 조건으로 검사해 늘 참입니다.",
+  "fix": "()를 붙여 호출하거나 함수가 선택적이면 타입에 반영하세요.",
+  "bad": "function ready() { return true; }\nfunction g() { if (ready) {} }",
+  "good": "function ready() { return true; }\nfunction g() { if (ready()) {} }",
+  "checks": [
+   "조건 블록에서 그 함수를 사용하지 않는지 확인합니다.",
+   "메서드 호출 괄호 누락을 확인합니다."
+  ],
+  "keywords": [
+   "did you mean to call",
+   "괄호 누락",
+   "uncalled function",
+   "TS2774"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2774",
+  "spec_ids": [
+   "TS2774"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1308",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1308",
+  "messages": [
+   "await' expressions are only allowed within async functions and at the top levels of modules"
+  ],
+  "title": "async가 아닌 함수에서 await를 사용한 오류",
+  "cause": "await는 async 함수나 모듈 최상위에서만 허용됩니다.",
+  "fix": "감싸는 함수에 async를 붙이거나 then을 사용하세요.",
+  "bad": "function f() { await 1; }",
+  "good": "async function f() { await 1; }",
+  "checks": [
+   "콜백 화살표 함수에 async가 빠졌는지 확인합니다.",
+   "forEach 콜백은 대신 for...of를 검토합니다."
+  ],
+  "keywords": [
+   "await only in async",
+   "비동기",
+   "async",
+   "TS1308"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1308",
+  "spec_ids": [
+   "TS1308"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1375",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS1375",
+  "messages": [
+   "await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module"
+  ],
+  "title": "모듈이 아닌 파일의 최상위 await 오류",
+  "cause": "import·export가 없는 파일은 스크립트로 처리되어 최상위 await를 쓸 수 없습니다.",
+  "fix": "export {}를 추가해 모듈로 만들거나 async 함수로 감싸세요.",
+  "bad": "await 1;",
+  "good": "await 1;\nexport {};",
+  "checks": [
+   "파일에 import/export가 있는지 확인합니다.",
+   "tsconfig의 module·target 값을 확인합니다."
+  ],
+  "keywords": [
+   "top-level await",
+   "모듈 파일",
+   "export {}",
+   "TS1375"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1375",
+  "spec_ids": [
+   "TS1375"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1163",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1163",
+  "messages": [
+   "A 'yield' expression is only allowed in a generator body"
+  ],
+  "title": "제너레이터 밖에서 yield를 사용한 오류",
+  "cause": "yield는 function* 본문에서만 사용할 수 있습니다.",
+  "fix": "함수를 제너레이터로 선언하거나 yield를 제거하세요.",
+  "bad": "'use strict';\nfunction f() { yield 1; }",
+  "good": "function* f() { yield 1; }",
+  "checks": [
+   "내부 콜백에서 yield하는지 확인합니다.",
+   "* 표시 누락을 확인합니다."
+  ],
+  "keywords": [
+   "yield expression",
+   "generator",
+   "제너레이터",
+   "TS1163"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1163",
+  "spec_ids": [
+   "TS1163"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2488",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2488",
+  "messages": [
+   "must have a '[Symbol.iterator]()' method that returns an iterator"
+  ],
+  "title": "반복할 수 없는 값을 순회한 오류",
+  "cause": "[Symbol.iterator]가 없는 값을 for-of·전개·배열 분해에 사용했습니다.",
+  "fix": "Object.entries 등으로 배열을 만들거나 이터러블을 구현하세요.",
+  "bad": "for (const x of { a: 1 }) {}",
+  "good": "for (const x of Object.values({ a: 1 })) {}",
+  "checks": [
+   "객체를 배열처럼 순회하는지 확인합니다.",
+   "target과 lib 설정을 확인합니다."
+  ],
+  "keywords": [
+   "not iterable",
+   "Symbol.iterator",
+   "for of",
+   "TS2488"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2488",
+  "spec_ids": [
+   "TS2488"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2493",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2493",
+  "messages": [
+   "has no element at index"
+  ],
+  "title": "튜플 범위를 벗어난 인덱스 오류",
+  "cause": "튜플 길이보다 큰 위치의 요소에 접근했습니다.",
+  "fix": "존재하는 인덱스를 사용하거나 튜플에 요소를 추가하세요.",
+  "bad": "const t: [number] = [1];\nt[1];",
+  "good": "const t: [number] = [1];\nt[0];",
+  "checks": [
+   "구조 분해 변수 개수를 확인합니다.",
+   "가변 길이가 필요하면 배열 타입을 사용합니다."
+  ],
+  "keywords": [
+   "tuple has no element",
+   "튜플 인덱스",
+   "out of bounds",
+   "TS2493"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2493",
+  "spec_ids": [
+   "TS2493"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2538",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2538",
+  "messages": [
+   "cannot be used as an index type"
+  ],
+  "title": "인덱스로 쓸 수 없는 타입 오류",
+  "cause": "string·number·symbol이 아닌 타입을 키로 사용했습니다.",
+  "fix": "키를 지원 타입으로 변환하거나 Map을 사용하세요.",
+  "bad": "const o: Record<string, number> = {};\no[{}];",
+  "good": "const o: Record<string, number> = {};\no['k'];",
+  "checks": [
+   "객체나 undefined를 키로 쓰는지 확인합니다.",
+   "인덱스 접근 타입의 K 타입을 확인합니다."
+  ],
+  "keywords": [
+   "cannot be used as index type",
+   "키 타입",
+   "Map",
+   "TS2538"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2538",
+  "spec_ids": [
+   "TS2538"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2464",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2464",
+  "messages": [
+   "A computed property name must be of type 'string', 'number', 'symbol', or 'any"
+  ],
+  "title": "계산된 속성 이름 타입 오류",
+  "cause": "[ ] 속성 이름의 타입이 string·number·symbol·any가 아닙니다.",
+  "fix": "String 변환이나 적절한 키 값을 사용하세요.",
+  "bad": "const o = { [true]: 1 };",
+  "good": "const o = { [String(true)]: 1 };",
+  "checks": [
+   "boolean이나 객체를 키로 쓰는지 확인합니다.",
+   "Map이 더 적절한지 검토합니다."
+  ],
+  "keywords": [
+   "computed property name",
+   "계산된 속성",
+   "키",
+   "TS2464"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2464",
+  "spec_ids": [
+   "TS2464"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2698",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2698",
+  "messages": [
+   "Spread types may only be created from object types"
+  ],
+  "title": "객체가 아닌 값을 전개한 오류",
+  "cause": "객체 전개(...)는 객체 타입에만 사용할 수 있습니다.",
+  "fix": "전개 대상을 객체로 만들거나 nullish 기본값을 제공하세요.",
+  "bad": "function f(u: unknown) { return { ...u }; }",
+  "good": "function f(u: object) { return { ...u }; }",
+  "checks": [
+   "unknown 값을 좁히지 않고 전개하는지 확인합니다.",
+   "원시값 전개를 확인합니다."
+  ],
+  "keywords": [
+   "spread types",
+   "객체 전개",
+   "unknown",
+   "TS2698"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2698",
+  "spec_ids": [
+   "TS2698"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2783",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2783",
+  "messages": [
+   "is specified more than once, so this usage will be overwritten"
+  ],
+  "title": "뒤의 전개가 속성을 덮어쓰는 오류",
+  "cause": "명시한 속성이 이어지는 전개 객체의 필수 속성에 항상 덮어써집니다.",
+  "fix": "전개를 먼저 쓰고 덮어쓸 속성을 뒤에 두세요.",
+  "bad": "const d = { a: 1 };\nconst o = { a: 2, ...d };",
+  "good": "const d = { a: 1 };\nconst o = { ...d, a: 2 };",
+  "checks": [
+   "기본값 의도라면 순서를 유지하되 타입을 선택적으로 합니다.",
+   "전개 객체의 속성을 확인합니다."
+  ],
+  "keywords": [
+   "specified more than once",
+   "overwritten",
+   "전개 순서",
+   "TS2783"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2783",
+  "spec_ids": [
+   "TS2783"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1117",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS1117",
+  "messages": [
+   "An object literal cannot have multiple properties with the same name"
+  ],
+  "title": "객체 리터럴의 속성 이름이 중복된 오류",
+  "cause": "하나의 객체 리터럴에 같은 키가 두 번 있습니다.",
+  "fix": "중복 키를 제거하거나 이름을 구분하세요.",
+  "bad": "const o = { a: 1, a: 2 };",
+  "good": "const o = { a: 1, b: 2 };",
+  "checks": [
+   "병합한 설정 객체를 점검합니다.",
+   "뒤 값이 앞 값을 덮는 의도였는지 확인합니다."
+  ],
+  "keywords": [
+   "multiple properties same name",
+   "중복 키",
+   "duplicate property",
+   "TS1117"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1117",
+  "spec_ids": [
+   "TS1117"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2741",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2741",
+  "messages": [
+   "but required in type"
+  ],
+  "title": "필수 속성 하나가 빠진 오류",
+  "cause": "대상 타입의 필수 속성이 값에 없습니다.",
+  "fix": "속성을 추가하거나 타입에서 선택적(?)으로 선언하세요.",
+  "bad": "const o: { a: number; b: number } = { a: 1 };",
+  "good": "const o: { a: number; b: number } = { a: 1, b: 2 };",
+  "checks": [
+   "오류가 가리키는 속성의 선언 위치를 확인합니다.",
+   "Partial이 적절한 상황인지 검토합니다."
+  ],
+  "keywords": [
+   "property is missing",
+   "필수 속성",
+   "required",
+   "TS2741"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2741",
+  "spec_ids": [
+   "TS2741"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2739",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2739",
+  "messages": [
+   "is missing the following properties from type"
+  ],
+  "title": "필수 속성 여러 개가 빠진 오류",
+  "cause": "대상 타입이 요구하는 속성이 둘 이상 없습니다.",
+  "fix": "모든 필수 속성을 채우거나 Partial·Pick 타입을 사용하세요.",
+  "bad": "const o: { a: number; b: number } = {};",
+  "good": "const o: { a: number; b: number } = { a: 1, b: 2 };",
+  "checks": [
+   "빈 객체로 초기화한 뒤 채우는 패턴인지 확인합니다.",
+   "API 모델 변경을 확인합니다."
+  ],
+  "keywords": [
+   "missing the following properties",
+   "속성 누락",
+   "초기화",
+   "TS2739"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2739",
+  "spec_ids": [
+   "TS2739"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2740",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2740",
+  "messages": [
+   "error TS2740"
+  ],
+  "title": "타입의 속성이 다수 빠진 오류",
+  "cause": "배열·DOM 타입처럼 속성이 많은 타입에 구조가 다른 객체를 대입했습니다.",
+  "fix": "대상 타입의 실제 인스턴스를 만들거나 타입 선언을 바로잡으세요.",
+  "bad": "const xs: number[] = {};",
+  "good": "const xs: number[] = [];",
+  "checks": [
+   "객체 {}를 배열 타입에 대입하는지 확인합니다.",
+   "API 응답이 배열인지 객체인지 확인합니다."
+  ],
+  "keywords": [
+   "missing properties and more",
+   "배열 타입",
+   "구조 불일치",
+   "TS2740"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2740",
+  "spec_ids": [
+   "TS2740"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2511",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2511",
+  "messages": [
+   "Cannot create an instance of an abstract class"
+  ],
+  "title": "추상 클래스를 인스턴스화한 오류",
+  "cause": "abstract 클래스는 직접 생성할 수 없습니다.",
+  "fix": "구체 하위 클래스를 만들어 생성하세요.",
+  "bad": "abstract class A {}\nnew A();",
+  "good": "abstract class A {}\nclass B extends A {}\nnew B();",
+  "checks": [
+   "abstract 키워드가 의도한 것인지 확인합니다.",
+   "팩터리가 추상 생성자 타입을 받는지 확인합니다."
+  ],
+  "keywords": [
+   "abstract class",
+   "추상 클래스",
+   "인스턴스",
+   "TS2511"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2511",
+  "spec_ids": [
+   "TS2511"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2515",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2515",
+  "messages": [
+   "does not implement inherited abstract member"
+  ],
+  "title": "상속한 추상 멤버를 구현하지 않은 오류",
+  "cause": "구체 클래스가 부모의 추상 멤버를 구현하지 않았습니다.",
+  "fix": "누락 멤버를 구현하거나 클래스를 abstract로 선언하세요.",
+  "bad": "abstract class A { abstract f(): void; }\nclass B extends A {}",
+  "good": "abstract class A { abstract f(): void; }\nclass B extends A { f() {} }",
+  "checks": [
+   "부모 체인의 abstract 멤버를 모두 확인합니다.",
+   "메서드 이름 철자를 비교합니다."
+  ],
+  "keywords": [
+   "abstract member",
+   "미구현",
+   "상속",
+   "TS2515"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2515",
+  "spec_ids": [
+   "TS2515"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2420",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2420",
+  "messages": [
+   "incorrectly implements interface"
+  ],
+  "title": "클래스가 인터페이스를 잘못 구현한 오류",
+  "cause": "implements 대상의 멤버가 없거나 타입·접근성이 다릅니다.",
+  "fix": "누락 멤버를 추가하고 타입과 public 접근성을 맞추세요.",
+  "bad": "interface I { a: number }\nclass C implements I {}",
+  "good": "interface I { a: number }\nclass C implements I { a = 1; }",
+  "checks": [
+   "오류의 하위 설명에서 누락 속성을 확인합니다.",
+   "private으로 선언한 멤버가 있는지 확인합니다."
+  ],
+  "keywords": [
+   "implements",
+   "인터페이스 구현",
+   "class",
+   "TS2420"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2420",
+  "spec_ids": [
+   "TS2420"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2415",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2415",
+  "messages": [
+   "incorrectly extends base class"
+  ],
+  "title": "하위 클래스가 부모를 잘못 확장한 오류",
+  "cause": "재선언한 멤버의 타입이나 접근 제한이 부모 클래스와 호환되지 않습니다.",
+  "fix": "부모와 호환되는 타입·접근성으로 선언하세요.",
+  "bad": "class A { x = 1; }\nclass B extends A { private x = 2; }",
+  "good": "class A { x = 1; }\nclass B extends A { x = 2; }",
+  "checks": [
+   "private 멤버 이름이 겹치는지 확인합니다.",
+   "static 쪽 타입 충돌도 확인합니다."
+  ],
+  "keywords": [
+   "incorrectly extends",
+   "상속 호환",
+   "override",
+   "TS2415"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2415",
+  "spec_ids": [
+   "TS2415"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2416",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2416",
+  "messages": [
+   "is not assignable to the same property in base type"
+  ],
+  "title": "오버라이드 멤버 타입이 부모와 다른 오류",
+  "cause": "하위 클래스 속성이 기본 타입의 같은 속성에 대입되지 않습니다.",
+  "fix": "부모 시그니처를 만족하도록 타입을 조정하세요.",
+  "bad": "class A { x: number = 1; }\nclass B extends A { x: string = 'a'; }",
+  "good": "class A { x: number = 1; }\nclass B extends A { x: number = 2; }",
+  "checks": [
+   "메서드의 반환 타입을 확인합니다.",
+   "인터페이스와 상속 양쪽 계약을 확인합니다."
+  ],
+  "keywords": [
+   "not assignable to same property",
+   "base type",
+   "오버라이드",
+   "TS2416"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2416",
+  "spec_ids": [
+   "TS2416"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-4113",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS4113",
+  "messages": [
+   "This member cannot have an 'override' modifier because it is not declared in the base class"
+  ],
+  "title": "override를 붙였지만 부모에 없는 멤버 오류",
+  "cause": "override 수식 멤버가 기본 클래스에 선언돼 있지 않습니다.",
+  "fix": "이름을 바로잡거나 override를 제거하세요.",
+  "bad": "class A {}\nclass B extends A { override f() {} }",
+  "good": "class A { f() {} }\nclass B extends A { override f() {} }",
+  "checks": [
+   "부모 메서드 이름이 바뀌었는지 확인합니다.",
+   "상속 대상 클래스가 맞는지 확인합니다."
+  ],
+  "keywords": [
+   "override modifier",
+   "오버라이드",
+   "noImplicitOverride",
+   "TS4113"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS4113",
+  "spec_ids": [
+   "TS4113"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-4114",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS4114",
+  "messages": [
+   "This member must have an 'override' modifier because it overrides a member in the base class"
+  ],
+  "title": "override 수식어가 누락된 오류",
+  "cause": "noImplicitOverride에서 부모 멤버를 재정의하면서 override를 생략했습니다.",
+  "fix": "재정의 멤버에 override를 추가하세요.",
+  "bad": "class A { f() {} }\nclass B extends A { f() {} }",
+  "good": "class A { f() {} }\nclass B extends A { override f() {} }",
+  "checks": [
+   "의도치 않은 이름 충돌인지 확인합니다.",
+   "tsconfig의 noImplicitOverride를 확인합니다."
+  ],
+  "keywords": [
+   "noImplicitOverride",
+   "override 누락",
+   "상속",
+   "TS4114"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS4114",
+  "spec_ids": [
+   "TS4114"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--noImplicitOverride"
+  ]
+ },
+ {
+  "id": "ts-2564",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2564",
+  "messages": [
+   "has no initializer and is not definitely assigned in the constructor"
+  ],
+  "title": "속성이 초기화되지 않은 클래스 오류",
+  "cause": "strictPropertyInitialization에서 속성이 선언이나 생성자에서 대입되지 않습니다.",
+  "fix": "초기값·생성자 대입을 추가하거나 타입에 undefined를 포함하세요.",
+  "bad": "class A { name: string; }",
+  "good": "class A { name: string = ''; }",
+  "checks": [
+   "생성자의 모든 분기에서 대입하는지 확인합니다.",
+   "프레임워크 주입 필드라면 ! 사용 근거를 확인합니다."
+  ],
+  "keywords": [
+   "strictPropertyInitialization",
+   "초기화",
+   "constructor",
+   "TS2564"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2564",
+  "spec_ids": [
+   "TS2564"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2341",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2341",
+  "messages": [
+   "is private and only accessible within class"
+  ],
+  "title": "private 멤버에 외부에서 접근한 오류",
+  "cause": "private 속성은 선언한 클래스 내부에서만 접근할 수 있습니다.",
+  "fix": "공개 메서드를 제공하거나 접근 수준을 조정하세요.",
+  "bad": "class A { private x = 1; }\nnew A().x;",
+  "good": "class A { x = 1; }\nnew A().x;",
+  "checks": [
+   "하위 클래스라면 protected가 필요한지 확인합니다.",
+   "테스트 코드의 접근 방식을 확인합니다."
+  ],
+  "keywords": [
+   "private access",
+   "접근 제한",
+   "캡슐화",
+   "TS2341"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2341",
+  "spec_ids": [
+   "TS2341"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2445",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2445",
+  "messages": [
+   "is protected and only accessible within class"
+  ],
+  "title": "protected 멤버에 외부에서 접근한 오류",
+  "cause": "protected 멤버는 클래스와 하위 클래스 안에서만 접근할 수 있습니다.",
+  "fix": "내부에서 사용하는 공개 메서드를 만들거나 public으로 바꾸세요.",
+  "bad": "class A { protected x = 1; }\nnew A().x;",
+  "good": "class A { protected x = 1; get() { return this.x; } }\nnew A().get();",
+  "checks": [
+   "인스턴스를 통한 외부 호출인지 확인합니다.",
+   "하위 클래스 인스턴스 타입이 맞는지 확인합니다."
+  ],
+  "keywords": [
+   "protected access",
+   "접근 제한",
+   "상속",
+   "TS2445"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2445",
+  "spec_ids": [
+   "TS2445"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2576",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2576",
+  "messages": [
+   "Did you mean to access the static member"
+  ],
+  "title": "static 멤버를 인스턴스로 접근한 오류",
+  "cause": "정적 멤버는 인스턴스가 아닌 클래스 이름으로 접근합니다.",
+  "fix": "클래스명.멤버 형태로 수정하세요.",
+  "bad": "class A { static x = 1; }\nnew A().x;",
+  "good": "class A { static x = 1; }\nA.x;",
+  "checks": [
+   "static 선언이 의도한 것인지 확인합니다.",
+   "this.constructor 접근을 사용하는지 확인합니다."
+  ],
+  "keywords": [
+   "static member",
+   "정적 멤버",
+   "did you mean static",
+   "TS2576"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2576",
+  "spec_ids": [
+   "TS2576"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2673",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2673",
+  "messages": [
+   "is private and only accessible within the class declaration"
+  ],
+  "title": "private 생성자를 외부에서 호출한 오류",
+  "cause": "생성자가 private이라 클래스 선언 밖에서 new할 수 없습니다.",
+  "fix": "정적 팩터리 메서드를 사용하세요.",
+  "bad": "class A { private constructor() {} }\nnew A();",
+  "good": "class A { private constructor() {} static create() { return new A(); } }\nA.create();",
+  "checks": [
+   "싱글턴 패턴인지 확인합니다.",
+   "상속이 필요하면 protected를 검토합니다."
+  ],
+  "keywords": [
+   "private constructor",
+   "싱글턴",
+   "팩터리",
+   "TS2673"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2673",
+  "spec_ids": [
+   "TS2673"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2674",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2674",
+  "messages": [
+   "is protected and only accessible within the class declaration"
+  ],
+  "title": "protected 생성자를 외부에서 호출한 오류",
+  "cause": "protected 생성자는 하위 클래스에서만 호출할 수 있습니다.",
+  "fix": "하위 클래스를 만들거나 팩터리를 제공하세요.",
+  "bad": "class A { protected constructor() {} }\nnew A();",
+  "good": "class A { protected constructor() {} }\nclass B extends A { constructor() { super(); } }\nnew B();",
+  "checks": [
+   "기반 클래스를 직접 생성하려는지 확인합니다.",
+   "접근 수준 설계를 확인합니다."
+  ],
+  "keywords": [
+   "protected constructor",
+   "생성자",
+   "상속",
+   "TS2674"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2674",
+  "spec_ids": [
+   "TS2674"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2377",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2377",
+  "messages": [
+   "Constructors for derived classes must contain a 'super' call"
+  ],
+  "title": "파생 클래스 생성자에 super 호출이 없는 오류",
+  "cause": "extends한 클래스의 생성자는 super()를 호출해야 합니다.",
+  "fix": "생성자에서 super(...)를 먼저 호출하세요.",
+  "bad": "class A {}\nclass B extends A { constructor() {} }",
+  "good": "class A {}\nclass B extends A { constructor() { super(); } }",
+  "checks": [
+   "부모 생성자의 인수를 확인합니다.",
+   "조기 return 경로를 확인합니다."
+  ],
+  "keywords": [
+   "super call",
+   "생성자",
+   "파생 클래스",
+   "TS2377"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2377",
+  "spec_ids": [
+   "TS2377"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-17009",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS17009",
+  "messages": [
+   "super' must be called before accessing 'this' in the constructor of a derived class"
+  ],
+  "title": "super 호출 전에 this를 사용한 오류",
+  "cause": "파생 클래스 생성자에서 super() 전에는 this에 접근할 수 없습니다.",
+  "fix": "super()를 호출한 뒤 this를 사용하세요.",
+  "bad": "class A {}\nclass B extends A { x: number; constructor() { this.x = 1; super(); } }",
+  "good": "class A {}\nclass B extends A { x: number; constructor() { super(); this.x = 1; } }",
+  "checks": [
+   "super 인수 계산에 this가 쓰이는지 확인합니다.",
+   "필요한 계산은 static 함수로 옮깁니다."
+  ],
+  "keywords": [
+   "super before this",
+   "생성자 순서",
+   "this",
+   "TS17009"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS17009",
+  "spec_ids": [
+   "TS17009"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2335",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS2335",
+  "messages": [
+   "super' can only be referenced in a derived class"
+  ],
+  "title": "파생 클래스가 아닌 곳의 super 오류",
+  "cause": "부모 클래스가 없는 클래스에서 super를 참조했습니다.",
+  "fix": "extends를 추가하거나 super 사용을 제거하세요.",
+  "bad": "class A { f() { super.toString(); } }",
+  "good": "class A { f() { this.toString(); } }",
+  "checks": [
+   "상속 선언이 빠졌는지 확인합니다.",
+   "객체 리터럴 메서드와 구분합니다."
+  ],
+  "keywords": [
+   "super in derived class",
+   "상속",
+   "extends",
+   "TS2335"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2335",
+  "spec_ids": [
+   "TS2335"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2683",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2683",
+  "messages": [
+   "this' implicitly has type 'any' because it does not have a type annotation"
+  ],
+  "title": "this의 타입이 any가 되는 오류",
+  "cause": "noImplicitThis에서 this의 문맥을 알 수 없는 함수가 this를 사용합니다.",
+  "fix": "this 매개변수 타입을 선언하거나 화살표 함수·메서드를 사용하세요.",
+  "bad": "function f() { return this.x; }",
+  "good": "function f(this: { x: number }) { return this.x; }",
+  "checks": [
+   "분리해서 전달하는 콜백인지 확인합니다.",
+   "function을 화살표로 바꿀 수 있는지 확인합니다."
+  ],
+  "keywords": [
+   "implicit this",
+   "noImplicitThis",
+   "this 타입",
+   "TS2683"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2683",
+  "spec_ids": [
+   "TS2683"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2684",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS2684",
+  "messages": [
+   "is not assignable to method's 'this' of type"
+  ],
+  "title": "this 문맥이 메서드 요구와 다른 오류",
+  "cause": "this 타입을 선언한 함수를 다른 수신 객체로 호출했습니다.",
+  "fix": "요구 객체의 메서드로 호출하거나 bind/call로 맞는 this를 전달하세요.",
+  "bad": "function f(this: { x: number }) {}\nf();",
+  "good": "function f(this: { x: number }) {}\nf.call({ x: 1 });",
+  "checks": [
+   "메서드를 변수에 분리해 호출하는지 확인합니다.",
+   "콜백 전달 시 bind를 확인합니다."
+  ],
+  "keywords": [
+   "this context",
+   "bind",
+   "call",
+   "TS2684"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2684",
+  "spec_ids": [
+   "TS2684"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2430",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2430",
+  "messages": [
+   "incorrectly extends interface"
+  ],
+  "title": "인터페이스가 부모 인터페이스를 잘못 확장한 오류",
+  "cause": "확장 인터페이스의 속성 타입이 부모 속성에 대입되지 않습니다.",
+  "fix": "호환되는 타입으로 좁히거나 Omit으로 재정의하세요.",
+  "bad": "interface A { x: number }\ninterface B extends A { x: string }",
+  "good": "interface A { x: number }\ninterface B extends A { x: 1 }",
+  "checks": [
+   "충돌 속성 이름을 확인합니다.",
+   "타입을 넓히려면 Omit<Base,'x'>를 사용합니다."
+  ],
+  "keywords": [
+   "interface extends",
+   "확장 충돌",
+   "Omit",
+   "TS2430"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2430",
+  "spec_ids": [
+   "TS2430"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2312",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2312",
+  "messages": [
+   "An interface can only extend an object type or intersection of object types with statically known members"
+  ],
+  "title": "인터페이스가 확장할 수 없는 타입 오류",
+  "cause": "interface는 정적으로 알려진 객체 타입만 확장할 수 있습니다.",
+  "fix": "타입 별칭의 교차(&)를 사용하거나 객체 타입을 확장하세요.",
+  "bad": "type U = { a: 1 } | { b: 1 };\ninterface C extends U {}",
+  "good": "type U = { a: 1 };\ninterface C extends U {}",
+  "checks": [
+   "유니언 타입을 extends하는지 확인합니다.",
+   "매핑 타입의 결과가 정적인지 확인합니다."
+  ],
+  "keywords": [
+   "can only extend object type",
+   "유니언 확장",
+   "intersection",
+   "TS2312"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2312",
+  "spec_ids": [
+   "TS2312"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2320",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2320",
+  "messages": [
+   "cannot simultaneously extend types"
+  ],
+  "title": "두 부모 인터페이스가 동시에 확장 불가한 오류",
+  "cause": "다중 extends 대상의 같은 이름 속성 타입이 서로 다릅니다.",
+  "fix": "공통 속성 타입을 일치시키거나 하위에서 호환 타입으로 재선언하세요.",
+  "bad": "interface A { x: number }\ninterface B { x: string }\ninterface C extends A, B {}",
+  "good": "interface A { x: number }\ninterface B { y: string }\ninterface C extends A, B {}",
+  "checks": [
+   "충돌 속성을 오류 설명에서 확인합니다.",
+   "병합 선언의 타입을 확인합니다."
+  ],
+  "keywords": [
+   "simultaneously extend",
+   "다중 상속",
+   "속성 충돌",
+   "TS2320"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2320",
+  "spec_ids": [
+   "TS2320"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2411",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2411",
+  "messages": [
+   "is not assignable to"
+  ],
+  "title": "속성이 인덱스 시그니처와 맞지 않는 오류",
+  "cause": "명시 속성의 타입이 string 인덱스 타입에 대입되지 않습니다.",
+  "fix": "인덱스 값 타입에 유니언을 추가하거나 속성 타입을 맞추세요.",
+  "bad": "interface A { [k: string]: number; name: string }",
+  "good": "interface A { [k: string]: number | string; name: string }",
+  "checks": [
+   "메서드와 선택 속성의 undefined를 확인합니다.",
+   "Record 대신 별도 객체로 분리할지 검토합니다."
+  ],
+  "keywords": [
+   "index signature",
+   "인덱스 시그니처",
+   "속성 타입",
+   "TS2411"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2411",
+  "spec_ids": [
+   "TS2411"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2413",
+  "language": "typescript",
+  "category": "objects",
+  "name": "TS2413",
+  "messages": [
+   "' index type '"
+  ],
+  "title": "숫자 인덱스 타입이 문자열 인덱스와 충돌하는 오류",
+  "cause": "number 인덱스의 값 타입은 string 인덱스 값 타입의 하위 타입이어야 합니다.",
+  "fix": "두 인덱스의 값 타입을 호환되게 만드세요.",
+  "bad": "interface A { [k: string]: number; [n: number]: string }",
+  "good": "interface A { [k: string]: number; [n: number]: number }",
+  "checks": [
+   "숫자 키가 문자열 키로 변환됨을 확인합니다.",
+   "값 타입 유니언을 검토합니다."
+  ],
+  "keywords": [
+   "numeric index",
+   "string index",
+   "인덱스 타입",
+   "TS2413"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2413",
+  "spec_ids": [
+   "TS2413"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2717",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2717",
+  "messages": [
+   "Subsequent property declarations must have the same type.  Property"
+  ],
+  "title": "병합 선언의 속성 타입이 다른 오류",
+  "cause": "같은 인터페이스의 후속 선언이 동일 속성을 다른 타입으로 선언했습니다.",
+  "fix": "타입을 일치시키거나 별도 이름을 사용하세요.",
+  "bad": "interface A { x: number }\ninterface A { x: string }",
+  "good": "interface A { x: number }\ninterface A { y: string }",
+  "checks": [
+   "전역 보강(declare global)과 라이브러리 타입의 충돌을 확인합니다.",
+   "@types 중복 버전을 확인합니다."
+  ],
+  "keywords": [
+   "subsequent property declarations",
+   "선언 병합",
+   "interface merge",
+   "TS2717"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2717",
+  "spec_ids": [
+   "TS2717"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2403",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2403",
+  "messages": [
+   "Subsequent variable declarations must have the same type.  Variable"
+  ],
+  "title": "후속 var 선언의 타입이 다른 오류",
+  "cause": "같은 var를 다시 선언하면서 다른 타입을 지정했습니다.",
+  "fix": "선언 하나만 남기거나 타입을 일치시키세요.",
+  "bad": "var a: number;\nvar a: string;",
+  "good": "var a: number;\nvar a: number;",
+  "checks": [
+   "전역 var와 라이브러리 선언 충돌을 확인합니다.",
+   "let/const 사용을 검토합니다."
+  ],
+  "keywords": [
+   "subsequent variable declarations",
+   "var 재선언",
+   "타입 충돌",
+   "TS2403"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2403",
+  "spec_ids": [
+   "TS2403"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2567",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2567",
+  "messages": [
+   "Enum declarations can only merge with namespace or other enum declarations"
+  ],
+  "title": "병합할 수 없는 enum 선언 오류",
+  "cause": "enum은 namespace나 다른 enum하고만 병합할 수 있습니다.",
+  "fix": "이름을 분리하거나 선언 종류를 통일하세요.",
+  "bad": "enum E {}\ninterface E {}",
+  "good": "enum E {}\ninterface F {}",
+  "checks": [
+   "같은 이름의 타입·인터페이스를 확인합니다.",
+   "전역 스크립트 충돌을 확인합니다."
+  ],
+  "keywords": [
+   "enum declarations can only merge",
+   "enum 병합",
+   "중복 이름",
+   "TS2567"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2567",
+  "spec_ids": [
+   "TS2567"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2432",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2432",
+  "messages": [
+   "In an enum with multiple declarations, only one declaration can omit an initializer for its first enum element"
+  ],
+  "title": "여러 enum 선언의 첫 멤버 초기값 누락 오류",
+  "cause": "병합된 enum은 첫 요소 초기값을 생략하는 선언이 하나만 가능합니다.",
+  "fix": "추가 선언의 첫 멤버에 값을 지정하세요.",
+  "bad": "enum E { A }\nenum E { B }",
+  "good": "enum E { A }\nenum E { B = 1 }",
+  "checks": [
+   "분리된 enum 선언을 합칠 수 있는지 확인합니다.",
+   "값 중복을 확인합니다."
+  ],
+  "keywords": [
+   "multiple declarations enum",
+   "enum 초기값",
+   "병합",
+   "TS2432"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2432",
+  "spec_ids": [
+   "TS2432"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1061",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS1061",
+  "messages": [
+   "Enum member must have initializer"
+  ],
+  "title": "enum 멤버에 초기값이 필요한 오류",
+  "cause": "계산값이나 문자열 멤버 다음의 멤버는 자동 번호를 매길 수 없습니다.",
+  "fix": "이후 멤버에 값을 명시하세요.",
+  "bad": "enum E { A = 'a', B }",
+  "good": "enum E { A = 'a', B = 'b' }",
+  "checks": [
+   "문자열 enum에 값이 빠졌는지 확인합니다.",
+   "상수 식인지 확인합니다."
+  ],
+  "keywords": [
+   "enum member initializer",
+   "열거형",
+   "초기값",
+   "TS1061"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1061",
+  "spec_ids": [
+   "TS1061"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1005",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1005",
+  "messages": [
+   "expected"
+  ],
+  "title": "필요한 토큰이 빠진 구문 오류",
+  "cause": "파서가 특정 구두점을 기대한 위치에서 다른 토큰을 만났습니다.",
+  "fix": "오류 위치와 그 앞 줄의 괄호·콤마·콜론을 확인하세요.",
+  "bad": "const a = [1 2];",
+  "good": "const a = [1, 2];",
+  "checks": [
+   "짝이 맞지 않는 괄호를 확인합니다.",
+   ".ts 파일에 JSX를 작성했는지 확인합니다."
+  ],
+  "keywords": [
+   "expected",
+   "세미콜론",
+   "구문 오류",
+   "TS1005"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1005",
+  "spec_ids": [
+   "TS1005"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1109",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1109",
+  "messages": [
+   "Expression expected"
+  ],
+  "title": "표현식이 필요한 위치의 구문 오류",
+  "cause": "값이 와야 할 곳이 비어 있거나 잘못된 토큰이 있습니다.",
+  "fix": "연산자 뒤와 괄호 안의 식을 완성하세요.",
+  "bad": "const a = ;",
+  "good": "const a = 1;",
+  "checks": [
+   "삭제하다 남은 연산자를 확인합니다.",
+   "병합 충돌 표시를 확인합니다."
+  ],
+  "keywords": [
+   "expression expected",
+   "표현식",
+   "syntax",
+   "TS1109"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1109",
+  "spec_ids": [
+   "TS1109"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1003",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1003",
+  "messages": [
+   "Identifier expected"
+  ],
+  "title": "식별자가 필요한 위치의 구문 오류",
+  "cause": "이름이 와야 할 곳에 예약어나 기호가 있습니다.",
+  "fix": "유효한 식별자를 작성하세요.",
+  "bad": "const a = { x: 1 };\na.;",
+  "good": "const a = { x: 1 };\na.x;",
+  "checks": [
+   "점 뒤에 이름이 빠졌는지 확인합니다.",
+   "예약어 사용을 확인합니다."
+  ],
+  "keywords": [
+   "identifier expected",
+   "식별자",
+   "이름",
+   "TS1003"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1003",
+  "spec_ids": [
+   "TS1003"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1002",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1002",
+  "messages": [
+   "Unterminated string literal"
+  ],
+  "title": "닫히지 않은 문자열 오류",
+  "cause": "문자열 리터럴의 따옴표가 줄 끝까지 닫히지 않았습니다.",
+  "fix": "따옴표를 닫거나 여러 줄은 템플릿 리터럴을 사용하세요.",
+  "bad": "const s = 'abc;",
+  "good": "const s = 'abc';",
+  "checks": [
+   "따옴표 종류가 짝이 맞는지 확인합니다.",
+   "문자열 안 따옴표의 이스케이프를 확인합니다."
+  ],
+  "keywords": [
+   "unterminated string",
+   "따옴표",
+   "문자열",
+   "TS1002"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1002",
+  "spec_ids": [
+   "TS1002"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1160",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1160",
+  "messages": [
+   "Unterminated template literal"
+  ],
+  "title": "닫히지 않은 템플릿 리터럴 오류",
+  "cause": "백틱 문자열이 파일 끝까지 닫히지 않았습니다.",
+  "fix": "닫는 백틱을 추가하세요.",
+  "bad": "const s = `abc;",
+  "good": "const s = `abc`;",
+  "checks": [
+   "중첩 템플릿의 백틱 짝을 확인합니다.",
+   "${ } 괄호를 확인합니다."
+  ],
+  "keywords": [
+   "unterminated template",
+   "백틱",
+   "template literal",
+   "TS1160"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1160",
+  "spec_ids": [
+   "TS1160"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1010",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1010",
+  "messages": [
+   "*/' expected"
+  ],
+  "title": "닫히지 않은 블록 주석 오류",
+  "cause": "/* 주석이 */ 없이 파일 끝에 도달했습니다.",
+  "fix": "주석 종료 표시를 추가하세요.",
+  "bad": "const a = 1; /* note",
+  "good": "const a = 1; /* note */",
+  "checks": [
+   "주석 처리 중 일부만 선택했는지 확인합니다.",
+   "문자열 안의 /* 를 확인합니다."
+  ],
+  "keywords": [
+   "comment not closed",
+   "주석",
+   "*/ expected",
+   "TS1010"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1010",
+  "spec_ids": [
+   "TS1010"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1128",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1128",
+  "messages": [
+   "Declaration or statement expected"
+  ],
+  "title": "선언이나 문장이 필요한 위치의 오류",
+  "cause": "남는 중괄호 등 문장이 될 수 없는 토큰이 있습니다.",
+  "fix": "불필요한 토큰을 제거하고 블록 구조를 맞추세요.",
+  "bad": "function f() {} }",
+  "good": "function f() {}",
+  "checks": [
+   "닫는 괄호가 하나 더 있는지 확인합니다.",
+   "else 위치를 확인합니다."
+  ],
+  "keywords": [
+   "declaration or statement expected",
+   "중괄호",
+   "구조",
+   "TS1128"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1128",
+  "spec_ids": [
+   "TS1128"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1434",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1434",
+  "messages": [
+   "Unexpected keyword or identifier"
+  ],
+  "title": "예상하지 못한 키워드나 식별자 오류",
+  "cause": "문법상 이어질 수 없는 단어가 나타났습니다.",
+  "fix": "선언 키워드 철자와 빠진 구두점을 확인하세요.",
+  "bad": "foo bar;",
+  "good": "const bar = 1;",
+  "checks": [
+   "function·interface 오타를 확인합니다.",
+   "다른 언어 문법이 섞였는지 확인합니다."
+  ],
+  "keywords": [
+   "unexpected keyword",
+   "오타",
+   "syntax",
+   "TS1434"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1434",
+  "spec_ids": [
+   "TS1434"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1016",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS1016",
+  "messages": [
+   "A required parameter cannot follow an optional parameter"
+  ],
+  "title": "선택적 매개변수 뒤 필수 매개변수 오류",
+  "cause": "필수 매개변수는 선택적 매개변수 뒤에 올 수 없습니다.",
+  "fix": "순서를 바꾸거나 뒤 매개변수도 선택적으로 만드세요.",
+  "bad": "function f(a?: number, b: number) {}",
+  "good": "function f(b: number, a?: number) {}",
+  "checks": [
+   "기본값 매개변수와 구분합니다.",
+   "옵션 객체 사용을 검토합니다."
+  ],
+  "keywords": [
+   "required parameter follow optional",
+   "매개변수 순서",
+   "optional",
+   "TS1016"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1016",
+  "spec_ids": [
+   "TS1016"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1014",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS1014",
+  "messages": [
+   "A rest parameter must be last in a parameter list"
+  ],
+  "title": "나머지 매개변수가 마지막이 아닌 오류",
+  "cause": "... 매개변수 뒤에 다른 매개변수를 선언했습니다.",
+  "fix": "나머지 매개변수를 끝으로 옮기세요.",
+  "bad": "function f(...a: number[], b: number) {}",
+  "good": "function f(b: number, ...a: number[]) {}",
+  "checks": [
+   "콜백 인자를 마지막에 두는 설계를 확인합니다.",
+   "튜플 타입 rest를 검토합니다."
+  ],
+  "keywords": [
+   "rest parameter must be last",
+   "나머지 매개변수",
+   "...args",
+   "TS1014"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1014",
+  "spec_ids": [
+   "TS1014"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1015",
+  "language": "typescript",
+  "category": "functions",
+  "name": "TS1015",
+  "messages": [
+   "Parameter cannot have question mark and initializer"
+  ],
+  "title": "물음표와 기본값을 함께 쓴 매개변수 오류",
+  "cause": "기본값이 있는 매개변수는 이미 선택적입니다.",
+  "fix": "? 또는 기본값 중 하나만 남기세요.",
+  "bad": "function f(a?: number = 1) {}",
+  "good": "function f(a: number = 1) {}",
+  "checks": [
+   "호출 생략 가능 의도를 확인합니다.",
+   "타입 추론 결과를 확인합니다."
+  ],
+  "keywords": [
+   "question mark and initializer",
+   "선택적 매개변수",
+   "기본값",
+   "TS1015"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1015",
+  "spec_ids": [
+   "TS1015"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1183",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS1183",
+  "messages": [
+   "An implementation cannot be declared in ambient contexts"
+  ],
+  "title": "선언 전용 문맥에 구현을 작성한 오류",
+  "cause": "declare 선언이나 타입 선언 안에는 함수 본문을 쓸 수 없습니다.",
+  "fix": "본문을 제거하고 시그니처만 선언하세요.",
+  "bad": "declare function f() {}",
+  "good": "declare function f(): void;",
+  "checks": [
+   ".d.ts 파일에 코드가 있는지 확인합니다.",
+   "declare를 제거해 실제 구현으로 둘지 정합니다."
+  ],
+  "keywords": [
+   "implementation in ambient context",
+   "declare",
+   "본문",
+   "TS1183"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1183",
+  "spec_ids": [
+   "TS1183"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1039",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS1039",
+  "messages": [
+   "Initializers are not allowed in ambient contexts"
+  ],
+  "title": "선언 문맥에서 초기값을 지정한 오류",
+  "cause": "declare 변수에는 값을 대입할 수 없습니다.",
+  "fix": "타입만 선언하거나 declare를 제거하세요.",
+  "bad": "declare let a: number = 1;",
+  "good": "declare let a: number;",
+  "checks": [
+   "전역 상수 선언 의도를 확인합니다.",
+   "실제 값이 어디서 주입되는지 확인합니다."
+  ],
+  "keywords": [
+   "initializers not allowed ambient",
+   "declare 초기값",
+   "선언",
+   "TS1039"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1039",
+  "spec_ids": [
+   "TS1039"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1155",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1155",
+  "messages": [
+   "declarations must be initialized"
+  ],
+  "title": "const에 초기값이 없는 오류",
+  "cause": "const 선언은 반드시 초기값이 있어야 합니다.",
+  "fix": "값을 지정하거나 let을 사용하세요.",
+  "bad": "const a: number;",
+  "good": "const a: number = 1;",
+  "checks": [
+   "for-of 선언 외의 const를 확인합니다.",
+   "조건부 대입이면 삼항식을 검토합니다."
+  ],
+  "keywords": [
+   "const must be initialized",
+   "초기화",
+   "상수",
+   "TS1155"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1155",
+  "spec_ids": [
+   "TS1155"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1184",
+  "language": "typescript",
+  "category": "syntax",
+  "name": "TS1184",
+  "messages": [
+   "Modifiers cannot appear here"
+  ],
+  "title": "허용되지 않는 위치의 수식어 오류",
+  "cause": "export·private 같은 수식어를 사용할 수 없는 문장에 붙였습니다.",
+  "fix": "수식어를 제거하거나 선언 위치를 옮기세요.",
+  "bad": "function f() { export const a = 1; }",
+  "good": "export function f() { const a = 1; return a; }",
+  "checks": [
+   "함수 내부에서 export하는지 확인합니다.",
+   "객체 리터럴에 접근 수식어가 있는지 확인합니다."
+  ],
+  "keywords": [
+   "modifiers cannot appear",
+   "export 위치",
+   "수식어",
+   "TS1184"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1184",
+  "spec_ids": [
+   "TS1184"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1206",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS1206",
+  "messages": [
+   "Decorators are not valid here"
+  ],
+  "title": "데코레이터를 쓸 수 없는 위치의 오류",
+  "cause": "데코레이터는 클래스와 클래스 멤버 등 정해진 위치에만 적용됩니다.",
+  "fix": "데코레이터를 제거하거나 클래스 멤버에 적용하세요.",
+  "bad": "declare const d: any;\n@d\nfunction f() {}",
+  "good": "declare const d: any;\n@d\nclass A {}",
+  "checks": [
+   "일반 함수에 붙였는지 확인합니다.",
+   "고차 함수로 대체합니다."
+  ],
+  "keywords": [
+   "decorators not valid",
+   "데코레이터",
+   "decorator",
+   "TS1206"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1206",
+  "spec_ids": [
+   "TS1206"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1240",
+  "language": "typescript",
+  "category": "classes",
+  "name": "TS1240",
+  "messages": [
+   "Unable to resolve signature of property decorator when called as an expression"
+  ],
+  "title": "데코레이터 시그니처가 맞지 않는 속성 오류",
+  "cause": "속성 데코레이터의 매개변수 구성이 현재 데코레이터 모드의 호출 방식과 다릅니다.",
+  "fix": "표준 데코레이터 시그니처를 쓰거나 experimentalDecorators 설정을 라이브러리에 맞추세요.",
+  "bad": "function d(target: object, key: string) {}\nclass A { @d x = 1; }",
+  "good": "function d(value: undefined, context: ClassFieldDecoratorContext) {}\nclass A { @d x = 1; }",
+  "checks": [
+   "experimentalDecorators 값을 확인합니다.",
+   "라이브러리가 요구하는 데코레이터 방식을 확인합니다."
+  ],
+  "keywords": [
+   "property decorator signature",
+   "experimentalDecorators",
+   "데코레이터",
+   "TS1240"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1240",
+  "spec_ids": [
+   "TS1240"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2305",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2305",
+  "messages": [
+   "has no exported member"
+  ],
+  "title": "내보내지 않은 이름을 import한 오류",
+  "cause": "대상 모듈에 해당 이름의 export가 없습니다.",
+  "fix": "export 이름을 확인하고 필요하면 export를 추가하세요.",
+  "bad": "declare module 'm' { export const a: number; }\ndeclare module 'n' { import { b } from 'm'; }",
+  "good": "declare module 'm' { export const a: number; }\ndeclare module 'n' { import { a } from 'm'; }",
+  "checks": [
+   "default export를 중괄호로 가져오는지 확인합니다.",
+   "패키지 버전별 export 변화를 확인합니다."
+  ],
+  "keywords": [
+   "no exported member",
+   "named import",
+   "export",
+   "TS2305"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2305",
+  "spec_ids": [
+   "TS2305"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2614",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2614",
+  "messages": [
+   "Did you mean to use 'import"
+  ],
+  "title": "default export를 named import한 오류",
+  "cause": "모듈은 해당 이름을 default로만 내보냅니다.",
+  "fix": "중괄호를 제거한 default import를 사용하세요.",
+  "bad": "declare module 'm' { export default class A {} }\ndeclare module 'n' { import { A } from 'm'; }",
+  "good": "declare module 'm' { export default class A {} }\ndeclare module 'n' { import A from 'm'; }",
+  "checks": [
+   "원본 파일의 export default를 확인합니다.",
+   "자동 import 결과를 검토합니다."
+  ],
+  "keywords": [
+   "no exported member did you mean default",
+   "default import",
+   "export default",
+   "TS2614"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2614",
+  "spec_ids": [
+   "TS2614"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-1192",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS1192",
+  "messages": [
+   "has no default export"
+  ],
+  "title": "default export가 없는 모듈의 기본 import 오류",
+  "cause": "모듈에 default export가 없는데 기본 import를 작성했습니다.",
+  "fix": "named import나 import * as 를 사용하세요.",
+  "bad": "import m from './main';\nexport const a = 1;\nm;",
+  "good": "import * as m from './main';\nexport const a = 1;\nm;",
+  "checks": [
+   "CommonJS 모듈이면 esModuleInterop 설정을 확인합니다.",
+   "타입 선언의 export 형태를 확인합니다."
+  ],
+  "keywords": [
+   "no default export",
+   "esModuleInterop",
+   "default import",
+   "TS1192"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1192",
+  "spec_ids": [
+   "TS1192"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2459",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2459",
+  "messages": [
+   "locally, but it is not exported"
+  ],
+  "title": "선언했지만 내보내지 않은 이름의 import 오류",
+  "cause": "모듈 안에 선언은 있으나 export되지 않았습니다.",
+  "fix": "원본 선언에 export를 추가하세요.",
+  "bad": "declare module 'm' { const a: number; export {}; }\ndeclare module 'n' { import { a } from 'm'; }",
+  "good": "declare module 'm' { export const a: number; }\ndeclare module 'n' { import { a } from 'm'; }",
+  "checks": [
+   "재export 배럴 파일의 누락을 확인합니다.",
+   "타입 export도 포함됐는지 확인합니다."
+  ],
+  "keywords": [
+   "declares locally not exported",
+   "export 누락",
+   "import",
+   "TS2459"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2459",
+  "spec_ids": [
+   "TS2459"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2395",
+  "language": "typescript",
+  "category": "declarations",
+  "name": "TS2395",
+  "messages": [
+   "Individual declarations in merged declaration"
+  ],
+  "title": "병합 선언의 export 여부가 다른 오류",
+  "cause": "병합되는 선언 일부만 export되었습니다.",
+  "fix": "모든 선언에 export를 붙이거나 모두 제거하세요.",
+  "bad": "export interface A { x: number }\ninterface A { y: number }",
+  "good": "export interface A { x: number }\nexport interface A { y: number }",
+  "checks": [
+   "interface와 namespace 병합을 확인합니다.",
+   "이름 충돌인지 확인합니다."
+  ],
+  "keywords": [
+   "merged declaration exported or local",
+   "선언 병합",
+   "export",
+   "TS2395"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2395",
+  "spec_ids": [
+   "TS2395"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2865",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2865",
+  "messages": [
+   "conflicts with local value, so must be declared with a type-only import when 'isolatedModules' is enabled"
+  ],
+  "title": "타입 전용 import와 로컬 값 이름 충돌 오류",
+  "cause": "isolatedModules에서 import한 이름이 로컬 값과 충돌합니다.",
+  "fix": "import를 type 전용으로 선언하거나 이름을 바꾸세요.",
+  "bad": "interface C {}\nexport type { C as T };\nimport { T } from './main';\nconst T = 1;",
+  "good": "interface C {}\nexport type { C as U };\nimport type { U } from './main';\nconst T = 1;",
+  "checks": [
+   "같은 이름의 지역 선언을 확인합니다.",
+   "import type 사용을 검토합니다."
+  ],
+  "keywords": [
+   "conflicts with local value",
+   "isolatedModules",
+   "type-only",
+   "TS2865"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2865",
+  "spec_ids": [
+   "TS2865"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2022",
+   "--module",
+   "es2022",
+   "--isolatedModules"
+  ]
+ },
+ {
+  "id": "ts-1205",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS1205",
+  "messages": [
+   "is enabled requires using 'export type"
+  ],
+  "title": "타입을 다시 export할 때 export type이 필요한 오류",
+  "cause": "isolatedModules 계열 설정에서 타입만 있는 이름을 일반 export로 재내보냈습니다.",
+  "fix": "export type { X } 형태를 사용하세요.",
+  "bad": "interface A {}\nexport { A };",
+  "good": "interface A {}\nexport type { A };",
+  "checks": [
+   "interface·type 재export를 확인합니다.",
+   "배럴 파일의 타입 export를 점검합니다."
+  ],
+  "keywords": [
+   "re-exporting a type",
+   "export type",
+   "isolatedModules",
+   "TS1205"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1205",
+  "spec_ids": [
+   "TS1205"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2022",
+   "--module",
+   "es2022",
+   "--isolatedModules"
+  ]
+ },
+ {
+  "id": "ts-1484",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS1484",
+  "messages": [
+   "is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled"
+  ],
+  "title": "타입은 type 전용 import가 필요한 오류",
+  "cause": "verbatimModuleSyntax에서 타입만 있는 이름을 일반 import했습니다.",
+  "fix": "import type 또는 type 수식어를 사용하세요.",
+  "bad": "interface C {}\nexport type { C as A };\nimport { A } from './main';\nexport const x: A = {};",
+  "good": "interface C {}\nexport type { C as A };\nimport type { A } from './main';\nexport const x: A = {};",
+  "checks": [
+   "import 목록의 타입 이름을 확인합니다.",
+   "설정의 verbatimModuleSyntax 값을 확인합니다."
+  ],
+  "keywords": [
+   "verbatimModuleSyntax",
+   "import type",
+   "타입 전용",
+   "TS1484"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1484",
+  "spec_ids": [
+   "TS1484"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2022",
+   "--module",
+   "es2022",
+   "--verbatimModuleSyntax"
+  ]
+ },
+ {
+  "id": "ts-1361",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS1361",
+  "messages": [
+   "cannot be used as a value because it was imported using 'import type"
+  ],
+  "title": "import type한 이름을 값으로 사용한 오류",
+  "cause": "타입 전용 import는 런타임에 제거되므로 값으로 쓸 수 없습니다.",
+  "fix": "값이 필요하면 일반 import로 바꾸세요.",
+  "bad": "export class C {}\nimport type { C as A } from './main';\nnew A();",
+  "good": "export class C {}\nimport { C as A } from './main';\nnew A();",
+  "checks": [
+   "new·instanceof 사용 여부를 확인합니다.",
+   "타입 위치에만 쓰는지 확인합니다."
+  ],
+  "keywords": [
+   "cannot be used as a value",
+   "import type",
+   "값 사용",
+   "TS1361"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS1361",
+  "spec_ids": [
+   "TS1361"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2693",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2693",
+  "messages": [
+   "only refers to a type, but is being used as a value here"
+  ],
+  "title": "타입 이름을 값으로 사용한 오류",
+  "cause": "interface나 타입 별칭은 런타임 값이 없습니다.",
+  "fix": "값 객체를 만들거나 클래스·타입 가드를 사용하세요.",
+  "bad": "interface A {}\nnew A();",
+  "good": "class A {}\nnew A();",
+  "checks": [
+   "new나 instanceof 대상이 인터페이스인지 확인합니다.",
+   "lib 설정 누락으로 타입만 보이는지 확인합니다."
+  ],
+  "keywords": [
+   "only refers to a type",
+   "런타임 값",
+   "interface",
+   "TS2693"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2693",
+  "spec_ids": [
+   "TS2693"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2749",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2749",
+  "messages": [
+   "refers to a value, but is being used as a type here. Did you mean 'typeof"
+  ],
+  "title": "값 이름을 타입으로 사용한 오류",
+  "cause": "변수나 함수 이름을 타입 위치에 직접 작성했습니다.",
+  "fix": "typeof 이름 형태를 사용하세요.",
+  "bad": "const a = 1;\nlet b: a;",
+  "good": "const a = 1;\nlet b: typeof a;",
+  "checks": [
+   "default import한 값을 타입으로 쓰는지 확인합니다.",
+   "ReturnType<typeof f>가 필요한지 확인합니다."
+  ],
+  "keywords": [
+   "refers to a value used as type",
+   "typeof",
+   "타입 위치",
+   "TS2749"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2749",
+  "spec_ids": [
+   "TS2749"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2702",
+  "language": "typescript",
+  "category": "types",
+  "name": "TS2702",
+  "messages": [
+   "only refers to a type, but is being used as a namespace here"
+  ],
+  "title": "타입을 네임스페이스처럼 접근한 오류",
+  "cause": "타입의 멤버를 점 표기로 참조했습니다.",
+  "fix": "인덱스 접근 타입 T['x']를 사용하세요.",
+  "bad": "interface A {}\nlet v: A.x;",
+  "good": "interface A { x: string }\nlet v: A['x'];",
+  "checks": [
+   "interface 속성 타입 참조인지 확인합니다.",
+   "namespace 선언 의도를 확인합니다."
+  ],
+  "keywords": [
+   "used as namespace",
+   "indexed access",
+   "타입 접근",
+   "TS2702"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2702",
+  "spec_ids": [
+   "TS2702"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2503",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2503",
+  "messages": [
+   "Cannot find namespace"
+  ],
+  "title": "네임스페이스를 찾지 못하는 오류",
+  "cause": "점 표기의 앞부분에 해당하는 네임스페이스 선언이 없습니다.",
+  "fix": "타입 패키지를 설치하거나 import * as 로 가져오세요.",
+  "bad": "let v: Missing.Type;",
+  "good": "declare namespace Missing { type Type = string; }\nlet v: Missing.Type;",
+  "checks": [
+   "JSX·NodeJS 같은 전역 네임스페이스의 타입 패키지를 확인합니다.",
+   "types 설정을 확인합니다."
+  ],
+  "keywords": [
+   "cannot find namespace",
+   "@types",
+   "NodeJS",
+   "TS2503"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2503",
+  "spec_ids": [
+   "TS2503"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2694",
+  "language": "typescript",
+  "category": "modules",
+  "name": "TS2694",
+  "messages": [
+   "Namespace '"
+  ],
+  "title": "네임스페이스에 없는 멤버 참조 오류",
+  "cause": "네임스페이스에는 요청한 이름의 export가 없습니다.",
+  "fix": "이름을 확인하거나 export를 추가하세요.",
+  "bad": "declare namespace N { type A = string; }\nlet v: N.B;",
+  "good": "declare namespace N { type A = string; }\nlet v: N.A;",
+  "checks": [
+   "namespace 내부 선언의 export 누락을 확인합니다.",
+   "라이브러리 타입 버전을 확인합니다."
+  ],
+  "keywords": [
+   "namespace has no exported member",
+   "export",
+   "타입 참조",
+   "TS2694"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  ],
+  "kind": "tsc",
+  "expect": "TS2694",
+  "spec_ids": [
+   "TS2694"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2591",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS2591",
+  "messages": [
+   "Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig"
+  ],
+  "title": "Node 전역 이름의 타입이 없는 오류",
+  "cause": "require·process 등 Node 전역의 타입 선언이 포함되지 않았습니다.",
+  "fix": "@types/node를 설치하고 types 설정에 node를 추가하세요.",
+  "bad": "require('fs');",
+  "good": "declare function require(name: string): unknown;\nrequire('fs');",
+  "checks": [
+   "브라우저 코드에 Node API가 들어갔는지 확인합니다.",
+   "tsconfig types 배열을 확인합니다."
+  ],
+  "keywords": [
+   "@types/node",
+   "require",
+   "process",
+   "TS2591"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS2591",
+  "spec_ids": [
+   "TS2591"
+  ],
+  "severity": "error"
+ },
+ {
+  "id": "ts-2584",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS2584",
+  "messages": [
+   "Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom"
+  ],
+  "title": "DOM 전역 이름을 찾지 못하는 오류",
+  "cause": "lib에 dom이 없는데 console·document 같은 이름을 사용했습니다.",
+  "fix": "브라우저 코드면 lib에 dom을 추가하고, 아니면 해당 런타임 타입을 설치하세요.",
+  "bad": "document;",
+  "good": "/// <reference lib=\"dom\" />\ndocument;",
+  "checks": [
+   "tsconfig lib를 직접 지정하며 dom을 빠뜨렸는지 확인합니다.",
+   "Node 코드라면 @types/node를 확인합니다."
+  ],
+  "keywords": [
+   "lib dom",
+   "document",
+   "console",
+   "TS2584"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS2584",
+  "spec_ids": [
+   "TS2584"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2022",
+   "--lib",
+   "es2022"
+  ]
+ },
+ {
+  "id": "ts-2583",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS2583",
+  "messages": [
+   "Do you need to change your target library? Try changing the 'lib' compiler option to"
+  ],
+  "title": "새 ECMAScript 전역을 lib에서 찾지 못하는 오류",
+  "cause": "현재 lib에 해당 런타임 객체의 선언이 없습니다.",
+  "fix": "target 또는 lib를 해당 기능을 포함한 버전으로 올리세요.",
+  "bad": "new Map();",
+  "good": "new Array();",
+  "checks": [
+   "실행 환경이 그 기능을 지원하는지 먼저 확인합니다.",
+   "lib 배열이 target을 덮어쓰는지 확인합니다."
+  ],
+  "keywords": [
+   "lib option",
+   "es2015",
+   "change your target library",
+   "TS2583"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS2583",
+  "spec_ids": [
+   "TS2583"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es5",
+   "--lib",
+   "es5",
+   "--ignoreDeprecations",
+   "6.0"
+  ]
+ },
+ {
+  "id": "ts-2550",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS2550",
+  "messages": [
+   "error TS2550"
+  ],
+  "title": "lib 버전에 없는 속성을 사용한 오류",
+  "cause": "속성이 현재 lib 설정보다 새로운 표준에 속합니다.",
+  "fix": "lib를 올리거나 폴리필·대체 API를 사용하세요.",
+  "bad": "[1].at(0);",
+  "good": "[1].indexOf(1);",
+  "checks": [
+   "실행 환경의 지원 여부를 확인합니다.",
+   "tsconfig의 lib·target 값을 확인합니다."
+  ],
+  "keywords": [
+   "change your target library",
+   "lib",
+   "compiler option",
+   "TS2550"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS2550",
+  "spec_ids": [
+   "TS2550"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2015"
+  ]
+ },
+ {
+  "id": "ts-2737",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS2737",
+  "messages": [
+   "BigInt literals are not available when targeting lower than ES2020"
+  ],
+  "title": "낮은 target에서 BigInt 리터럴을 쓴 오류",
+  "cause": "BigInt 리터럴은 ES2020 이상 target에서만 허용됩니다.",
+  "fix": "target을 es2020 이상으로 설정하거나 BigInt()를 사용하세요.",
+  "bad": "const a = 1n;",
+  "good": "const a = 1;",
+  "checks": [
+   "실행 환경의 BigInt 지원을 확인합니다.",
+   "빌드 도구의 target 설정을 확인합니다."
+  ],
+  "keywords": [
+   "bigint literal",
+   "target es2020",
+   "BigInt",
+   "TS2737"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS2737",
+  "spec_ids": [
+   "TS2737"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2019"
+  ]
+ },
+ {
+  "id": "ts-1378",
+  "language": "typescript",
+  "category": "config",
+  "name": "TS1378",
+  "messages": [
+   "Top-level 'await' expressions are only allowed when the 'module' option is set to 'es2022', 'esnext', 'system', 'node16', 'node18', 'node20', 'nodenext', or 'preserve', and the 'target' option is set to 'es2017' or higher"
+  ],
+  "title": "module·target 설정 때문에 최상위 await를 못 쓰는 오류",
+  "cause": "최상위 await는 es2022 등 허용 module과 es2017 이상 target이 필요합니다.",
+  "fix": "module을 es2022/esnext/nodenext 계열로, target을 es2017 이상으로 설정하세요.",
+  "bad": "await 1;\nexport {};",
+  "good": "export async function f() { await 1; }",
+  "checks": [
+   "번들러 설정과 tsconfig를 함께 확인합니다.",
+   "CommonJS 출력이면 async 함수로 감쌉니다."
+  ],
+  "keywords": [
+   "top-level await",
+   "module option",
+   "target",
+   "TS1378"
+  ],
+  "sources": [
+   "https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/diagnosticMessages.json",
+   "https://www.typescriptlang.org/tsconfig/"
+  ],
+  "kind": "tsc",
+  "expect": "TS1378",
+  "spec_ids": [
+   "TS1378"
+  ],
+  "severity": "error",
+  "args": [
+   "--strict",
+   "--target",
+   "es2022",
+   "--module",
+   "commonjs",
+   "--ignoreDeprecations",
+   "6.0"
+  ]
+ }
+]

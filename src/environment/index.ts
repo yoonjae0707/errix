@@ -1,5 +1,6 @@
 export const PRODUCTS = {
   python: 'CPython', pip: 'pip', gcc: 'GCC', clang: 'Clang', msvc: 'MSVC', nu: 'Nu Html Checker',
+  node: 'Node.js', tsc: 'TypeScript', jdk: 'JDK',
 } as const
 export const STANDARDS = {
   c89: 'C89/C90', c99: 'C99', c11: 'C11', c17: 'C17', c23: 'C23',
@@ -126,7 +127,7 @@ export function compareEnvironment(environment: EnvironmentEvidence, applicabili
 export function resolveEnvironment(input: string, manual: EnvironmentSelection = {}): EnvironmentEvidence {
   manual = sanitizeEnvironment(manual)
   const hasSelection = Boolean(manual.product || manual.standard || manual.os)
-  const hasLogEvidence = /^[ \t+|$>]*(?:CPython\b|Python\b|pip\b|gcc\b|g\+\+|GNU C|(?:Apple |Debian |Ubuntu )?clang\b|Microsoft \(R\)|vnu\b|Nu Html Checker\b|Exception Group Traceback\b|cl(?:\.exe)?\b|-std=|\/std:|(?:os|platform|sys\.platform)\s*[:=])/im.test(input)
+  const hasLogEvidence = /^[ \t+|$>]*(?:CPython\b|Python\b|pip\b|gcc\b|g\+\+|GNU C|(?:Apple |Debian |Ubuntu )?clang\b|Microsoft \(R\)|vnu\b|Nu Html Checker\b|Node\.js v|tsc\b|TypeScript\b|javac\b|openjdk\b|java version\b|Exception Group Traceback\b|cl(?:\.exe)?\b|-std=|\/std:|(?:os|platform|sys\.platform)\s*[:=])/im.test(input)
   if (!hasLogEvidence) {
     return { ...manual, origin: hasSelection ? 'manual' : 'all',
       versionOrigin: manual.version ? 'manual' : undefined, conflicts: [] }
@@ -144,6 +145,9 @@ export function resolveEnvironment(input: string, manual: EnvironmentSelection =
     ['clang', /^(?:(?:Apple|Debian|Ubuntu)\s+)?clang version\s+(\d+(?:\.\d+){1,3})(?=$|[\s(])/i],
     ['msvc', /^Microsoft \(R\) C\/C\+\+ Optimizing Compiler Version\s+(\d+(?:\.\d+){1,3})(?=$|\s)/i],
     ['nu', /^(?:vnu(?:\.jar)?|Nu Html Checker)\s+(?:version\s+)?(\d+(?:\.\d+){1,3})(?=$|\s)/i],
+    ['node', /^Node\.js v(\d+(?:\.\d+){1,3})(?=$|\s)/i],
+    ['tsc', /^(?:tsc|TypeScript)\s+(?:Version\s+)?(\d+(?:\.\d+){1,3})(?=$|[\s-])/i],
+    ['jdk', /^(?:javac|(?:openjdk|java) version)\s+"?(\d+(?:\.\d+){0,3})(?=$|[\s"_+-])/i],
   ] as const
   for (const raw of input.split(/\r?\n/)) {
     const line = raw.trim()

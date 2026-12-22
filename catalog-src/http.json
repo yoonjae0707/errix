@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "html-http-400",
+  "language": "html",
+  "category": "http",
+  "name": "400 Bad Request",
+  "spec_ids": [
+   "400",
+   "HTTP 400"
+  ],
+  "messages": [
+   "status of 400",
+   "400 (Bad Request)",
+   "HTTP Error 400",
+   "status code 400"
+  ],
+  "patterns": [
+   {
+    "text": "400 에러",
+    "status": "documented"
+   },
+   {
+    "text": "400 오류",
+    "status": "documented"
+   },
+   {
+    "text": "400 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 400",
+    "status": "documented"
+   }
+  ],
+  "title": "400 잘못된 요청",
+  "cause": "요청 문법, 쿼리 문자열, 본문 또는 헤더 형식이 서버가 해석할 수 없는 상태입니다.",
+  "fix": "요청 URL 인코딩과 본문 형식, Content-Type을 서버 API 규격에 맞추세요.",
+  "keywords": [
+   "400",
+   "잘못된 요청",
+   "bad request"
+  ],
+  "checks": [
+   "개발자 도구 Network 탭에서 실제 전송한 URL과 본문을 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 400에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-401",
+  "language": "html",
+  "category": "http",
+  "name": "401 Unauthorized",
+  "spec_ids": [
+   "401",
+   "HTTP 401"
+  ],
+  "messages": [
+   "status of 401",
+   "401 (Unauthorized)",
+   "HTTP Error 401",
+   "status code 401"
+  ],
+  "patterns": [
+   {
+    "text": "401 에러",
+    "status": "documented"
+   },
+   {
+    "text": "401 오류",
+    "status": "documented"
+   },
+   {
+    "text": "401 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 401",
+    "status": "documented"
+   }
+  ],
+  "title": "401 인증이 필요하거나 실패함",
+  "cause": "인증 정보가 없거나 만료되었거나 올바르지 않습니다.",
+  "fix": "로그인하거나 유효한 토큰을 Authorization 헤더 또는 쿠키로 보내세요.",
+  "keywords": [
+   "401",
+   "인증 실패",
+   "로그인",
+   "unauthorized"
+  ],
+  "checks": [
+   "토큰 만료 시각과 요청에 인증 헤더가 실제로 포함됐는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 401에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-403",
+  "language": "html",
+  "category": "http",
+  "name": "403 Forbidden",
+  "spec_ids": [
+   "403",
+   "HTTP 403"
+  ],
+  "messages": [
+   "status of 403",
+   "403 (Forbidden)",
+   "HTTP Error 403",
+   "status code 403"
+  ],
+  "patterns": [
+   {
+    "text": "403 에러",
+    "status": "documented"
+   },
+   {
+    "text": "403 오류",
+    "status": "documented"
+   },
+   {
+    "text": "403 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 403",
+    "status": "documented"
+   }
+  ],
+  "title": "403 접근 권한이 없음",
+  "cause": "서버가 요청을 이해했지만 해당 계정이나 클라이언트의 접근을 거부했습니다.",
+  "fix": "계정 권한, 서버의 접근 제어와 파일 권한, CSRF 토큰 설정을 확인하세요.",
+  "keywords": [
+   "403",
+   "권한 없음",
+   "접근 거부",
+   "forbidden"
+  ],
+  "checks": [
+   "같은 자원을 권한 있는 계정으로 요청해 차이를 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 403에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-404",
+  "language": "html",
+  "category": "http",
+  "name": "404 Not Found",
+  "spec_ids": [
+   "404",
+   "HTTP 404"
+  ],
+  "messages": [
+   "status of 404",
+   "404 (Not Found)",
+   "HTTP Error 404",
+   "status code 404"
+  ],
+  "patterns": [
+   {
+    "text": "404 에러",
+    "status": "documented"
+   },
+   {
+    "text": "404 오류",
+    "status": "documented"
+   },
+   {
+    "text": "404 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 404",
+    "status": "documented"
+   }
+  ],
+  "title": "404 페이지나 파일을 찾을 수 없음",
+  "cause": "요청한 경로에 자원이 없습니다. 링크·이미지·스크립트 경로의 오타, 파일 이동, 대소문자 차이, 배포 누락이나 라우팅 설정 누락이 흔한 원인입니다.",
+  "fix": "HTML의 href와 src 경로를 실제 배포 파일 위치에 맞추고, SPA라면 서버의 재작성 규칙을 설정하세요.",
+  "keywords": [
+   "404",
+   "페이지 없음",
+   "파일 없음",
+   "링크 깨짐",
+   "not found"
+  ],
+  "checks": [
+   "실패한 요청 URL을 주소창에 직접 열고 파일 이름의 대소문자와 상대 경로 기준을 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 404에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다.",
+  "bad": "<a href=\"/About.html\">소개</a>\n<!-- 실제 파일: /about.html -->",
+  "good": "<a href=\"/about.html\">소개</a>"
+ },
+ {
+  "id": "html-http-405",
+  "language": "html",
+  "category": "http",
+  "name": "405 Method Not Allowed",
+  "spec_ids": [
+   "405",
+   "HTTP 405"
+  ],
+  "messages": [
+   "status of 405",
+   "405 (Method Not Allowed)",
+   "HTTP Error 405",
+   "status code 405"
+  ],
+  "patterns": [
+   {
+    "text": "405 에러",
+    "status": "documented"
+   },
+   {
+    "text": "405 오류",
+    "status": "documented"
+   },
+   {
+    "text": "405 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 405",
+    "status": "documented"
+   }
+  ],
+  "title": "405 허용되지 않은 요청 방식",
+  "cause": "자원은 있지만 GET, POST 등 사용한 메서드를 지원하지 않습니다.",
+  "fix": "form의 method나 fetch의 method를 서버가 허용하는 값으로 바꾸세요.",
+  "keywords": [
+   "405",
+   "메서드",
+   "method not allowed"
+  ],
+  "checks": [
+   "응답의 Allow 헤더에서 허용 메서드를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 405에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-406",
+  "language": "html",
+  "category": "http",
+  "name": "406 Not Acceptable",
+  "spec_ids": [
+   "406",
+   "HTTP 406"
+  ],
+  "messages": [
+   "status of 406",
+   "406 (Not Acceptable)",
+   "HTTP Error 406",
+   "status code 406"
+  ],
+  "patterns": [
+   {
+    "text": "406 에러",
+    "status": "documented"
+   },
+   {
+    "text": "406 오류",
+    "status": "documented"
+   },
+   {
+    "text": "406 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 406",
+    "status": "documented"
+   }
+  ],
+  "title": "406 응답 형식을 협상할 수 없음",
+  "cause": "요청의 Accept 계열 헤더를 만족하는 표현을 서버가 제공하지 않습니다.",
+  "fix": "Accept, Accept-Language, Accept-Encoding 헤더를 서버가 지원하는 값으로 조정하세요.",
+  "keywords": [
+   "406",
+   "콘텐츠 협상",
+   "not acceptable"
+  ],
+  "checks": [
+   "헤더를 최소화한 요청과 응답을 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 406에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-408",
+  "language": "html",
+  "category": "http",
+  "name": "408 Request Timeout",
+  "spec_ids": [
+   "408",
+   "HTTP 408"
+  ],
+  "messages": [
+   "status of 408",
+   "408 (Request Timeout)",
+   "HTTP Error 408",
+   "status code 408"
+  ],
+  "patterns": [
+   {
+    "text": "408 에러",
+    "status": "documented"
+   },
+   {
+    "text": "408 오류",
+    "status": "documented"
+   },
+   {
+    "text": "408 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 408",
+    "status": "documented"
+   }
+  ],
+  "title": "408 요청 전송 시간 초과",
+  "cause": "서버가 정한 시간 안에 요청 전체를 받지 못했습니다.",
+  "fix": "네트워크 상태와 업로드 크기를 점검하고 안전한 요청만 다시 보내세요.",
+  "keywords": [
+   "408",
+   "시간 초과",
+   "request timeout"
+  ],
+  "checks": [
+   "큰 업로드인지, 연결이 중간에 멈추는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 408에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-409",
+  "language": "html",
+  "category": "http",
+  "name": "409 Conflict",
+  "spec_ids": [
+   "409",
+   "HTTP 409"
+  ],
+  "messages": [
+   "status of 409",
+   "409 (Conflict)",
+   "HTTP Error 409",
+   "status code 409"
+  ],
+  "patterns": [
+   {
+    "text": "409 에러",
+    "status": "documented"
+   },
+   {
+    "text": "409 오류",
+    "status": "documented"
+   },
+   {
+    "text": "409 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 409",
+    "status": "documented"
+   }
+  ],
+  "title": "409 현재 상태와 충돌",
+  "cause": "이미 있는 항목의 생성, 오래된 버전의 수정처럼 자원의 현재 상태와 요청이 충돌합니다.",
+  "fix": "최신 상태를 다시 읽어 변경을 병합한 뒤 요청하세요.",
+  "keywords": [
+   "409",
+   "충돌",
+   "중복",
+   "conflict"
+  ],
+  "checks": [
+   "중복 키나 버전 값이 무엇인지 응답 본문에서 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 409에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-410",
+  "language": "html",
+  "category": "http",
+  "name": "410 Gone",
+  "spec_ids": [
+   "410",
+   "HTTP 410"
+  ],
+  "messages": [
+   "status of 410",
+   "410 (Gone)",
+   "HTTP Error 410",
+   "status code 410"
+  ],
+  "patterns": [
+   {
+    "text": "410 에러",
+    "status": "documented"
+   },
+   {
+    "text": "410 오류",
+    "status": "documented"
+   },
+   {
+    "text": "410 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 410",
+    "status": "documented"
+   }
+  ],
+  "title": "410 영구히 삭제된 자원",
+  "cause": "자원이 의도적으로 제거되어 더 이상 제공되지 않습니다.",
+  "fix": "링크를 새 주소로 바꾸거나 제거하세요.",
+  "keywords": [
+   "410",
+   "삭제됨",
+   "gone"
+  ],
+  "checks": [
+   "서비스의 변경 공지에서 대체 주소를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 410에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-411",
+  "language": "html",
+  "category": "http",
+  "name": "411 Length Required",
+  "spec_ids": [
+   "411",
+   "HTTP 411"
+  ],
+  "messages": [
+   "status of 411",
+   "411 (Length Required)",
+   "HTTP Error 411",
+   "status code 411"
+  ],
+  "patterns": [
+   {
+    "text": "411 에러",
+    "status": "documented"
+   },
+   {
+    "text": "411 오류",
+    "status": "documented"
+   },
+   {
+    "text": "411 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 411",
+    "status": "documented"
+   }
+  ],
+  "title": "411 본문 길이 필요",
+  "cause": "서버가 Content-Length 없는 요청을 거부했습니다.",
+  "fix": "본문 길이를 알 수 있게 보내 Content-Length가 포함되도록 하세요.",
+  "keywords": [
+   "411",
+   "content-length",
+   "length required"
+  ],
+  "checks": [
+   "스트리밍 업로드를 쓰는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 411에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-413",
+  "language": "html",
+  "category": "http",
+  "name": "413 Content Too Large",
+  "spec_ids": [
+   "413",
+   "HTTP 413"
+  ],
+  "messages": [
+   "status of 413",
+   "413 (Content Too Large)",
+   "HTTP Error 413",
+   "status code 413"
+  ],
+  "patterns": [
+   {
+    "text": "413 에러",
+    "status": "documented"
+   },
+   {
+    "text": "413 오류",
+    "status": "documented"
+   },
+   {
+    "text": "413 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 413",
+    "status": "documented"
+   }
+  ],
+  "title": "413 요청 본문이 너무 큼",
+  "cause": "업로드 파일이나 본문이 서버의 크기 제한을 넘었습니다.",
+  "fix": "파일을 줄이거나 나눠 올리고, 운영자라면 서버의 본문 크기 제한을 조정하세요.",
+  "keywords": [
+   "413",
+   "업로드 용량",
+   "payload too large"
+  ],
+  "checks": [
+   "실제 본문 크기와 프록시·서버 제한값을 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 413에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-414",
+  "language": "html",
+  "category": "http",
+  "name": "414 URI Too Long",
+  "spec_ids": [
+   "414",
+   "HTTP 414"
+  ],
+  "messages": [
+   "status of 414",
+   "414 (URI Too Long)",
+   "HTTP Error 414",
+   "status code 414"
+  ],
+  "patterns": [
+   {
+    "text": "414 에러",
+    "status": "documented"
+   },
+   {
+    "text": "414 오류",
+    "status": "documented"
+   },
+   {
+    "text": "414 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 414",
+    "status": "documented"
+   }
+  ],
+  "title": "414 URL이 너무 김",
+  "cause": "쿼리 문자열 등으로 URL 길이가 서버 제한을 넘었습니다.",
+  "fix": "많은 데이터는 POST 본문으로 보내세요.",
+  "keywords": [
+   "414",
+   "url 길이",
+   "uri too long"
+  ],
+  "checks": [
+   "GET form이 긴 입력을 URL에 붙이는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 414에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-415",
+  "language": "html",
+  "category": "http",
+  "name": "415 Unsupported Media Type",
+  "spec_ids": [
+   "415",
+   "HTTP 415"
+  ],
+  "messages": [
+   "status of 415",
+   "415 (Unsupported Media Type)",
+   "HTTP Error 415",
+   "status code 415"
+  ],
+  "patterns": [
+   {
+    "text": "415 에러",
+    "status": "documented"
+   },
+   {
+    "text": "415 오류",
+    "status": "documented"
+   },
+   {
+    "text": "415 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 415",
+    "status": "documented"
+   }
+  ],
+  "title": "415 지원하지 않는 본문 형식",
+  "cause": "요청의 Content-Type이나 인코딩을 서버가 처리하지 못합니다.",
+  "fix": "Content-Type과 실제 본문 형식을 서버가 지원하는 값으로 맞추세요.",
+  "keywords": [
+   "415",
+   "content-type",
+   "unsupported media type"
+  ],
+  "checks": [
+   "JSON을 보내면서 헤더가 form 형식인지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 415에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-421",
+  "language": "html",
+  "category": "http",
+  "name": "421 Misdirected Request",
+  "spec_ids": [
+   "421",
+   "HTTP 421"
+  ],
+  "messages": [
+   "status of 421",
+   "421 (Misdirected Request)",
+   "HTTP Error 421",
+   "status code 421"
+  ],
+  "patterns": [
+   {
+    "text": "421 에러",
+    "status": "documented"
+   },
+   {
+    "text": "421 오류",
+    "status": "documented"
+   },
+   {
+    "text": "421 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 421",
+    "status": "documented"
+   }
+  ],
+  "title": "421 잘못된 서버로 전달됨",
+  "cause": "요청한 호스트를 처리하도록 설정되지 않은 서버나 연결로 요청이 갔습니다.",
+  "fix": "TLS 인증서, 가상 호스트와 프록시 설정을 확인하세요.",
+  "keywords": [
+   "421",
+   "misdirected",
+   "http2"
+  ],
+  "checks": [
+   "새 연결에서 같은 요청을 다시 시도해 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 421에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-422",
+  "language": "html",
+  "category": "http",
+  "name": "422 Unprocessable Content",
+  "spec_ids": [
+   "422",
+   "HTTP 422"
+  ],
+  "messages": [
+   "status of 422",
+   "422 (Unprocessable Content)",
+   "HTTP Error 422",
+   "status code 422"
+  ],
+  "patterns": [
+   {
+    "text": "422 에러",
+    "status": "documented"
+   },
+   {
+    "text": "422 오류",
+    "status": "documented"
+   },
+   {
+    "text": "422 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 422",
+    "status": "documented"
+   }
+  ],
+  "title": "422 내용을 처리할 수 없음",
+  "cause": "문법은 맞지만 값의 검증 규칙을 만족하지 않습니다.",
+  "fix": "응답의 필드별 오류를 보고 입력값을 고치세요.",
+  "keywords": [
+   "422",
+   "유효성 검사",
+   "unprocessable entity"
+  ],
+  "checks": [
+   "필수 값 누락과 타입, 범위를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 422에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-426",
+  "language": "html",
+  "category": "http",
+  "name": "426 Upgrade Required",
+  "spec_ids": [
+   "426",
+   "HTTP 426"
+  ],
+  "messages": [
+   "status of 426",
+   "426 (Upgrade Required)",
+   "HTTP Error 426",
+   "status code 426"
+  ],
+  "patterns": [
+   {
+    "text": "426 에러",
+    "status": "documented"
+   },
+   {
+    "text": "426 오류",
+    "status": "documented"
+   },
+   {
+    "text": "426 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 426",
+    "status": "documented"
+   }
+  ],
+  "title": "426 프로토콜 업그레이드 필요",
+  "cause": "서버가 다른 프로토콜로의 전환을 요구합니다.",
+  "fix": "응답의 Upgrade 헤더가 요구하는 프로토콜을 사용하세요.",
+  "keywords": [
+   "426",
+   "upgrade",
+   "프로토콜"
+  ],
+  "checks": [
+   "클라이언트가 해당 프로토콜을 지원하는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 426에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-428",
+  "language": "html",
+  "category": "http",
+  "name": "428 Precondition Required",
+  "spec_ids": [
+   "428",
+   "HTTP 428"
+  ],
+  "messages": [
+   "status of 428",
+   "428 (Precondition Required)",
+   "HTTP Error 428",
+   "status code 428"
+  ],
+  "patterns": [
+   {
+    "text": "428 에러",
+    "status": "documented"
+   },
+   {
+    "text": "428 오류",
+    "status": "documented"
+   },
+   {
+    "text": "428 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 428",
+    "status": "documented"
+   }
+  ],
+  "title": "428 조건부 요청 필요",
+  "cause": "서버가 덮어쓰기 충돌을 막기 위해 If-Match 같은 조건 헤더를 요구합니다.",
+  "fix": "최신 ETag를 읽어 If-Match에 담아 보내세요.",
+  "keywords": [
+   "428",
+   "etag",
+   "precondition"
+  ],
+  "checks": [
+   "직전 GET 응답의 ETag를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 428에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc6585.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-429",
+  "language": "html",
+  "category": "http",
+  "name": "429 Too Many Requests",
+  "spec_ids": [
+   "429",
+   "HTTP 429"
+  ],
+  "messages": [
+   "status of 429",
+   "429 (Too Many Requests)",
+   "HTTP Error 429",
+   "status code 429"
+  ],
+  "patterns": [
+   {
+    "text": "429 에러",
+    "status": "documented"
+   },
+   {
+    "text": "429 오류",
+    "status": "documented"
+   },
+   {
+    "text": "429 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 429",
+    "status": "documented"
+   }
+  ],
+  "title": "429 요청이 너무 많음",
+  "cause": "정해진 시간 안의 요청 수 제한을 넘었습니다.",
+  "fix": "Retry-After를 따르고 요청 간격, 캐시, 재시도 정책을 조정하세요.",
+  "keywords": [
+   "429",
+   "호출 제한",
+   "rate limit"
+  ],
+  "checks": [
+   "반복 호출하는 코드와 무한 재시도가 있는지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 429에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc6585.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-431",
+  "language": "html",
+  "category": "http",
+  "name": "431 Request Header Fields Too Large",
+  "spec_ids": [
+   "431",
+   "HTTP 431"
+  ],
+  "messages": [
+   "status of 431",
+   "431 (Request Header Fields Too Large)",
+   "HTTP Error 431",
+   "status code 431"
+  ],
+  "patterns": [
+   {
+    "text": "431 에러",
+    "status": "documented"
+   },
+   {
+    "text": "431 오류",
+    "status": "documented"
+   },
+   {
+    "text": "431 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 431",
+    "status": "documented"
+   }
+  ],
+  "title": "431 요청 헤더가 너무 큼",
+  "cause": "쿠키나 토큰 등 헤더 크기가 서버 제한을 넘었습니다.",
+  "fix": "불필요한 쿠키를 삭제하고 헤더에 담는 데이터를 줄이세요.",
+  "keywords": [
+   "431",
+   "쿠키 용량",
+   "header too large"
+  ],
+  "checks": [
+   "해당 사이트의 쿠키 크기를 개발자 도구에서 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 431에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc6585.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-451",
+  "language": "html",
+  "category": "http",
+  "name": "451 Unavailable For Legal Reasons",
+  "spec_ids": [
+   "451",
+   "HTTP 451"
+  ],
+  "messages": [
+   "status of 451",
+   "451 (Unavailable For Legal Reasons)",
+   "HTTP Error 451",
+   "status code 451"
+  ],
+  "patterns": [
+   {
+    "text": "451 에러",
+    "status": "documented"
+   },
+   {
+    "text": "451 오류",
+    "status": "documented"
+   },
+   {
+    "text": "451 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 451",
+    "status": "documented"
+   }
+  ],
+  "title": "451 법적 사유로 제공 불가",
+  "cause": "법적 요구에 따라 자원 제공이 제한되었습니다.",
+  "fix": "응답에 안내된 사유와 서비스 정책을 확인하세요.",
+  "keywords": [
+   "451",
+   "법적 차단",
+   "legal"
+  ],
+  "checks": [
+   "지역에 따른 제한인지 안내 문구를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 451에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc7725.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-500",
+  "language": "html",
+  "category": "http",
+  "name": "500 Internal Server Error",
+  "spec_ids": [
+   "500",
+   "HTTP 500"
+  ],
+  "messages": [
+   "status of 500",
+   "500 (Internal Server Error)",
+   "HTTP Error 500",
+   "status code 500"
+  ],
+  "patterns": [
+   {
+    "text": "500 에러",
+    "status": "documented"
+   },
+   {
+    "text": "500 오류",
+    "status": "documented"
+   },
+   {
+    "text": "500 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 500",
+    "status": "documented"
+   }
+  ],
+  "title": "500 서버 내부 오류",
+  "cause": "서버가 요청 처리 중 예기치 못한 오류를 만났습니다. 브라우저의 HTML 수정만으로는 해결되지 않을 수 있습니다.",
+  "fix": "서버 로그의 예외와 최근 배포, 환경 변수를 확인해 서버 코드를 고치세요.",
+  "keywords": [
+   "500",
+   "서버 오류",
+   "internal server error"
+  ],
+  "checks": [
+   "같은 시각의 서버 로그를 요청 경로로 찾습니다.",
+   "수정 후 같은 요청의 상태 코드가 500에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-501",
+  "language": "html",
+  "category": "http",
+  "name": "501 Not Implemented",
+  "spec_ids": [
+   "501",
+   "HTTP 501"
+  ],
+  "messages": [
+   "status of 501",
+   "501 (Not Implemented)",
+   "HTTP Error 501",
+   "status code 501"
+  ],
+  "patterns": [
+   {
+    "text": "501 에러",
+    "status": "documented"
+   },
+   {
+    "text": "501 오류",
+    "status": "documented"
+   },
+   {
+    "text": "501 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 501",
+    "status": "documented"
+   }
+  ],
+  "title": "501 서버가 기능을 지원하지 않음",
+  "cause": "서버가 요청 메서드를 처리하는 기능을 갖고 있지 않습니다.",
+  "fix": "지원하는 메서드를 쓰거나 서버에 기능을 구현하세요.",
+  "keywords": [
+   "501",
+   "미구현",
+   "not implemented"
+  ],
+  "checks": [
+   "요청 메서드 이름의 오타를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 501에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-502",
+  "language": "html",
+  "category": "http",
+  "name": "502 Bad Gateway",
+  "spec_ids": [
+   "502",
+   "HTTP 502"
+  ],
+  "messages": [
+   "status of 502",
+   "502 (Bad Gateway)",
+   "HTTP Error 502",
+   "status code 502"
+  ],
+  "patterns": [
+   {
+    "text": "502 에러",
+    "status": "documented"
+   },
+   {
+    "text": "502 오류",
+    "status": "documented"
+   },
+   {
+    "text": "502 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 502",
+    "status": "documented"
+   }
+  ],
+  "title": "502 게이트웨이가 잘못된 응답을 받음",
+  "cause": "프록시나 게이트웨이가 뒤쪽 서버에서 유효한 응답을 받지 못했습니다.",
+  "fix": "원본 서버가 실행 중인지와 프록시의 대상 주소, 포트를 확인하세요.",
+  "keywords": [
+   "502",
+   "게이트웨이",
+   "bad gateway"
+  ],
+  "checks": [
+   "원본 서버에 직접 요청해 응답을 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 502에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-503",
+  "language": "html",
+  "category": "http",
+  "name": "503 Service Unavailable",
+  "spec_ids": [
+   "503",
+   "HTTP 503"
+  ],
+  "messages": [
+   "status of 503",
+   "503 (Service Unavailable)",
+   "HTTP Error 503",
+   "status code 503"
+  ],
+  "patterns": [
+   {
+    "text": "503 에러",
+    "status": "documented"
+   },
+   {
+    "text": "503 오류",
+    "status": "documented"
+   },
+   {
+    "text": "503 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 503",
+    "status": "documented"
+   }
+  ],
+  "title": "503 서비스를 일시적으로 사용할 수 없음",
+  "cause": "서버가 점검 중이거나 과부하 상태입니다.",
+  "fix": "Retry-After를 확인해 잠시 후 다시 시도하고, 운영자는 상태와 용량을 점검하세요.",
+  "keywords": [
+   "503",
+   "점검",
+   "과부하",
+   "service unavailable"
+  ],
+  "checks": [
+   "서비스 상태 페이지와 인스턴스 상태를 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 503에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-504",
+  "language": "html",
+  "category": "http",
+  "name": "504 Gateway Timeout",
+  "spec_ids": [
+   "504",
+   "HTTP 504"
+  ],
+  "messages": [
+   "status of 504",
+   "504 (Gateway Timeout)",
+   "HTTP Error 504",
+   "status code 504"
+  ],
+  "patterns": [
+   {
+    "text": "504 에러",
+    "status": "documented"
+   },
+   {
+    "text": "504 오류",
+    "status": "documented"
+   },
+   {
+    "text": "504 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 504",
+    "status": "documented"
+   }
+  ],
+  "title": "504 게이트웨이 응답 시간 초과",
+  "cause": "프록시가 뒤쪽 서버의 응답을 제때 받지 못했습니다.",
+  "fix": "느린 처리를 줄이거나 비동기로 바꾸고 프록시 시간 제한을 검토하세요.",
+  "keywords": [
+   "504",
+   "게이트웨이 시간 초과",
+   "gateway timeout"
+  ],
+  "checks": [
+   "원본 서버의 처리 시간과 제한 시간을 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 504에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-505",
+  "language": "html",
+  "category": "http",
+  "name": "505 HTTP Version Not Supported",
+  "spec_ids": [
+   "505",
+   "HTTP 505"
+  ],
+  "messages": [
+   "status of 505",
+   "505 (HTTP Version Not Supported)",
+   "HTTP Error 505",
+   "status code 505"
+  ],
+  "patterns": [
+   {
+    "text": "505 에러",
+    "status": "documented"
+   },
+   {
+    "text": "505 오류",
+    "status": "documented"
+   },
+   {
+    "text": "505 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 505",
+    "status": "documented"
+   }
+  ],
+  "title": "505 지원하지 않는 HTTP 버전",
+  "cause": "서버가 요청의 HTTP 메이저 버전을 지원하지 않습니다.",
+  "fix": "클라이언트와 프록시가 서버가 지원하는 HTTP 버전을 쓰게 하세요.",
+  "keywords": [
+   "505",
+   "http 버전",
+   "version not supported"
+  ],
+  "checks": [
+   "curl 로 버전을 바꿔 요청해 비교합니다.",
+   "수정 후 같은 요청의 상태 코드가 505에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ },
+ {
+  "id": "html-http-511",
+  "language": "html",
+  "category": "http",
+  "name": "511 Network Authentication Required",
+  "spec_ids": [
+   "511",
+   "HTTP 511"
+  ],
+  "messages": [
+   "status of 511",
+   "511 (Network Authentication Required)",
+   "HTTP Error 511",
+   "status code 511"
+  ],
+  "patterns": [
+   {
+    "text": "511 에러",
+    "status": "documented"
+   },
+   {
+    "text": "511 오류",
+    "status": "documented"
+   },
+   {
+    "text": "511 error",
+    "status": "documented"
+   },
+   {
+    "text": "error 511",
+    "status": "documented"
+   }
+  ],
+  "title": "511 네트워크 인증 필요",
+  "cause": "공용 Wi-Fi의 로그인 화면처럼 네트워크 접속 자체에 인증이 필요합니다.",
+  "fix": "브라우저에서 네트워크 로그인 절차를 마친 뒤 다시 요청하세요.",
+  "keywords": [
+   "511",
+   "캡티브 포털",
+   "wifi 로그인"
+  ],
+  "checks": [
+   "다른 네트워크에서도 같은지 확인합니다.",
+   "수정 후 같은 요청의 상태 코드가 511에서 바뀌었는지 확인합니다."
+  ],
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc6585.html"
+  ],
+  "kind": "none",
+  "note": "HTTP 상태 코드는 서버 응답이므로 HTML 검사기로 실행 검증하지 않았습니다."
+ }
+]

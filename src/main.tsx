@@ -1,11 +1,12 @@
 import { StrictMode, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { errorCatalog, LANGUAGES, SEVERITIES, type ErrorEntry, type Language, type Severity as SeverityLevel } from './data'
-import { DATA_VERSION, ENGINE_VERSION, MAX_QUERY_LENGTH, searchErrors, type SearchResponse } from './search'
+import { DATA_VERSION, ENGINE_VERSION, MAX_QUERY_LENGTH, searchWithAnalysis, type LogAnalysis as Analysis, type SearchResponse } from './search'
 import { EnvironmentSettings, readEnvironment } from './EnvironmentSettings'
 import { compareEnvironment, resolveEnvironment, selectPolicy, type EnvironmentSelection } from './environment'
 import { ErrorDetails, EnvironmentSummary, Severity } from './ui/ErrorDetails'
 import { Icon } from './ui/Icon'
+import { LogAnalysis } from './ui/LogAnalysis'
 import {
   baseFilters, catalogById, categories, filterCatalog, historyKey, languageCounts, languageGlyphs, languageKey,
   languageLabel, languageOrder, parseRoute, persist, readDefaultLanguage, readHistory, readTheme, themeKey,
@@ -159,6 +160,10 @@ function Settings({ theme, changeTheme, defaultLanguage, changeLanguage, environ
           <li><a href="https://gcc.gnu.org/onlinedocs/" target="_blank" rel="noreferrer">GCC <Icon name="external" size={13} /></a></li>
           <li><a href="https://clang.llvm.org/docs/DiagnosticsReference.html" target="_blank" rel="noreferrer">Clang <Icon name="external" size={13} /></a></li>
           <li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noreferrer">WHATWG HTML <Icon name="external" size={13} /></a></li>
+          <li><a href="https://nodejs.org/api/errors.html" target="_blank" rel="noreferrer">Node.js <Icon name="external" size={13} /></a></li>
+          <li><a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noreferrer">TypeScript <Icon name="external" size={13} /></a></li>
+          <li><a href="https://docs.oracle.com/en/java/javase/21/" target="_blank" rel="noreferrer">Java <Icon name="external" size={13} /></a></li>
+          <li><a href="https://www.w3.org/Style/CSS/" target="_blank" rel="noreferrer">W3C CSS <Icon name="external" size={13} /></a></li>
         </ul>
       </section>
     </div>
@@ -170,7 +175,7 @@ function Search({ query, changeQuery, language, changeLanguage, environment, cha
   query: string; changeQuery: (query: string) => void
   language: Language | ''; changeLanguage: (language: Language | '') => void
   environment: EnvironmentSelection; changeEnvironment: (environment: EnvironmentSelection) => void
-  outcome?: { query: string; response: SearchResponse }
+  outcome?: { query: string; response: SearchResponse; analysis?: Analysis }
   onSearch: (event?: FormEvent) => void; onExplore: (language: Language) => void
 }) {
   const textarea = useRef<HTMLTextAreaElement>(null)
@@ -241,6 +246,7 @@ function Search({ query, changeQuery, language, changeLanguage, environment, cha
       {response.environment && <EnvironmentSummary evidence={response.environment} />}
       {response.traceback && <p className="muted">Traceback · 프레임 {response.traceback.frames}개 · 그룹 {response.traceback.groups}개 · 직접 원인 {response.traceback.directCauses}개 · 처리 중 발생 {response.traceback.handlingContexts}개</p>}
       {response.status === 'uncertain' && <p className="notice" role="status"><Icon name="alert" />여러 후보가 일치합니다. 언어와 대표 메시지를 확인해 주세요.</p>}
+      {outcome.analysis && <LogAnalysis analysis={outcome.analysis} />}
       {response.results.length ? <ul className="entry-list">{response.results.map(match =>
         <EntryRow key={match.entry.id} entry={match.entry} reason={[
           reasons[match.kind], ...match.evidence,
@@ -273,7 +279,7 @@ function App() {
   const [defaultLanguage, setDefaultLanguage] = useState(readDefaultLanguage)
   const [theme, setTheme] = useState(readTheme)
   const [environment, setEnvironment] = useState(readEnvironment)
-  const [outcome, setOutcome] = useState<{ query: string; response: SearchResponse }>()
+  const [outcome, setOutcome] = useState<{ query: string; response: SearchResponse; analysis?: Analysis }>()
   const [history, setHistory] = useState(readHistory)
   const [filters, setFilters] = useState(baseFilters)
   const [offline, setOffline] = useState(!navigator.onLine)
@@ -366,7 +372,7 @@ function App() {
         changeLanguage={value => { setLanguage(value); setOutcome(undefined) }} environment={environment} changeEnvironment={changeEnvironment}
         outcome={outcome} onSearch={event => {
           event?.preventDefault()
-          setOutcome({ query, response: searchErrors(query, language || undefined, environment) })
+          setOutcome({ query, ...searchWithAnalysis(query, language || undefined, environment) })
         }}
         onExplore={value => setFilters({ ...baseFilters, language: value })} />}
       {route.view === 'explore' && <Catalog filters={filters} onChange={setFilters} environment={environment} />}

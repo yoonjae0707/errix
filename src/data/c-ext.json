@@ -1,0 +1,2725 @@
+[
+ {
+  "id": "c-error-directive",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "#error",
+  "messages": [
+   "#error"
+  ],
+  "title": "#error 지시문으로 중단",
+  "cause": "조건부 컴파일 분기에서 #error가 실행되었습니다. 필요한 매크로가 정의되지 않은 경우가 흔합니다.",
+  "fix": "#error 메시지가 요구하는 매크로를 -D 옵션이나 설정 헤더로 정의하세요.",
+  "bad": "#ifndef BUFFER_SIZE\n#error BUFFER_SIZE must be defined\n#endif\nint main(void){return 0;}\n",
+  "good": "#define BUFFER_SIZE 64\n#ifndef BUFFER_SIZE\n#error BUFFER_SIZE must be defined\n#endif\nint main(void){return 0;}\n",
+  "keywords": [
+   "#error",
+   "전처리",
+   "지시문",
+   "preprocessor"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/cpp/Diagnostics.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "#error를 감싼 #if 조건을 확인합니다.",
+   "gcc -E -dM으로 정의된 매크로 목록을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "error: #error",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-else-without-if",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "#else without #if",
+  "messages": [
+   "#else without #if"
+  ],
+  "title": "짝이 없는 #else",
+  "cause": "#if 없이 #else가 있거나 앞선 #endif가 블록을 먼저 닫았습니다.",
+  "fix": "#if, #else, #endif의 짝을 맞추세요.",
+  "bad": "#else\n#endif\nint main(void){return 0;}\n",
+  "good": "#if 0\n#else\n#endif\nint main(void){return 0;}\n",
+  "keywords": [
+   "else without if",
+   "전처리 조건문",
+   "endif",
+   "preprocessor"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/cpp/Ifdef.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "각 #if 계열 지시문에 #endif가 하나씩인지 셉니다.",
+   "중첩 블록의 #endif 뒤에 주석으로 조건 이름을 적어 대조합니다."
+  ],
+  "verification": {
+   "pattern": "#else without #if",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-invalid-directive",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "invalid preprocessing directive",
+  "messages": [
+   "invalid preprocessing directive"
+  ],
+  "title": "알 수 없는 전처리 지시문",
+  "cause": "# 뒤의 지시문 이름에 오타가 있습니다.",
+  "fix": "#include, #define 등 올바른 지시문 이름으로 고치세요.",
+  "bad": "#inclde <stdio.h>\nint main(void){return 0;}\n",
+  "good": "#include <stdio.h>\nint main(void){return 0;}\n",
+  "keywords": [
+   "전처리",
+   "지시문 오타",
+   "directive",
+   "include"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/cpp/The-preprocessing-language.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "오류가 가리키는 줄의 지시문 철자를 확인합니다.",
+   "문자열이나 매크로 본문 밖에 #이 잘못 남지 않았는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "invalid preprocessing directive",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-macro-redefined",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "macro redefined",
+  "messages": [
+   "\" redefined"
+  ],
+  "title": "매크로를 다른 값으로 재정의",
+  "cause": "같은 이름의 매크로를 #undef 없이 다른 내용으로 다시 정의했습니다.",
+  "fix": "정의를 하나로 합치거나 의도한 재정의라면 #undef 후 정의하세요.",
+  "bad": "#define LIMIT 1\n#define LIMIT 2\nint main(void){return 0;}\n",
+  "good": "#define LIMIT 1\n#undef LIMIT\n#define LIMIT 2\nint main(void){return 0;}\n",
+  "keywords": [
+   "매크로 재정의",
+   "redefined",
+   "define",
+   "undef"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/cpp/Undefining-and-Redefining-Macros.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "이전 정의 위치를 알려주는 note 줄을 확인합니다.",
+   "헤더와 -D 옵션이 같은 매크로를 정의하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "\" redefined",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-unterminated-comment",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "unterminated comment",
+  "messages": [
+   "unterminated comment"
+  ],
+  "title": "닫히지 않은 블록 주석",
+  "cause": "/* 로 시작한 주석에 */ 가 없습니다.",
+  "fix": "주석을 */ 로 닫으세요.",
+  "bad": "int main(void){return 0;}\n/* note\n",
+  "good": "int main(void){return 0;}\n/* note */\n",
+  "keywords": [
+   "주석",
+   "comment",
+   "unterminated",
+   "닫기"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/cpp/Initial-processing.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "오류가 가리키는 /* 위치를 확인합니다.",
+   "편집기의 구문 강조로 주석 색이 어디까지 이어지는지 봅니다."
+  ],
+  "verification": {
+   "pattern": "unterminated comment",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-comment-in-comment",
+  "language": "c",
+  "category": "preprocessor",
+  "name": "-Wcomment",
+  "messages": [
+   "within comment"
+  ],
+  "title": "블록 주석 안의 /*",
+  "cause": "블록 주석은 중첩되지 않아 안쪽 /* 는 경고 대상이며 첫 */ 에서 주석이 끝납니다.",
+  "fix": "코드 블록을 끄려면 #if 0 ... #endif를 사용하세요.",
+  "bad": "/* outer /* inner */\nint main(void){return 0;}\n",
+  "good": "#if 0\nint x;\n#endif\nint main(void){return 0;}\n",
+  "keywords": [
+   "중첩 주석",
+   "Wcomment",
+   "comment",
+   "주석"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "주석 처리한 범위에 다른 블록 주석이 있는지 확인합니다.",
+   "첫 */ 뒤의 코드가 의도치 않게 살아 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "within comment",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-lvalue-assign",
+  "language": "c",
+  "category": "compile",
+  "name": "lvalue required",
+  "messages": [
+   "lvalue required as left operand of assignment"
+  ],
+  "title": "대입할 수 없는 식에 대입",
+  "cause": "=의 왼쪽이 저장 위치(lvalue)가 아닙니다. == 대신 =를 쓴 조건식에서도 발생합니다.",
+  "fix": "왼쪽에는 변수나 역참조 식을 두고 비교는 ==를 사용하세요.",
+  "bad": "int f(int a){ a + 1 = 2; return a; }\n",
+  "good": "int f(int a){ a = 2 - 1; return a; }\n",
+  "keywords": [
+   "lvalue",
+   "대입",
+   "좌변값",
+   "assignment"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/value_category"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "= 왼쪽이 계산 결과나 상수인지 확인합니다.",
+   "&& 와 = 가 섞인 조건식에 괄호를 추가해 봅니다."
+  ],
+  "verification": {
+   "pattern": "lvalue required as left operand of assignment",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-lvalue-increment",
+  "language": "c",
+  "category": "compile",
+  "name": "lvalue required increment",
+  "messages": [
+   "lvalue required as increment operand"
+  ],
+  "title": "증감할 수 없는 식에 ++",
+  "cause": "++나 --의 피연산자가 상수나 계산 결과입니다.",
+  "fix": "변수에 값을 저장한 뒤 증감하세요.",
+  "bad": "int f(int a){ return ++(a + 1); }\n",
+  "good": "int f(int a){ a += 1; return ++a; }\n",
+  "keywords": [
+   "increment",
+   "증감 연산자",
+   "lvalue",
+   "++"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_incdec"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "++ 대상이 저장 가능한 객체인지 확인합니다.",
+   "매크로 확장으로 상수에 ++가 붙지 않았는지 -E로 확인합니다."
+  ],
+  "verification": {
+   "pattern": "lvalue required as increment operand",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-array-assign",
+  "language": "c",
+  "category": "compile",
+  "name": "assignment to array",
+  "messages": [
+   "assignment to expression with array type"
+  ],
+  "title": "배열 전체에 대입",
+  "cause": "C에서는 배열 이름에 = 로 값을 대입할 수 없습니다.",
+  "fix": "문자열은 memcpy나 snprintf로 복사하거나 구조체로 감싸세요.",
+  "bad": "void f(void){ char s[8]; s = \"abc\"; (void)s; }\n",
+  "good": "#include <string.h>\nvoid f(void){ char s[8]; memcpy(s, \"abc\", 4); (void)s; }\n",
+  "keywords": [
+   "배열 대입",
+   "array type",
+   "strcpy",
+   "문자열 복사"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_assignment"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 배열 크기가 복사할 길이(널 포함)보다 큰지 확인합니다.",
+   "선언 시 초기화로 해결할 수 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "assignment to expression with array type",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-called-not-function",
+  "language": "c",
+  "category": "compile",
+  "name": "called object is not a function",
+  "messages": [
+   "is not a function or function pointer"
+  ],
+  "title": "함수가 아닌 것을 호출",
+  "cause": "변수 이름이 함수 이름을 가렸거나 괄호 앞 연산자를 빠뜨렸습니다.",
+  "fix": "함수와 겹치는 변수 이름을 바꾸고 누락된 연산자를 넣으세요.",
+  "bad": "int f(void){ int n = 1; return n(2); }\n",
+  "good": "int f(void){ int n = 1; return n * 2; }\n",
+  "keywords": [
+   "함수 호출",
+   "function pointer",
+   "called object",
+   "이름 가림"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_other"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "호출한 이름이 지역 변수로 선언됐는지 확인합니다.",
+   "2(x+1)처럼 *가 빠진 식이 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not a function or function pointer",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-subscript-not-array",
+  "language": "c",
+  "category": "compile",
+  "name": "subscript on non-array",
+  "messages": [
+   "subscripted value is neither array nor pointer nor vector"
+  ],
+  "title": "배열이 아닌 값에 첨자 사용",
+  "cause": "[] 를 일반 스칼라 변수에 적용했습니다.",
+  "fix": "배열이나 포인터로 선언하거나 첨자를 제거하세요.",
+  "bad": "int f(void){ int n = 5; return n[0]; }\n",
+  "good": "int f(void){ int n[1] = {5}; return n[0]; }\n",
+  "keywords": [
+   "첨자",
+   "subscript",
+   "배열 아님",
+   "pointer"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_member_access"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 변수의 선언 타입을 확인합니다.",
+   "다차원 접근에서 차원 수보다 [] 가 많은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "subscripted value is neither array nor pointer nor vector",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-deref-nonpointer",
+  "language": "c",
+  "category": "compile",
+  "name": "invalid type argument of unary *",
+  "messages": [
+   "invalid type argument of unary ‘*’"
+  ],
+  "title": "포인터가 아닌 값의 역참조",
+  "cause": "단항 * 를 포인터가 아닌 값에 적용했습니다.",
+  "fix": "대상을 포인터로 선언하거나 * 를 제거하세요.",
+  "bad": "int f(int n){ return *n; }\n",
+  "good": "int f(int *n){ return *n; }\n",
+  "keywords": [
+   "역참조",
+   "dereference",
+   "포인터",
+   "unary"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_member_access"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "피연산자의 선언에 * 가 있는지 확인합니다.",
+   "& 를 빠뜨리고 값을 넘긴 호출부가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "invalid type argument of unary ‘*’",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-arrow-on-struct",
+  "language": "c",
+  "category": "compile",
+  "name": "-> on non-pointer",
+  "messages": [
+   "invalid type argument of ‘->’"
+  ],
+  "title": "구조체 값에 -> 사용",
+  "cause": "-> 는 구조체 포인터에만 쓸 수 있는데 구조체 값에 사용했습니다.",
+  "fix": "값에는 . 연산자를, 포인터에는 -> 를 사용하세요.",
+  "bad": "struct P{int x;}; int f(struct P p){ return p->x; }\n",
+  "good": "struct P{int x;}; int f(struct P p){ return p.x; }\n",
+  "keywords": [
+   "화살표 연산자",
+   "구조체",
+   "arrow",
+   "member access"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_member_access"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "변수가 포인터로 선언됐는지 확인합니다.",
+   "함수 매개변수 타입 변경 후 접근 연산자를 갱신했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "invalid type argument of ‘->’",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-dot-on-pointer",
+  "language": "c",
+  "category": "compile",
+  "name": ". on pointer",
+  "messages": [
+   "is a pointer; did you mean to use ‘->’?"
+  ],
+  "title": "구조체 포인터에 . 사용",
+  "cause": "구조체 포인터의 멤버를 . 으로 접근했습니다.",
+  "fix": "p->x 또는 (*p).x 로 접근하세요.",
+  "bad": "struct P{int x;}; int f(struct P *p){ return p.x; }\n",
+  "good": "struct P{int x;}; int f(struct P *p){ return p->x; }\n",
+  "keywords": [
+   "포인터 멤버",
+   "dot",
+   "arrow",
+   "구조체"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/operator_member_access"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 선언에 * 가 있는지 확인합니다.",
+   "-> 로 바꾸기 전에 NULL 가능성을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is a pointer; did you mean to use ‘->’?",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-break-outside",
+  "language": "c",
+  "category": "compile",
+  "name": "break outside loop",
+  "messages": [
+   "break statement not within loop or switch"
+  ],
+  "title": "반복문 밖의 break",
+  "cause": "break가 for/while/switch 바깥에 있습니다. 중괄호 짝이 어긋난 경우가 많습니다.",
+  "fix": "break를 반복문 안으로 옮기거나 return을 사용하세요.",
+  "bad": "void f(int a){ if (a) break; }\n",
+  "good": "void f(int a){ while (a) break; }\n",
+  "keywords": [
+   "break",
+   "반복문",
+   "switch",
+   "제어문"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/break"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "앞선 반복문의 닫는 중괄호 위치를 확인합니다.",
+   "매크로가 break를 숨기고 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "break statement not within loop or switch",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-continue-outside",
+  "language": "c",
+  "category": "compile",
+  "name": "continue outside loop",
+  "messages": [
+   "continue statement not within a loop"
+  ],
+  "title": "반복문 밖의 continue",
+  "cause": "continue는 반복문 안에서만 사용할 수 있습니다.",
+  "fix": "반복문 안으로 옮기거나 return을 사용하세요.",
+  "bad": "void f(int a){ if (a) continue; }\n",
+  "good": "void f(int a){ for (;a;a--) continue; }\n",
+  "keywords": [
+   "continue",
+   "반복문",
+   "loop",
+   "제어문"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/continue"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "continue가 switch만 감싼 구조인지 확인합니다.",
+   "중괄호 들여쓰기를 자동 정렬해 소속을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "continue statement not within a loop",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-label-undefined",
+  "language": "c",
+  "category": "compile",
+  "name": "label used but not defined",
+  "messages": [
+   "used but not defined"
+  ],
+  "title": "정의되지 않은 레이블로 goto",
+  "cause": "goto 대상 레이블이 같은 함수에 없습니다.",
+  "fix": "같은 함수 안에 레이블을 정의하거나 이름을 맞추세요.",
+  "bad": "void f(void){ goto done; }\n",
+  "good": "void f(void){ goto done; done: return; }\n",
+  "keywords": [
+   "goto",
+   "레이블",
+   "label",
+   "점프"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/goto"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "레이블 철자를 비교합니다.",
+   "레이블이 다른 함수에 있지 않은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "used but not defined",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-case-not-constant",
+  "language": "c",
+  "category": "compile",
+  "name": "case label not constant",
+  "messages": [
+   "case label does not reduce to an integer constant"
+  ],
+  "title": "case에 상수가 아닌 값",
+  "cause": "case 값은 정수 상수식이어야 하며 변수는 쓸 수 없습니다.",
+  "fix": "enum이나 #define 상수를 쓰거나 if 문으로 바꾸세요.",
+  "bad": "int f(int a,int k){ switch(a){ case k: return 1; } return 0; }\n",
+  "good": "enum { K = 3 };\nint f(int a){ switch(a){ case K: return 1; } return 0; }\n",
+  "keywords": [
+   "switch",
+   "case",
+   "상수식",
+   "constant expression"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/switch"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "case에 쓴 이름이 const 변수인지 확인합니다.",
+   "enum 상수로 바꾼 뒤 다시 컴파일합니다."
+  ],
+  "verification": {
+   "pattern": "case label does not reduce to an integer constant",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-jump-vla",
+  "language": "c",
+  "category": "compile",
+  "name": "jump into scope with variably modified type",
+  "messages": [
+   "jump into scope of identifier with variably modified type"
+  ],
+  "title": "VLA 범위 안으로 점프",
+  "cause": "goto나 switch가 가변 길이 배열의 선언을 건너뛰어 그 범위로 들어갑니다.",
+  "fix": "배열 선언을 점프 앞에 두거나 별도 블록으로 감싸세요.",
+  "bad": "void f(int n){ goto in; { int a[n]; in: a[0] = 0; } }\n",
+  "good": "void f(int n){ { int a[n]; a[0] = 0; goto in; in: ; } }\n",
+  "keywords": [
+   "VLA",
+   "goto",
+   "가변 길이 배열",
+   "jump"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/array"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "점프 지점과 배열 선언의 순서를 확인합니다.",
+   "VLA 대신 고정 크기나 malloc을 검토합니다."
+  ],
+  "verification": {
+   "pattern": "jump into scope of identifier with variably modified type",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-init-not-constant",
+  "language": "c",
+  "category": "compile",
+  "name": "initializer element is not constant",
+  "messages": [
+   "initializer element is not constant"
+  ],
+  "title": "전역 변수 초기값이 상수가 아님",
+  "cause": "파일 범위 객체는 컴파일 시간 상수로만 초기화할 수 있습니다.",
+  "fix": "함수 안에서 대입하거나 상수식을 사용하세요.",
+  "bad": "int g(void); int x = g();\n",
+  "good": "int g(void); int x; void init(void){ x = g(); }\n",
+  "keywords": [
+   "전역 초기화",
+   "constant initializer",
+   "static",
+   "상수"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/initialization"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "초기값에 함수 호출이나 다른 변수가 있는지 확인합니다.",
+   "static 지역 변수에도 같은 제한이 적용되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "initializer element is not constant",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-excess-initializers",
+  "language": "c",
+  "category": "compile",
+  "name": "excess elements in initializer",
+  "messages": [
+   "excess elements in array initializer"
+  ],
+  "title": "배열 초기값 개수 초과",
+  "cause": "배열 크기보다 많은 초기값을 나열했습니다.",
+  "fix": "배열 크기를 늘리거나 생략해 컴파일러가 정하게 하세요.",
+  "bad": "int a[2] = {1,2,3};\n",
+  "good": "int a[] = {1,2,3};\n",
+  "keywords": [
+   "초기화 목록",
+   "excess elements",
+   "배열 크기",
+   "initializer"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/array_initialization"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "초기값 개수와 선언 크기를 비교합니다.",
+   "문자 배열이라면 널 문자 자리를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "excess elements in array initializer",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-incomplete-param",
+  "language": "c",
+  "category": "compile",
+  "name": "storage size isn’t known",
+  "messages": [
+   "isn’t known"
+  ],
+  "title": "완전하지 않은 타입의 객체 선언",
+  "cause": "구조체 본문을 보기 전에 값 타입 변수를 선언했습니다.",
+  "fix": "구조체를 정의한 헤더를 포함하거나 포인터를 사용하세요.",
+  "bad": "struct S; void f(void){ struct S s; }\n",
+  "good": "struct S{int x;}; void f(void){ struct S s; (void)s; }\n",
+  "keywords": [
+   "불완전 타입",
+   "incomplete type",
+   "전방 선언",
+   "struct"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/type"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "구조체 정의가 있는 헤더를 include했는지 확인합니다.",
+   "태그 이름 철자를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "isn’t known",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-nested-unterminated-string",
+  "language": "c",
+  "category": "compile",
+  "name": "missing terminating quote",
+  "messages": [
+   "missing terminating \" character"
+  ],
+  "title": "닫히지 않은 문자열 리터럴",
+  "cause": "문자열의 닫는 따옴표가 없거나 줄바꿈이 끼었습니다.",
+  "fix": "따옴표를 닫고 여러 줄은 인접 리터럴로 나누세요.",
+  "bad": "const char *s = \"abc;\n",
+  "good": "const char *s = \"abc\";\n",
+  "keywords": [
+   "문자열",
+   "따옴표",
+   "unterminated",
+   "string literal"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/string_literal"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "해당 줄의 따옴표 개수를 확인합니다.",
+   "백슬래시가 닫는 따옴표를 이스케이프했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "missing terminating \" character",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-stray-char",
+  "language": "c",
+  "category": "compile",
+  "name": "stray character",
+  "messages": [
+   "stray ‘"
+  ],
+  "title": "코드에 섞인 잘못된 문자",
+  "cause": "전각 문자, 백틱 등 C 토큰이 아닌 문자가 소스에 있습니다.",
+  "fix": "해당 문자를 지우고 ASCII 기호로 다시 입력하세요.",
+  "bad": "int a = 1 `;\n",
+  "good": "int a = 1 ;\n",
+  "keywords": [
+   "stray",
+   "전각 문자",
+   "특수문자",
+   "복사 붙여넣기"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/charset"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "웹에서 복사한 코드의 따옴표와 세미콜론을 다시 입력합니다.",
+   "편집기에서 비 ASCII 문자를 검색합니다."
+  ],
+  "verification": {
+   "pattern": "error: stray ‘",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-expected-expression",
+  "language": "c",
+  "category": "compile",
+  "name": "expected expression",
+  "messages": [
+   "expected expression before"
+  ],
+  "title": "식이 와야 할 곳이 비어 있음",
+  "cause": "연산자 뒤에 피연산자가 없거나 불필요한 기호가 있습니다.",
+  "fix": "누락된 값을 채우거나 남은 연산자를 지우세요.",
+  "bad": "int f(void){ int a = ; return a; }\n",
+  "good": "int f(void){ int a = 0; return a; }\n",
+  "keywords": [
+   "문법 오류",
+   "expected expression",
+   "syntax",
+   "식"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/expressions"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "오류 열 바로 앞의 연산자를 확인합니다.",
+   "매크로가 빈 값으로 확장되는지 -E로 확인합니다."
+  ],
+  "verification": {
+   "pattern": "expected expression before",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-expected-declaration-end",
+  "language": "c",
+  "category": "compile",
+  "name": "expected declaration or statement at end of input",
+  "messages": [
+   "expected declaration or statement at end of input"
+  ],
+  "title": "닫는 중괄호 누락",
+  "cause": "블록이 닫히지 않은 채 파일이 끝났습니다.",
+  "fix": "빠진 } 를 추가하세요.",
+  "bad": "void f(void){ if (1) { }\n",
+  "good": "void f(void){ if (1) { } }\n",
+  "keywords": [
+   "중괄호",
+   "end of input",
+   "brace",
+   "문법 오류"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/language/statements"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "중괄호 짝 이동 기능으로 열린 블록을 찾습니다.",
+   "포함한 헤더의 마지막 선언도 닫혔는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "expected declaration or statement at end of input",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-uninitialized",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wuninitialized",
+  "messages": [
+   "is used uninitialized"
+  ],
+  "title": "초기화하지 않은 변수 사용",
+  "cause": "값을 넣기 전에 변수를 읽었습니다.",
+  "fix": "선언과 함께 초기화하세요.",
+  "bad": "int f(void){ int x; return x + 1; }\n",
+  "good": "int f(void){ int x = 0; return x + 1; }\n",
+  "keywords": [
+   "초기화",
+   "uninitialized",
+   "쓰레기 값",
+   "warning"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "모든 분기에서 값이 대입되는지 확인합니다.",
+   "-O1 이상과 -Wmaybe-uninitialized로 재확인합니다."
+  ],
+  "verification": {
+   "pattern": "is used uninitialized",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-unused-variable",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wunused-variable",
+  "messages": [
+   "-Wunused-variable"
+  ],
+  "title": "사용하지 않는 변수",
+  "cause": "선언한 지역 변수를 쓰지 않았습니다.",
+  "fix": "변수를 삭제하거나 의도라면 (void)로 표시하세요.",
+  "bad": "void f(void){ int x; }\n",
+  "good": "void f(void){ }\n",
+  "keywords": [
+   "미사용 변수",
+   "unused",
+   "Wall",
+   "warning"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "다른 이름의 변수를 대신 쓰는 오타가 있는지 확인합니다.",
+   "조건부 컴파일에서만 쓰는 변수인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "-Wunused-variable",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-format",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wformat",
+  "messages": [
+   "expects argument of type"
+  ],
+  "title": "printf 형식 지정자 불일치",
+  "cause": "변환 지정자와 인수 타입이 다릅니다. 정의되지 않은 동작입니다.",
+  "fix": "타입에 맞는 지정자(%zu, %ld 등)를 사용하세요.",
+  "bad": "#include <stdio.h>\nvoid f(long n){ printf(\"%d\\n\", n); }\n",
+  "good": "#include <stdio.h>\nvoid f(long n){ printf(\"%ld\\n\", n); }\n",
+  "keywords": [
+   "printf",
+   "format",
+   "형식 지정자",
+   "인수 타입"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "인수의 실제 타입을 확인합니다.",
+   "size_t는 %zu, 고정폭 정수는 inttypes.h 매크로를 사용합니다."
+  ],
+  "verification": {
+   "pattern": "expects argument of type",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-format-security",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wformat-security",
+  "messages": [
+   "format not a string literal and no format arguments"
+  ],
+  "title": "외부 문자열을 형식 문자열로 사용",
+  "cause": "변수를 printf의 형식 인수로 직접 넘겨 형식 문자열 공격 위험이 있습니다.",
+  "fix": "printf(\"%s\", s) 형태로 출력하세요.",
+  "bad": "#include <stdio.h>\nvoid f(const char *s){ printf(s); }\n",
+  "good": "#include <stdio.h>\nvoid f(const char *s){ printf(\"%s\", s); }\n",
+  "keywords": [
+   "format security",
+   "보안",
+   "printf",
+   "형식 문자열"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "형식 인수가 사용자 입력에서 오는지 확인합니다.",
+   "로그 래퍼에 format 속성을 붙였는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "format not a string literal and no format arguments",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-parentheses-assign",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wparentheses",
+  "messages": [
+   "suggest parentheses around assignment used as truth value"
+  ],
+  "title": "조건식 안의 대입",
+  "cause": "조건에서 == 대신 = 를 썼을 가능성이 있습니다.",
+  "fix": "비교는 ==, 의도한 대입은 괄호를 한 번 더 두르세요.",
+  "bad": "int f(int a){ if (a = 0) return 1; return 0; }\n",
+  "good": "int f(int a){ if (a == 0) return 1; return 0; }\n",
+  "keywords": [
+   "조건문 대입",
+   "parentheses",
+   "==",
+   "warning"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "의도가 비교인지 대입인지 확인합니다.",
+   "-Werror=parentheses로 재발을 막습니다."
+  ],
+  "verification": {
+   "pattern": "suggest parentheses around assignment used as truth value",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-sign-compare",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wsign-compare",
+  "messages": [
+   "comparison of integer expressions of different signedness"
+  ],
+  "title": "부호 있는 값과 없는 값 비교",
+  "cause": "음수가 큰 부호 없는 값으로 변환되어 비교 결과가 뒤집힐 수 있습니다.",
+  "fix": "타입을 통일하고 음수 여부를 먼저 검사하세요.",
+  "bad": "int f(int a, unsigned b){ return a < b; }\n",
+  "good": "int f(int a, unsigned b){ return a < 0 || (unsigned)a < b; }\n",
+  "keywords": [
+   "signed unsigned",
+   "비교",
+   "sign compare",
+   "size_t"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "a가 음수가 될 수 있는지 확인합니다.",
+   "반복 인덱스를 size_t로 바꿀 수 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "comparison of integer expressions of different signedness",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-local-address",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wreturn-local-addr",
+  "messages": [
+   "function returns address of local variable"
+  ],
+  "title": "지역 변수 주소 반환",
+  "cause": "함수가 끝나면 사라지는 객체의 주소를 반환합니다.",
+  "fix": "호출자 버퍼를 받거나 동적 할당하세요.",
+  "bad": "int *f(void){ int x = 1; return &x; }\n",
+  "good": "int *f(void){ static int x = 1; return &x; }\n",
+  "keywords": [
+   "댕글링 포인터",
+   "local address",
+   "dangling",
+   "반환"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "반환 포인터의 수명을 확인합니다.",
+   "static 사용 시 재진입성과 공유 문제를 검토합니다."
+  ],
+  "verification": {
+   "pattern": "function returns address of local variable",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-shift-count",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wshift-count-overflow",
+  "messages": [
+   "left shift count >= width of type"
+  ],
+  "title": "타입 폭 이상의 시프트",
+  "cause": "시프트 횟수가 피연산자 비트 수 이상이라 정의되지 않은 동작입니다.",
+  "fix": "더 넓은 타입(1ULL)을 쓰거나 범위를 검사하세요.",
+  "bad": "long long f(void){ return 1 << 40; }\n",
+  "good": "long long f(void){ return 1LL << 40; }\n",
+  "keywords": [
+   "시프트",
+   "shift count",
+   "비트 연산",
+   "overflow"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "왼쪽 피연산자의 타입 폭을 확인합니다.",
+   "횟수가 변수라면 0 이상 폭 미만인지 검사합니다."
+  ],
+  "verification": {
+   "pattern": "left shift count >= width of type",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-overflow-constant",
+  "language": "c",
+  "category": "compile",
+  "name": "-Woverflow",
+  "messages": [
+   "in conversion from ‘int’ to ‘char’ changes value"
+  ],
+  "title": "상수 변환 시 값 손실",
+  "cause": "대상 타입 범위를 넘는 상수를 저장합니다.",
+  "fix": "범위에 맞는 타입이나 값을 사용하세요.",
+  "bad": "char c = 1000;\n",
+  "good": "short c = 1000;\n",
+  "keywords": [
+   "오버플로",
+   "overflow",
+   "형 변환",
+   "char"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 타입의 limits.h 범위를 확인합니다.",
+   "char의 부호 여부에 의존하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "in conversion from ‘int’ to ‘char’ changes value",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-fallthrough",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wimplicit-fallthrough",
+  "messages": [
+   "this statement may fall through"
+  ],
+  "title": "switch의 암시적 fall through",
+  "cause": "case 끝에 break가 없어 다음 case가 실행됩니다.",
+  "fix": "break를 추가하거나 의도라면 fallthrough 속성을 표시하세요.",
+  "bad": "int f(int a){ int r=0; switch(a){ case 1: r=1; case 2: r+=2; } return r; }\n",
+  "good": "int f(int a){ int r=0; switch(a){ case 1: r=1; break; case 2: r+=2; } return r; }\n",
+  "keywords": [
+   "fallthrough",
+   "switch",
+   "break 누락",
+   "warning"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "각 case의 마지막 문장을 확인합니다.",
+   "의도한 경우 __attribute__((fallthrough))를 사용합니다."
+  ],
+  "verification": {
+   "pattern": "this statement may fall through",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-sizeof-array-param",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wsizeof-array-argument",
+  "messages": [
+   "on array function parameter"
+  ],
+  "title": "배열 매개변수에 sizeof 사용",
+  "cause": "배열 매개변수는 포인터로 조정되어 sizeof가 포인터 크기를 냅니다.",
+  "fix": "길이를 별도 인수로 전달하세요.",
+  "bad": "int f(int a[10]){ return sizeof(a); }\n",
+  "good": "int f(const int *a, int n){ (void)a; return n; }\n",
+  "keywords": [
+   "sizeof",
+   "배열 매개변수",
+   "decay",
+   "포인터 크기"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "sizeof 대상이 함수 매개변수인지 확인합니다.",
+   "호출부에서 원소 개수를 계산해 넘깁니다."
+  ],
+  "verification": {
+   "pattern": "on array function parameter",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-discarded-const",
+  "language": "c",
+  "category": "compile",
+  "name": "-Wdiscarded-qualifiers",
+  "messages": [
+   "discards ‘const’ qualifier"
+  ],
+  "title": "const 한정자 제거",
+  "cause": "const 데이터를 가리키는 포인터를 비 const 포인터에 전달했습니다.",
+  "fix": "받는 쪽을 const 포인터로 바꾸세요.",
+  "bad": "void f(const char *s){ char *p = s; (void)p; }\n",
+  "good": "void f(const char *s){ const char *p = s; (void)p; }\n",
+  "keywords": [
+   "const",
+   "qualifier",
+   "한정자",
+   "읽기 전용"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "받는 함수가 데이터를 수정하는지 확인합니다.",
+   "수정이 필요하면 복사본을 만듭니다."
+  ],
+  "verification": {
+   "pattern": "discards ‘const’ qualifier",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-werror",
+  "language": "c",
+  "category": "compile",
+  "name": "-Werror",
+  "messages": [
+   "all warnings being treated as errors"
+  ],
+  "title": "-Werror로 경고가 오류가 됨",
+  "cause": "-Werror 설정 때문에 경고만으로 빌드가 실패합니다.",
+  "fix": "위의 원인 경고를 고치세요. 임시로는 -Wno-error=<경고명>을 사용합니다.",
+  "bad": "void f(void){ int x; }\n",
+  "good": "void f(void){ }\n",
+  "keywords": [
+   "Werror",
+   "경고를 오류로",
+   "빌드 실패",
+   "warnings"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "이 줄보다 위의 [-Werror=...] 이름을 확인합니다.",
+   "빌드 설정의 -Werror 위치를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "all warnings being treated as errors",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-for-decl-c90",
+  "language": "c",
+  "category": "standard",
+  "name": "C99 loop declaration",
+  "messages": [
+   "loop initial declarations are only allowed in C99 or C11 mode"
+  ],
+  "title": "C90에서 for 초기화 선언",
+  "cause": "for 안의 변수 선언은 C99부터 지원됩니다.",
+  "fix": "변수를 블록 앞에 선언하거나 -std=c99 이상을 사용하세요.",
+  "bad": "void f(void){ for (int i=0;i<1;i++); }\n",
+  "good": "void f(void){ int i; for (i=0;i<1;i++); }\n",
+  "keywords": [
+   "C90",
+   "C99",
+   "for 선언",
+   "std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "빌드의 -std 옵션을 확인합니다.",
+   "대상 컴파일러의 표준 지원 범위를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "loop initial declarations are only allowed in C99 or C11 mode",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-nullptr-before-c23",
+  "language": "c",
+  "category": "standard",
+  "name": "nullptr before C23",
+  "messages": [
+   "‘nullptr’ undeclared"
+  ],
+  "title": "C23 이전의 nullptr",
+  "cause": "nullptr는 C23에서 추가되었습니다.",
+  "fix": "이전 표준에서는 NULL을 쓰거나 -std=c2x로 컴파일하세요.",
+  "bad": "void *p(void){ return nullptr; }\n",
+  "good": "#include <stddef.h>\nvoid *p(void){ return NULL; }\n",
+  "keywords": [
+   "nullptr",
+   "C23",
+   "NULL",
+   "std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-std 값을 확인합니다.",
+   "C++ 코드를 C로 빌드하고 있지 않은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘nullptr’ undeclared",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-binary-constant-pedantic",
+  "language": "c",
+  "category": "standard",
+  "name": "binary constants",
+  "messages": [
+   "binary constants are a"
+  ],
+  "title": "표준 이전의 이진 상수",
+  "cause": "0b 접두 상수는 C23 표준이며 이전 모드에서는 확장입니다.",
+  "fix": "16진수를 쓰거나 C23 모드로 컴파일하세요.",
+  "bad": "int m = 0b101;\n",
+  "good": "int m = 0x5;\n",
+  "keywords": [
+   "이진 상수",
+   "binary constant",
+   "C23",
+   "pedantic"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-pedantic 사용 여부를 확인합니다.",
+   "이식 대상 컴파일러가 0b를 지원하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "binary constants are a",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-mixed-decl-c90",
+  "language": "c",
+  "category": "standard",
+  "name": "-Wdeclaration-after-statement",
+  "messages": [
+   "ISO C90 forbids mixed declarations and code"
+  ],
+  "title": "C90에서 선언과 코드 혼용",
+  "cause": "C90은 블록 첫머리에만 선언을 허용합니다.",
+  "fix": "선언을 블록 위로 옮기거나 C99 이상을 사용하세요.",
+  "bad": "void f(void){ int a; a=1; int b; b=a; (void)b; }\n",
+  "good": "void f(void){ int a; int b; a=1; b=a; (void)b; }\n",
+  "keywords": [
+   "C90",
+   "선언 위치",
+   "mixed declarations",
+   "pedantic"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 표준이 정말 C90인지 확인합니다.",
+   "-std=c99로 전환 가능한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "ISO C90 forbids mixed declarations and code",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-gets-removed",
+  "language": "c",
+  "category": "standard",
+  "name": "gets removed",
+  "messages": [
+   "implicit declaration of function ‘gets’"
+  ],
+  "title": "C11에서 제거된 gets",
+  "cause": "gets는 버퍼 크기를 검사할 수 없어 C11에서 삭제되었습니다.",
+  "fix": "fgets를 사용하고 개행 문자를 처리하세요.",
+  "bad": "#include <stdio.h>\nvoid f(void){ char b[8]; gets(b); }\n",
+  "good": "#include <stdio.h>\nvoid f(void){ char b[8]; if(!fgets(b,sizeof b,stdin)) b[0]=0; }\n",
+  "keywords": [
+   "gets",
+   "fgets",
+   "C11",
+   "버퍼 오버플로"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/io/gets"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "모든 gets 호출을 검색합니다.",
+   "fgets 반환값 NULL을 처리합니다."
+  ],
+  "verification": {
+   "pattern": "implicit declaration of function ‘gets’",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-typeof-before-c23",
+  "language": "c",
+  "category": "standard",
+  "name": "typeof before C23",
+  "messages": [
+   "implicit declaration of function ‘typeof’"
+  ],
+  "title": "엄격 모드의 typeof",
+  "cause": "typeof는 C23 표준이며 -std=c17 같은 엄격 모드에서는 키워드가 아닙니다.",
+  "fix": "__typeof__를 쓰거나 C23/GNU 모드를 사용하세요.",
+  "bad": "void f(int a){ typeof(a) b = a; (void)b; }\n",
+  "good": "void f(int a){ __typeof__(a) b = a; (void)b; }\n",
+  "keywords": [
+   "typeof",
+   "C23",
+   "gnu17",
+   "확장"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-std=gnu17과 -std=c17 차이를 확인합니다.",
+   "이식성이 필요하면 타입을 직접 적습니다."
+  ],
+  "verification": {
+   "pattern": "implicit declaration of function ‘typeof’",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-no-main",
+  "language": "c",
+  "category": "link",
+  "name": "undefined reference to main",
+  "messages": [
+   "undefined reference to `main'"
+  ],
+  "title": "main 함수 없이 링크",
+  "cause": "실행 파일을 만드는데 main이 없습니다.",
+  "fix": "main을 정의하거나 라이브러리/목적 파일이면 -c 옵션을 사용하세요.",
+  "bad": "int f(void){ return 0; }\n",
+  "good": "int main(void){return 0;}\n",
+  "keywords": [
+   "main",
+   "링크",
+   "undefined reference",
+   "entry point"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "main 철자를 확인합니다.",
+   "main이 있는 소스 파일이 링크 명령에 포함됐는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "undefined reference to `main'",
+   "mode": "gcc",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-heap-overflow",
+  "language": "c",
+  "category": "runtime",
+  "name": "heap-buffer-overflow",
+  "messages": [
+   "heap-buffer-overflow"
+  ],
+  "title": "힙 버퍼 범위 밖 접근",
+  "cause": "malloc으로 받은 크기를 넘어 읽거나 썼습니다.",
+  "fix": "할당 크기와 인덱스 경계를 맞추세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(4); volatile int i=4; p[i]=0; free(p); }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(5); volatile int i=4; p[i]=0; free(p); }\n",
+  "keywords": [
+   "heap overflow",
+   "AddressSanitizer",
+   "malloc",
+   "경계 초과"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "ASan의 allocated by 스택으로 할당 크기를 확인합니다.",
+   "문자열이면 널 문자 1바이트를 더했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "heap-buffer-overflow",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-stack-overflow-buffer",
+  "language": "c",
+  "category": "runtime",
+  "name": "stack-buffer-overflow",
+  "messages": [
+   "stack-buffer-overflow"
+  ],
+  "title": "스택 배열 범위 밖 접근",
+  "cause": "지역 배열의 끝을 넘어 접근했습니다.",
+  "fix": "인덱스와 복사 길이를 배열 크기 안으로 제한하세요.",
+  "bad": "int main(void){ int a[4]={0}; volatile int i=4; return a[i]; }\n",
+  "good": "int main(void){ int a[4]={0}; volatile int i=3; return a[i]; }\n",
+  "keywords": [
+   "stack buffer",
+   "AddressSanitizer",
+   "배열",
+   "경계"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "보고서의 변수 오프셋 표에서 대상 배열을 확인합니다.",
+   "반복 조건이 <= 인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "stack-buffer-overflow",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-global-overflow",
+  "language": "c",
+  "category": "runtime",
+  "name": "global-buffer-overflow",
+  "messages": [
+   "global-buffer-overflow"
+  ],
+  "title": "전역 배열 범위 밖 접근",
+  "cause": "전역 또는 static 배열의 경계를 넘었습니다.",
+  "fix": "인덱스 검사를 추가하세요.",
+  "bad": "int g[4];\nint main(void){ volatile int i=4; return g[i]; }\n",
+  "good": "int g[4];\nint main(void){ volatile int i=3; return g[i]; }\n",
+  "keywords": [
+   "global buffer",
+   "ASan",
+   "전역 배열",
+   "경계"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "보고서의 global variable 이름을 확인합니다.",
+   "테이블 크기 상수와 반복 상한이 같은지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "global-buffer-overflow",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-use-after-free",
+  "language": "c",
+  "category": "runtime",
+  "name": "heap-use-after-free",
+  "messages": [
+   "heap-use-after-free"
+  ],
+  "title": "해제한 메모리 사용",
+  "cause": "free한 뒤 같은 포인터를 읽거나 썼습니다.",
+  "fix": "해제 시점을 사용 뒤로 옮기고 포인터를 NULL로 만드세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ int *p=malloc(sizeof *p); *p=0; free(p); return *p; }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ int *p=malloc(sizeof *p); *p=0; int v=*p; free(p); return v; }\n",
+  "keywords": [
+   "use after free",
+   "해제 후 사용",
+   "ASan",
+   "dangling"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "freed by 스택에서 해제 위치를 확인합니다.",
+   "같은 블록을 가리키는 다른 별칭 포인터를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "heap-use-after-free",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-double-free",
+  "language": "c",
+  "category": "runtime",
+  "name": "double-free",
+  "messages": [
+   "attempting double-free"
+  ],
+  "title": "이중 해제",
+  "cause": "이미 해제한 블록을 다시 free했습니다.",
+  "fix": "소유자를 하나로 정하고 해제 후 NULL을 대입하세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(4); char *q=p; free(p); free(q); }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(4); free(p); p=NULL; free(p); }\n",
+  "keywords": [
+   "double free",
+   "이중 해제",
+   "free",
+   "ASan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "두 free 스택을 비교합니다.",
+   "에러 처리 goto 경로에서 중복 해제되는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "attempting double-free",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-bad-free",
+  "language": "c",
+  "category": "runtime",
+  "name": "bad-free",
+  "messages": [
+   "attempting free on address which was not malloc()-ed"
+  ],
+  "title": "할당하지 않은 주소 해제",
+  "cause": "스택 변수나 블록 중간 주소를 free했습니다.",
+  "fix": "malloc 계열이 반환한 원래 주소만 해제하세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(4); free(p+1); }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char *p=malloc(4); free(p); }\n",
+  "keywords": [
+   "invalid free",
+   "bad free",
+   "free",
+   "ASan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "free 전에 포인터를 증가시켰는지 확인합니다.",
+   "문자열 리터럴이나 지역 배열을 해제하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "attempting free on address which was not malloc()-ed",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-memory-leak",
+  "language": "c",
+  "category": "runtime",
+  "name": "LeakSanitizer",
+  "messages": [
+   "detected memory leaks"
+  ],
+  "title": "메모리 누수",
+  "cause": "할당한 블록을 해제하지 않은 채 참조를 잃었습니다.",
+  "fix": "모든 종료 경로에서 free하세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nvoid *volatile v;\nint main(void){ v=malloc(32); v=0; }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ free(malloc(32)); }\n",
+  "keywords": [
+   "메모리 누수",
+   "memory leak",
+   "LeakSanitizer",
+   "free"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/LeakSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "Direct leak 스택의 할당 지점을 확인합니다.",
+   "조기 return 경로에 해제가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "detected memory leaks",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-stack-use-after-scope",
+  "language": "c",
+  "category": "runtime",
+  "name": "stack-use-after-scope",
+  "messages": [
+   "stack-use-after-scope"
+  ],
+  "title": "범위를 벗어난 지역 변수 접근",
+  "cause": "블록이 끝난 지역 변수의 포인터를 사용했습니다.",
+  "fix": "변수를 바깥 범위에 선언하세요.",
+  "bad": "int main(void){ int *volatile p; { int x=1; p=&x; } return *p - 1; }\n",
+  "good": "int main(void){ int x=1; int *volatile p=&x; return *p - 1; }\n",
+  "keywords": [
+   "scope",
+   "수명",
+   "dangling",
+   "ASan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "포인터가 가리키는 변수의 중괄호 범위를 확인합니다.",
+   "루프 안 지역 변수 주소를 저장하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "stack-use-after-scope",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-strcpy-overlap",
+  "language": "c",
+  "category": "runtime",
+  "name": "strcpy-param-overlap",
+  "messages": [
+   "strcpy-param-overlap"
+  ],
+  "title": "겹치는 영역의 문자열 복사",
+  "cause": "strcpy의 원본과 대상이 겹칩니다.",
+  "fix": "겹침이 가능하면 memmove를 사용하세요.",
+  "bad": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char b[16]=\"abcdef\"; volatile int k=1; strcpy(b+k,b); }\n",
+  "good": "#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n#include <limits.h>\nint main(void){ char b[16]=\"abcdef\"; volatile int k=1; memmove(b+k,b,strlen(b)+1); }\n",
+  "keywords": [
+   "strcpy",
+   "overlap",
+   "memmove",
+   "겹침"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "두 포인터가 같은 배열 안인지 확인합니다.",
+   "memmove 길이에 널 문자를 포함합니다."
+  ],
+  "verification": {
+   "pattern": "strcpy-param-overlap",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-segv",
+  "language": "c",
+  "category": "runtime",
+  "name": "AddressSanitizer:SEGV",
+  "messages": [
+   "AddressSanitizer: SEGV on unknown address"
+  ],
+  "title": "잘못된 주소 접근(SEGV)",
+  "cause": "NULL이나 유효하지 않은 주소를 역참조했습니다.",
+  "fix": "포인터를 사용 전에 검사하고 할당 실패를 처리하세요.",
+  "bad": "int main(void){ int *volatile p=0; return *p; }\n",
+  "good": "int main(void){ int x=0; int *volatile p=&x; return *p; }\n",
+  "keywords": [
+   "segmentation fault",
+   "SEGV",
+   "NULL 포인터",
+   "ASan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "최상단 스택 프레임의 줄을 확인합니다.",
+   "malloc, fopen 반환값 검사를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "AddressSanitizer: SEGV on unknown address",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-shift-large",
+  "language": "c",
+  "category": "runtime",
+  "name": "shift-exponent",
+  "messages": [
+   "is too large for"
+  ],
+  "title": "시프트 횟수 초과(실행 중)",
+  "cause": "실행 중 시프트 횟수가 타입 비트 수 이상이었습니다.",
+  "fix": "횟수를 검사하거나 더 넓은 타입을 사용하세요.",
+  "bad": "int main(void){ volatile int n=40; return (1<<n)==0; }\n",
+  "good": "int main(void){ volatile int n=4; return (1<<n)==0; }\n",
+  "keywords": [
+   "UBSan",
+   "shift",
+   "시프트",
+   "undefined behavior"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "시프트 횟수의 계산식을 확인합니다.",
+   "플래그 상수는 1ULL로 시작합니다."
+  ],
+  "verification": {
+   "pattern": "is too large for",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-misaligned",
+  "language": "c",
+  "category": "runtime",
+  "name": "alignment",
+  "messages": [
+   "misaligned address"
+  ],
+  "title": "정렬이 맞지 않는 접근",
+  "cause": "타입의 정렬 요구를 지키지 않는 주소로 접근했습니다.",
+  "fix": "memcpy로 바이트를 복사해 읽으세요.",
+  "bad": "int main(void){ _Alignas(int) char b[8]={0}; char *volatile p=b+1; int *q=(int*)p; return *q; }\n",
+  "good": "#include <string.h>\nint main(void){ char b[8]={0}; int v; memcpy(&v,b+1,sizeof v); return v; }\n",
+  "keywords": [
+   "alignment",
+   "정렬",
+   "misaligned",
+   "UBSan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "바이트 버퍼를 구조체로 캐스팅하는 곳을 확인합니다.",
+   "패킹 구조체 멤버의 주소를 넘기는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "misaligned address",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-bool-load",
+  "language": "c",
+  "category": "runtime",
+  "name": "invalid-bool-load",
+  "messages": [
+   "which is not a valid value for type"
+  ],
+  "title": "bool에 잘못된 값",
+  "cause": "0/1이 아닌 바이트를 _Bool로 읽었습니다.",
+  "fix": "정수로 읽은 뒤 != 0 으로 변환하세요.",
+  "bad": "#include <string.h>\nint main(void){ _Bool b; volatile unsigned char c=2; unsigned char t=c; memcpy(&b,&t,1); volatile _Bool *p=&b; return *p ? 0 : 1; }\n",
+  "good": "int main(void){ volatile unsigned char c=2; _Bool b = c != 0; return b ? 0 : 1; }\n",
+  "keywords": [
+   "bool",
+   "UBSan",
+   "invalid value",
+   "초기화"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "초기화하지 않은 구조체에서 bool을 읽는지 확인합니다.",
+   "파일이나 네트워크 바이트를 그대로 bool로 해석하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "which is not a valid value for type",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-float-cast",
+  "language": "c",
+  "category": "runtime",
+  "name": "float-cast-overflow",
+  "messages": [
+   "is outside the range of representable values"
+  ],
+  "title": "범위를 넘는 실수→정수 변환",
+  "cause": "정수 타입이 표현할 수 없는 실수 값을 변환했습니다.",
+  "fix": "변환 전에 범위와 NaN을 검사하세요.",
+  "bad": "int main(void){ volatile double d=1e20; int i=(int)d; return i==0; }\n",
+  "good": "int main(void){ volatile double d=1e2; int i=(int)d; return i==0; }\n",
+  "keywords": [
+   "float cast",
+   "실수 변환",
+   "overflow",
+   "UBSan"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "입력값에 inf나 NaN이 있는지 확인합니다.",
+   "INT_MIN과 INT_MAX 범위를 비교합니다."
+  ],
+  "verification": {
+   "pattern": "is outside the range of representable values",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-vla-bound",
+  "language": "c",
+  "category": "runtime",
+  "name": "vla-bound",
+  "messages": [
+   "variable length array bound evaluates to non-positive value"
+  ],
+  "title": "0 이하 크기의 VLA",
+  "cause": "가변 길이 배열의 크기가 0 이하였습니다.",
+  "fix": "크기가 양수인지 검사한 뒤 선언하세요.",
+  "bad": "int main(void){ volatile int n=0; int a[n]; return 0; }\n",
+  "good": "int main(void){ volatile int n=1; int a[n]; a[0]=0; return a[0]; }\n",
+  "keywords": [
+   "VLA",
+   "UBSan",
+   "배열 크기",
+   "bound"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "n의 입력 검증을 확인합니다.",
+   "큰 크기는 malloc으로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "variable length array bound evaluates to non-positive value",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-ub-null-member",
+  "language": "c",
+  "category": "runtime",
+  "name": "null member access",
+  "messages": [
+   "member access within null pointer"
+  ],
+  "title": "널 구조체 포인터의 멤버 접근",
+  "cause": "NULL 구조체 포인터로 멤버에 접근했습니다.",
+  "fix": "접근 전에 NULL을 검사하세요.",
+  "bad": "struct S{int x;};\nint main(void){ struct S *volatile p=0; return p->x; }\n",
+  "good": "struct S{int x;};\nint main(void){ struct S s={0}; struct S *volatile p=&s; return p->x; }\n",
+  "keywords": [
+   "null pointer",
+   "멤버 접근",
+   "UBSan",
+   "struct"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "p를 반환한 함수의 실패 경로를 확인합니다.",
+   "연결 리스트 끝 조건을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "member access within null pointer",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-assert-fail",
+  "language": "c",
+  "category": "runtime",
+  "name": "assert",
+  "messages": [
+   "Assertion `"
+  ],
+  "title": "assert 실패",
+  "cause": "assert에 전달한 조건이 거짓이라 abort되었습니다.",
+  "fix": "메시지의 식이 거짓이 된 입력이나 상태를 추적해 고치세요.",
+  "bad": "#include <assert.h>\nint main(void){ volatile int n=0; assert(n > 0); return 0; }\n",
+  "good": "#include <assert.h>\nint main(void){ volatile int n=1; assert(n > 0); return 0; }\n",
+  "keywords": [
+   "assert",
+   "Aborted",
+   "단언",
+   "SIGABRT"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/assert"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "메시지의 파일과 줄 번호를 확인합니다.",
+   "NDEBUG 빌드에서도 필요한 검사면 if로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "Assertion `",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-enoent",
+  "language": "c",
+  "category": "runtime",
+  "name": "ENOENT",
+  "messages": [
+   "No such file or directory"
+  ],
+  "title": "파일이 없음(ENOENT)",
+  "cause": "열려는 경로가 존재하지 않습니다.",
+  "fix": "경로와 작업 디렉터리를 확인하세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(!fopen(\"no/such\",\"r\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(!fopen(\"ok.txt\",\"w\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "keywords": [
+   "ENOENT",
+   "errno",
+   "파일 없음",
+   "perror"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/io/fopen"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "상대 경로의 기준 디렉터리를 확인합니다.",
+   "상위 디렉터리 존재를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "No such file or directory",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-eisdir",
+  "language": "c",
+  "category": "runtime",
+  "name": "EISDIR",
+  "messages": [
+   "Is a directory"
+  ],
+  "title": "디렉터리를 파일로 염",
+  "cause": "쓰기 모드로 디렉터리를 열었습니다.",
+  "fix": "파일 경로를 지정하세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(!fopen(\".\",\"w\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(!fopen(\"f\",\"w\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "keywords": [
+   "EISDIR",
+   "디렉터리",
+   "fopen",
+   "errno"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/io/fopen"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "경로가 파일명까지 포함하는지 확인합니다.",
+   "stat로 대상 종류를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Is a directory",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-ebadf",
+  "language": "c",
+  "category": "runtime",
+  "name": "EBADF",
+  "messages": [
+   "Bad file descriptor"
+  ],
+  "title": "잘못된 파일 디스크립터",
+  "cause": "닫았거나 열리지 않은 디스크립터를 사용했습니다.",
+  "fix": "open 결과를 검사하고 close 후 재사용하지 마세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(write(99,\"a\",1)<0){ perror(\"write\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(write(1,\"a\",1)<0){ perror(\"write\"); return 1;} return 0; }\n",
+  "keywords": [
+   "EBADF",
+   "file descriptor",
+   "write",
+   "errno"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/error/errno"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "디스크립터 값이 -1인지 확인합니다.",
+   "이중 close나 읽기 전용 열기를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Bad file descriptor",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-erange-math",
+  "language": "c",
+  "category": "runtime",
+  "name": "ERANGE",
+  "messages": [
+   "Numerical result out of range"
+  ],
+  "title": "결과가 표현 범위를 벗어남(ERANGE)",
+  "cause": "strtol 등 변환 결과가 타입 범위를 넘었습니다.",
+  "fix": "호출 전 errno=0 후 ERANGE와 끝 포인터를 검사하세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ errno=0; strtol(\"999999999999999999999\",0,10); if(errno){ perror(\"strtol\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ errno=0; strtol(\"12\",0,10); if(errno){ perror(\"strtol\"); return 1;} return 0; }\n",
+  "keywords": [
+   "ERANGE",
+   "strtol",
+   "overflow",
+   "errno"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/string/byte/strtol"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "atoi를 strtol로 바꿔 오류를 검출합니다.",
+   "반환값이 LONG_MAX/LONG_MIN인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Numerical result out of range",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-enotdir",
+  "language": "c",
+  "category": "runtime",
+  "name": "ENOTDIR",
+  "messages": [
+   "Not a directory"
+  ],
+  "title": "경로 중간이 디렉터리가 아님",
+  "cause": "파일을 디렉터리처럼 사용한 경로입니다.",
+  "fix": "경로 구성 요소를 확인하세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ fclose(fopen(\"f\",\"w\")); if(!fopen(\"f/x\",\"r\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(!fopen(\"x\",\"w\")){ perror(\"fopen\"); return 1;} return 0; }\n",
+  "keywords": [
+   "ENOTDIR",
+   "경로",
+   "errno",
+   "fopen"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/io/fopen"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "경로를 조립할 때 파일명이 중간에 들어갔는지 확인합니다.",
+   "ls -ld로 각 단계를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "Not a directory",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-errno-eexist",
+  "language": "c",
+  "category": "runtime",
+  "name": "EEXIST",
+  "messages": [
+   "File exists"
+  ],
+  "title": "이미 존재하는 파일",
+  "cause": "O_CREAT|O_EXCL로 이미 있는 파일을 만들려 했습니다.",
+  "fix": "덮어쓸지 결정하고 EEXIST를 처리하세요.",
+  "bad": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ open(\"f\",O_CREAT|O_WRONLY,0600); if(open(\"f\",O_CREAT|O_EXCL,0600)<0){ perror(\"open\"); return 1;} return 0; }\n",
+  "good": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <string.h>\nint main(void){ if(open(\"f\",O_CREAT|O_EXCL,0600)<0){ perror(\"open\"); return 1;} return 0; }\n",
+  "keywords": [
+   "EEXIST",
+   "open",
+   "O_EXCL",
+   "errno"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/c/error/errno_macros",
+   "https://en.cppreference.com/w/c/error/errno"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "이전 실행의 잠금 파일이 남았는지 확인합니다.",
+   "O_EXCL이 의도인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "File exists",
+   "mode": "gcc-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-clang-undeclared",
+  "language": "c",
+  "category": "compile",
+  "name": "clang: undeclared identifier",
+  "messages": [
+   "use of undeclared identifier"
+  ],
+  "title": "Clang: 선언되지 않은 식별자",
+  "cause": "이름을 선언하기 전에 사용했습니다.",
+  "fix": "선언을 추가하거나 철자를 고치세요.",
+  "bad": "int f(void){ return count; }\n",
+  "good": "int f(void){ int count=0; return count; }\n",
+  "keywords": [
+   "clang",
+   "undeclared",
+   "식별자",
+   "선언"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "선언 블록 범위를 확인합니다.",
+   "필요한 헤더를 include했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "use of undeclared identifier",
+   "mode": "clang",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-clang-expected-semi",
+  "language": "c",
+  "category": "compile",
+  "name": "clang: expected ;",
+  "messages": [
+   "expected ';' after expression"
+  ],
+  "title": "Clang: 식 뒤 세미콜론 누락",
+  "cause": "문장이 ; 로 끝나지 않았습니다.",
+  "fix": "표시된 위치에 ; 를 추가하세요.",
+  "bad": "void f(int a){ a = 1 }\n",
+  "good": "void f(int a){ a = 1; (void)a; }\n",
+  "keywords": [
+   "clang",
+   "세미콜론",
+   "expected",
+   "syntax"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "caret이 가리키는 줄 끝을 확인합니다.",
+   "매크로 호출 뒤 ; 가 필요한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "expected ';' after expression",
+   "mode": "clang",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-clang-return-type",
+  "language": "c",
+  "category": "compile",
+  "name": "clang: -Wreturn-type",
+  "messages": [
+   "non-void function does not return a value"
+  ],
+  "title": "Clang: 반환값 없는 경로",
+  "cause": "값을 반환해야 하는 함수가 일부 경로에서 return 없이 끝납니다.",
+  "fix": "모든 경로에서 값을 반환하세요.",
+  "bad": "int f(int a){ if(a) return 1; }\n",
+  "good": "int f(int a){ if(a) return 1; return 0; }\n",
+  "keywords": [
+   "clang",
+   "return",
+   "반환값",
+   "Wreturn-type"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "if와 switch의 모든 분기를 확인합니다.",
+   "abort 함수에 _Noreturn이 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "non-void function does not return a value",
+   "mode": "clang",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "c-clang-format",
+  "language": "c",
+  "category": "compile",
+  "name": "clang: -Wformat",
+  "messages": [
+   "format specifies type"
+  ],
+  "title": "Clang: 형식 지정자 불일치",
+  "cause": "printf 지정자와 인수 타입이 다릅니다.",
+  "fix": "타입에 맞는 지정자를 사용하세요.",
+  "bad": "#include <stdio.h>\nvoid f(long n){ printf(\"%d\",n); }\n",
+  "good": "#include <stdio.h>\nvoid f(long n){ printf(\"%ld\",n); }\n",
+  "keywords": [
+   "clang",
+   "printf",
+   "format",
+   "지정자"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "제안된 fix-it 지정자를 확인합니다.",
+   "플랫폼별 long 폭 차이를 고려합니다."
+  ],
+  "verification": {
+   "pattern": "format specifies type",
+   "mode": "clang",
+   "status": "example-verified"
+  }
+ }
+]

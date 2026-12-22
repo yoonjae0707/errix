@@ -3,11 +3,23 @@ import c from './c.json'
 import cpp from './cpp.json'
 import html from './html.json'
 import shared from './native.json'
+import pythonExtra from './python-ext.json'
+import cExtra from './c-ext.json'
+import cppExtra from './cpp-ext.json'
+import htmlExtra from './html-ext.json'
+import javascript from './javascript.json'
+import typescript from './typescript.json'
+import java from './java.json'
+import css from './css.json'
+import http from './http.json'
 import hierarchy from './python-hierarchy.json'
 import type { Applicability, DiagnosticPolicy, LifecycleEvent } from '../environment'
 
-export const DATA_VERSION = '1.2.0'
-export const LANGUAGES = { python: 'Python', c: 'C', cpp: 'C++', html: 'HTML' } as const
+export const DATA_VERSION = '1.3.0'
+export const LANGUAGES = {
+  python: 'Python', c: 'C', cpp: 'C++', html: 'HTML',
+  javascript: 'JavaScript', typescript: 'TypeScript', java: 'Java', css: 'CSS',
+} as const
 export const SEVERITIES = { error: '오류', warning: '경고', info: '정보' } as const
 export type Language = keyof typeof LANGUAGES
 export type Severity = keyof typeof SEVERITIES
@@ -63,4 +75,13 @@ export const errorCatalog: readonly ErrorEntry[] = [
   ...records(cpp, 'cpp'),
   ...records(html, 'html'),
   ...records(shared, 'c', 'cpp'),
+  ...records(pythonExtra, 'python'),
+  ...records(cExtra, 'c'),
+  ...records(cppExtra, 'cpp'),
+  ...records(htmlExtra, 'html'),
+  ...records(javascript, 'javascript'),
+  ...records(typescript, 'typescript'),
+  ...records(java, 'java'),
+  ...records(css, 'css'),
+  ...records(http, 'html'),
 ]

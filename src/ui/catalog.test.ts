@@ -3,8 +3,8 @@ import { baseFilters, filterCatalog, languageCounts, parseRoute } from './catalo
 
 describe('ERRIX catalog UI', () => {
   it('counts unique diagnoses and reuses shared entries under both languages', () => {
-    expect(filterCatalog(baseFilters, {})).toHaveLength(256)
-    expect(languageCounts).toEqual({ python: 85, c: 33, cpp: 39, html: 108 })
+    expect(filterCatalog(baseFilters, {})).toHaveLength(1061)
+    expect(languageCounts).toEqual({ python: 158, c: 106, cpp: 113, html: 198, javascript: 147, typescript: 155, java: 132, css: 61 })
     for (const language of ['c', 'cpp'] as const) {
       expect(filterCatalog({ ...baseFilters, language, text: 'native-include-not-found' }, {}))
         .toEqual([expect.objectContaining({ id: 'native-include-not-found' })])

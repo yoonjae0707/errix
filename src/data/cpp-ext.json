@@ -1,0 +1,2749 @@
+[
+ {
+  "id": "cpp-this-static",
+  "language": "cpp",
+  "category": "compile",
+  "name": "this in static member",
+  "messages": [
+   "is unavailable for static member functions"
+  ],
+  "title": "static 멤버 함수에서 this 사용",
+  "cause": "static 함수에는 객체가 없어 this가 없습니다.",
+  "fix": "비 static 함수로 바꾸거나 객체를 인수로 받으세요.",
+  "bad": "struct A{ int x; static int f(){ return this->x; } };\n",
+  "good": "struct A{ int x; int f(){ return this->x; } };\n",
+  "keywords": [
+   "static",
+   "this",
+   "멤버 함수",
+   "객체"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/static"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "함수 선언에 static이 있는지 확인합니다.",
+   "멤버가 객체별 상태인지 클래스 공용인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is unavailable for static member functions",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-nonstatic-from-static",
+  "language": "cpp",
+  "category": "compile",
+  "name": "invalid use of member in static function",
+  "messages": [
+   "invalid use of member"
+  ],
+  "title": "static 함수에서 비 static 멤버 접근",
+  "cause": "객체 없이 인스턴스 멤버를 사용했습니다.",
+  "fix": "객체를 전달하거나 멤버를 static으로 바꾸세요.",
+  "bad": "struct A{ int x; static int f(){ return x; } };\n",
+  "good": "struct A{ int x; static int f(const A& a){ return a.x; } };\n",
+  "keywords": [
+   "static",
+   "인스턴스 멤버",
+   "invalid use",
+   "클래스"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/static"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "접근한 멤버가 객체별 데이터인지 확인합니다.",
+   "호출부에 객체가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "invalid use of member",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-const-discards",
+  "language": "cpp",
+  "category": "compile",
+  "name": "passing const object discards qualifiers",
+  "messages": [
+   "as ‘this’ argument discards qualifiers"
+  ],
+  "title": "const 객체에서 비 const 함수 호출",
+  "cause": "const 객체로는 const가 아닌 멤버 함수를 호출할 수 없습니다.",
+  "fix": "상태를 바꾸지 않는 함수에 const를 붙이세요.",
+  "bad": "struct A{ int get(){ return 1; } };\nint f(const A& a){ return a.get(); }\n",
+  "good": "struct A{ int get() const { return 1; } };\nint f(const A& a){ return a.get(); }\n",
+  "keywords": [
+   "const 정확성",
+   "discards qualifiers",
+   "const 멤버 함수",
+   "this"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/member_functions"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "호출한 함수 선언 뒤에 const가 있는지 확인합니다.",
+   "함수가 멤버를 수정하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "as ‘this’ argument discards qualifiers",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-assign-const-member-fn",
+  "language": "cpp",
+  "category": "compile",
+  "name": "assignment in const member function",
+  "messages": [
+   "in read-only object"
+  ],
+  "title": "const 함수에서 멤버 수정",
+  "cause": "const 멤버 함수 안에서 멤버에 대입했습니다.",
+  "fix": "const를 제거하거나 캐시 용도라면 mutable을 사용하세요.",
+  "bad": "struct A{ int n; void f() const { n = 1; } };\n",
+  "good": "struct A{ mutable int n; void f() const { n = 1; } };\n",
+  "keywords": [
+   "const 함수",
+   "mutable",
+   "read-only",
+   "대입"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/cv"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "함수가 논리적으로 상태를 바꾸는지 확인합니다.",
+   "mutable 사용 시 스레드 안전성을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "in read-only object",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-no-default-ctor",
+  "language": "cpp",
+  "category": "compile",
+  "name": "no default constructor",
+  "messages": [
+   "no matching function for call to ‘A::A()’"
+  ],
+  "title": "기본 생성자 없음",
+  "cause": "다른 생성자를 선언해 기본 생성자가 자동 생성되지 않았습니다.",
+  "fix": "A() = default를 추가하거나 인수를 전달하세요.",
+  "bad": "struct A{ A(int){} };\nA a;\n",
+  "good": "struct A{ A(int){} A()=default; };\nA a;\n",
+  "keywords": [
+   "기본 생성자",
+   "default constructor",
+   "초기화",
+   "클래스"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/default_constructor"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "배열이나 컨테이너 resize가 기본 생성을 요구하는지 확인합니다.",
+   "멤버 초기화 목록에서 멤버를 초기화했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "no matching function for call to ‘A::A()’",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-redeclare-member",
+  "language": "cpp",
+  "category": "compile",
+  "name": "cannot be overloaded",
+  "messages": [
+   "cannot be overloaded with"
+  ],
+  "title": "반환 타입만 다른 오버로드",
+  "cause": "매개변수가 같고 반환 타입만 다른 함수는 오버로드할 수 없습니다.",
+  "fix": "이름이나 매개변수를 다르게 하세요.",
+  "bad": "struct A{ int f(); double f(); };\n",
+  "good": "struct A{ int f(); double g(); };\n",
+  "keywords": [
+   "오버로드",
+   "overload",
+   "반환 타입",
+   "중복 선언"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/overload_resolution"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "두 선언의 매개변수 목록을 비교합니다.",
+   "const 한정 차이로 구분하려던 것인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "cannot be overloaded with",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-ambiguous-overload",
+  "language": "cpp",
+  "category": "compile",
+  "name": "ambiguous overload",
+  "messages": [
+   "call of overloaded"
+  ],
+  "title": "모호한 오버로드 호출",
+  "cause": "둘 이상의 후보가 같은 변환 등급이라 하나를 고를 수 없습니다.",
+  "fix": "인수를 명시적으로 형변환하거나 오버로드를 추가하세요.",
+  "bad": "void f(long); void f(float);\nvoid g(){ f(1); }\n",
+  "good": "void f(long); void f(float);\nvoid g(){ f(1L); }\n",
+  "keywords": [
+   "모호성",
+   "ambiguous",
+   "오버로드 해석",
+   "형 변환"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/overload_resolution"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "note의 candidate 목록을 확인합니다.",
+   "기본 인수가 겹치는 후보가 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "call of overloaded",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-ambiguous-base",
+  "language": "cpp",
+  "category": "compile",
+  "name": "ambiguous base",
+  "messages": [
+   "is an ambiguous base of"
+  ],
+  "title": "다중 상속의 모호한 기반 클래스",
+  "cause": "다이아몬드 상속으로 같은 기반 객체가 두 개입니다.",
+  "fix": "가상 상속을 사용하거나 경로를 명시해 변환하세요.",
+  "bad": "struct A{}; struct B:A{}; struct C:A{}; struct D:B,C{};\nA* f(D* d){ return d; }\n",
+  "good": "struct A{}; struct B:virtual A{}; struct C:virtual A{}; struct D:B,C{};\nA* f(D* d){ return d; }\n",
+  "keywords": [
+   "다중 상속",
+   "다이아몬드",
+   "virtual",
+   "ambiguous base"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/derived_class"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "상속 그래프에 같은 기반이 두 경로로 있는지 확인합니다.",
+   "가상 상속 시 최종 클래스의 생성자를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is an ambiguous base of",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-inaccessible-base",
+  "language": "cpp",
+  "category": "compile",
+  "name": "inaccessible base",
+  "messages": [
+   "is an inaccessible base of"
+  ],
+  "title": "private 상속의 업캐스트",
+  "cause": "class 상속은 기본이 private라 외부에서 기반 타입으로 변환할 수 없습니다.",
+  "fix": "public 상속을 명시하세요.",
+  "bad": "struct B{}; class D:B{};\nB* f(D* d){ return d; }\n",
+  "good": "struct B{}; class D:public B{};\nB* f(D* d){ return d; }\n",
+  "keywords": [
+   "private 상속",
+   "upcast",
+   "inaccessible base",
+   "public"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/derived_class"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "상속 지정자를 생략했는지 확인합니다.",
+   "의도한 private 상속이면 접근 함수를 제공합니다."
+  ],
+  "verification": {
+   "pattern": "is an inaccessible base of",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-protected-access",
+  "language": "cpp",
+  "category": "compile",
+  "name": "protected within this context",
+  "messages": [
+   "is protected within this context"
+  ],
+  "title": "protected 멤버 외부 접근",
+  "cause": "protected 멤버는 자신과 파생 클래스에서만 접근할 수 있습니다.",
+  "fix": "공개 함수를 제공하세요.",
+  "bad": "class A{ protected: int x=0; };\nint f(A& a){ return a.x; }\n",
+  "good": "class A{ int x=0; public: int get() const { return x; } };\nint f(A& a){ return a.get(); }\n",
+  "keywords": [
+   "protected",
+   "접근 제어",
+   "캡슐화",
+   "상속"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/access"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "접근 지점이 파생 클래스 멤버인지 확인합니다.",
+   "getter가 필요한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is protected within this context",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-final-override",
+  "language": "cpp",
+  "category": "compile",
+  "name": "overriding final function",
+  "messages": [
+   "overriding final function"
+  ],
+  "title": "final 가상 함수 재정의",
+  "cause": "기반에서 final로 선언한 함수는 재정의할 수 없습니다.",
+  "fix": "final을 제거하거나 다른 확장 지점을 사용하세요.",
+  "bad": "struct B{ virtual void f() final; };\nstruct D:B{ void f() override; };\n",
+  "good": "struct B{ virtual void f(); };\nstruct D:B{ void f() override; };\n",
+  "keywords": [
+   "final",
+   "override",
+   "가상 함수",
+   "상속"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/final"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "기반 클래스의 final 선언 의도를 확인합니다.",
+   "합성으로 바꿀 수 있는지 검토합니다."
+  ],
+  "verification": {
+   "pattern": "overriding final function",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-final-derive",
+  "language": "cpp",
+  "category": "compile",
+  "name": "cannot derive from final",
+  "messages": [
+   "cannot derive from ‘final’ base"
+  ],
+  "title": "final 클래스 상속",
+  "cause": "final 클래스는 상속할 수 없습니다.",
+  "fix": "상속 대신 멤버로 포함하세요.",
+  "bad": "struct B final{}; struct D:B{};\n",
+  "good": "struct B final{}; struct D{ B b; };\n",
+  "keywords": [
+   "final 클래스",
+   "상속 금지",
+   "derive",
+   "합성"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/final"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "라이브러리 타입이 final인지 확인합니다.",
+   "상속이 꼭 필요한지 검토합니다."
+  ],
+  "verification": {
+   "pattern": "cannot derive from ‘final’ base",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-virtual-outside",
+  "language": "cpp",
+  "category": "compile",
+  "name": "virtual outside class",
+  "messages": [
+   "outside class declaration"
+  ],
+  "title": "클래스 밖 정의에 virtual",
+  "cause": "virtual은 클래스 안 선언에만 적습니다.",
+  "fix": "바깥 정의에서 virtual을 제거하세요.",
+  "bad": "struct A{ void f(); };\nvirtual void A::f(){}\n",
+  "good": "struct A{ virtual void f(); };\nvoid A::f(){}\n",
+  "keywords": [
+   "virtual",
+   "클래스 밖 정의",
+   "선언",
+   "가상 함수"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/virtual"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "클래스 내부 선언에 virtual이 있는지 확인합니다.",
+   "static, explicit도 같은 규칙인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "outside class declaration",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-explicit-conversion",
+  "language": "cpp",
+  "category": "compile",
+  "name": "explicit conversion required",
+  "messages": [
+   "conversion from ‘int’ to non-scalar type"
+  ],
+  "title": "explicit 생성자의 암시적 변환",
+  "cause": "explicit 생성자는 = 초기화의 암시적 변환에 쓰이지 않습니다.",
+  "fix": "직접 초기화를 사용하세요.",
+  "bad": "struct A{ explicit A(int){} };\nA a = 1;\n",
+  "good": "struct A{ explicit A(int){} };\nA a{1};\n",
+  "keywords": [
+   "explicit",
+   "생성자",
+   "암시적 변환",
+   "초기화"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/explicit"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "선언의 explicit 여부를 확인합니다.",
+   "의도치 않은 변환을 막는 설계인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "conversion from ‘int’ to non-scalar type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-member-init-const",
+  "language": "cpp",
+  "category": "compile",
+  "name": "uninitialized const member",
+  "messages": [
+   "uninitialized const member"
+  ],
+  "title": "초기화되지 않은 const 멤버",
+  "cause": "const 멤버는 생성 시 초기화해야 합니다.",
+  "fix": "기본 멤버 초기값이나 초기화 목록을 사용하세요.",
+  "bad": "struct A{ const int n; A(){} };\n",
+  "good": "struct A{ const int n; A():n(0){} };\n",
+  "keywords": [
+   "const 멤버",
+   "초기화 목록",
+   "생성자",
+   "initializer list"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/constructor"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "모든 생성자가 초기화하는지 확인합니다.",
+   "본문 대입이 아닌 초기화 목록인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "uninitialized const member",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-reorder",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wreorder",
+  "messages": [
+   "will be initialized after"
+  ],
+  "title": "멤버 초기화 순서 불일치",
+  "cause": "멤버는 초기화 목록이 아니라 선언 순서대로 초기화됩니다.",
+  "fix": "초기화 목록을 선언 순서에 맞추세요.",
+  "bad": "struct A{ int a; int b; A():b(1),a(2){} };\n",
+  "good": "struct A{ int a; int b; A():a(2),b(1){} };\n",
+  "keywords": [
+   "Wreorder",
+   "초기화 순서",
+   "initializer list",
+   "멤버"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "뒤에 선언한 멤버를 앞 멤버 초기화에 쓰는지 확인합니다.",
+   "선언 순서를 바꿀지 검토합니다."
+  ],
+  "verification": {
+   "pattern": "will be initialized after",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-delete-non-virtual",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wdelete-non-virtual-dtor",
+  "messages": [
+   "which has non-virtual destructor"
+  ],
+  "title": "가상 소멸자 없는 다형 객체 삭제",
+  "cause": "기반 포인터로 delete할 때 소멸자가 virtual이 아니면 정의되지 않은 동작입니다.",
+  "fix": "기반 클래스에 virtual 소멸자를 선언하세요.",
+  "bad": "struct B{ virtual void f(){} };\nvoid g(B* p){ delete p; }\n",
+  "good": "struct B{ virtual void f(){} virtual ~B()=default; };\nvoid g(B* p){ delete p; }\n",
+  "keywords": [
+   "virtual 소멸자",
+   "delete",
+   "다형성",
+   "destructor"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "다형적으로 삭제되는 타입인지 확인합니다.",
+   "unique_ptr<Base>를 사용하는 곳도 확인합니다."
+  ],
+  "verification": {
+   "pattern": "which has non-virtual destructor",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-qualified-nonmember",
+  "language": "cpp",
+  "category": "compile",
+  "name": "no declaration matches",
+  "messages": [
+   "no declaration matches"
+  ],
+  "title": "선언과 다른 멤버 정의",
+  "cause": "클래스 밖 정의의 시그니처가 선언과 다릅니다.",
+  "fix": "반환 타입, 매개변수, const를 선언과 맞추세요.",
+  "bad": "struct A{ void f(int); };\nvoid A::f(long){}\n",
+  "good": "struct A{ void f(int); };\nvoid A::f(int){}\n",
+  "keywords": [
+   "선언 불일치",
+   "멤버 정의",
+   "시그니처",
+   "const"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/member_functions"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "note의 candidate 선언과 비교합니다.",
+   "const와 noexcept 누락을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "no declaration matches",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-missing-typename",
+  "language": "cpp",
+  "category": "compile",
+  "name": "dependent-name need typename",
+  "messages": [
+   "need ‘typename’ before"
+  ],
+  "title": "의존 타입 앞 typename 누락",
+  "cause": "템플릿 매개변수에 의존하는 이름은 타입임을 typename으로 알려야 합니다.",
+  "fix": "typename T::type 형태로 쓰세요.",
+  "bad": "template<class T> void f(){ T::type x; }\n",
+  "good": "template<class T> void f(){ typename T::type x; }\n",
+  "keywords": [
+   "typename",
+   "의존 이름",
+   "템플릿",
+   "dependent"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/dependent_name"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "::로 접근한 것이 타입인지 값인지 확인합니다.",
+   "표준 버전에 따른 typename 생략 허용 위치를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "need ‘typename’ before",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-template-depth",
+  "language": "cpp",
+  "category": "compile",
+  "name": "template instantiation depth",
+  "messages": [
+   "template instantiation depth exceeds maximum"
+  ],
+  "title": "템플릿 재귀 인스턴스화 한도 초과",
+  "cause": "종료 특수화가 없어 템플릿이 끝없이 인스턴스화됩니다.",
+  "fix": "기저 특수화나 if constexpr 종료 조건을 추가하세요.",
+  "bad": "template<int N> struct F{ static const int v=F<N-1>::v; };\nint x=F<5>::v;\n",
+  "good": "template<int N> struct F{ static const int v=F<N-1>::v; };\ntemplate<> struct F<0>{ static const int v=0; };\nint x=F<5>::v;\n",
+  "keywords": [
+   "템플릿 재귀",
+   "instantiation depth",
+   "특수화",
+   "메타프로그래밍"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/template_specialization"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "종료 특수화의 값이 실제로 도달 가능한지 확인합니다.",
+   "음수 인수가 들어가는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "template instantiation depth exceeds maximum",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-partial-spec-function",
+  "language": "cpp",
+  "category": "compile",
+  "name": "function template partial specialization",
+  "messages": [
+   "non-class, non-variable partial specialization"
+  ],
+  "title": "함수 템플릿 부분 특수화",
+  "cause": "함수 템플릿은 부분 특수화할 수 없습니다.",
+  "fix": "오버로드를 사용하세요.",
+  "bad": "template<class T,class U> void f(){}\ntemplate<class T> void f<T,int>(){}\n",
+  "good": "template<class T,class U> void f(T,U){}\ntemplate<class T> void f(T,int){}\n",
+  "keywords": [
+   "부분 특수화",
+   "partial specialization",
+   "함수 템플릿",
+   "오버로드"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/partial_specialization"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "클래스 템플릿으로 위임할 수 있는지 확인합니다.",
+   "오버로드 우선순위를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "non-class, non-variable partial specialization",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-missing-template-args",
+  "language": "cpp",
+  "category": "compile",
+  "name": "missing template arguments",
+  "messages": [
+   "missing template arguments before"
+  ],
+  "title": "템플릿 인수 누락",
+  "cause": "추론할 수 없는 위치에서 템플릿 이름을 타입처럼 썼습니다.",
+  "fix": "<타입>을 명시하세요.",
+  "bad": "template<class T> struct V{};\nvoid g(){ V* p; }\n",
+  "good": "template<class T> struct V{};\nvoid g(){ V<int>* p; (void)p; }\n",
+  "keywords": [
+   "템플릿 인수",
+   "CTAD",
+   "missing template arguments",
+   "클래스 템플릿"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/class_template"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "CTAD가 적용되는 문맥인지 확인합니다.",
+   "-std 버전이 C++17 이상인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "missing template arguments before",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-incomplete-nested",
+  "language": "cpp",
+  "category": "compile",
+  "name": "incomplete type in nested name",
+  "messages": [
+   "invalid use of incomplete type"
+  ],
+  "title": "전방 선언만 된 클래스 사용",
+  "cause": "정의 전의 클래스 멤버에 접근했습니다.",
+  "fix": "클래스 정의가 있는 헤더를 include하세요.",
+  "bad": "struct A;\nint f(A* a){ return a->x; }\n",
+  "good": "struct A{ int x; };\nint f(A* a){ return a->x; }\n",
+  "keywords": [
+   "incomplete type",
+   "전방 선언",
+   "include",
+   "invalid use"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/class"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "전방 선언만 포함한 헤더인지 확인합니다.",
+   "순환 include를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "invalid use of incomplete type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-auto-deduction",
+  "language": "cpp",
+  "category": "compile",
+  "name": "inconsistent auto deduction",
+  "messages": [
+   "inconsistent deduction for auto return type"
+  ],
+  "title": "auto 반환 타입 불일치",
+  "cause": "return 문마다 추론 타입이 다릅니다.",
+  "fix": "반환 타입을 명시하거나 값의 타입을 통일하세요.",
+  "bad": "auto f(bool b){ if(b) return 1; return 2.0; }\n",
+  "good": "auto f(bool b){ if(b) return 1.0; return 2.0; }\n",
+  "keywords": [
+   "auto",
+   "반환 타입 추론",
+   "deduction",
+   "return"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/function"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "각 return 식의 타입을 확인합니다.",
+   "후행 반환 타입을 지정합니다."
+  ],
+  "verification": {
+   "pattern": "inconsistent deduction for auto return type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-lambda-capture",
+  "language": "cpp",
+  "category": "compile",
+  "name": "variable not captured",
+  "messages": [
+   "is not captured"
+  ],
+  "title": "람다에서 캡처하지 않은 변수 사용",
+  "cause": "캡처 목록에 없는 지역 변수를 사용했습니다.",
+  "fix": "캡처 목록에 추가하세요.",
+  "bad": "void f(){ int n=1; auto g=[]{ return n; }; }\n",
+  "good": "void f(){ int n=1; auto g=[n]{ return n; }; g(); }\n",
+  "keywords": [
+   "람다",
+   "capture",
+   "캡처",
+   "lambda"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/lambda"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "값 캡처와 참조 캡처 중 수명에 맞는 것을 고릅니다.",
+   "기본 캡처 [=], [&] 남용을 점검합니다."
+  ],
+  "verification": {
+   "pattern": "is not captured",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-lambda-mutate",
+  "language": "cpp",
+  "category": "compile",
+  "name": "assignment of read-only variable in lambda",
+  "messages": [
+   "captured by copy in a non-mutable lambda"
+  ],
+  "title": "mutable 없는 람다에서 복사본 수정",
+  "cause": "값 캡처는 기본적으로 const입니다.",
+  "fix": "mutable을 붙이거나 참조 캡처를 사용하세요.",
+  "bad": "void f(){ int n=0; auto g=[n]{ n=1; }; }\n",
+  "good": "void f(){ int n=0; auto g=[n]() mutable { n=1; }; g(); }\n",
+  "keywords": [
+   "mutable 람다",
+   "값 캡처",
+   "read-only",
+   "lambda"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/lambda"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "원본이 바뀌어야 하는지 확인합니다.",
+   "바뀌어야 하면 [&n]을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "captured by copy in a non-mutable lambda",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-jump-init",
+  "language": "cpp",
+  "category": "compile",
+  "name": "crosses initialization",
+  "messages": [
+   "crosses initialization of"
+  ],
+  "title": "초기화를 건너뛰는 점프",
+  "cause": "case나 goto가 초기화가 있는 변수를 건너뜁니다.",
+  "fix": "case 본문을 중괄호로 감싸세요.",
+  "bad": "int f(int a){ switch(a){ case 1: int x=1; return x; case 2: return 2; } return 0; }\n",
+  "good": "int f(int a){ switch(a){ case 1: { int x=1; return x; } case 2: return 2; } return 0; }\n",
+  "keywords": [
+   "switch",
+   "case 선언",
+   "crosses initialization",
+   "goto"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/switch"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "case 안의 변수 선언을 확인합니다.",
+   "변수를 switch 밖으로 옮길 수 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "crosses initialization of",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bind-rvalue",
+  "language": "cpp",
+  "category": "compile",
+  "name": "cannot bind non-const lvalue reference",
+  "messages": [
+   "cannot bind non-const lvalue reference"
+  ],
+  "title": "임시 객체를 비 const 참조에 바인딩",
+  "cause": "임시값은 T&에 바인딩할 수 없습니다.",
+  "fix": "const T&나 값으로 받으세요.",
+  "bad": "void f(int&); void g(){ f(1); }\n",
+  "good": "void f(const int&); void g(){ f(1); }\n",
+  "keywords": [
+   "rvalue",
+   "lvalue reference",
+   "임시 객체",
+   "참조"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/reference"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "함수가 인수를 수정하는지 확인합니다.",
+   "변수에 저장한 뒤 전달합니다."
+  ],
+  "verification": {
+   "pattern": "cannot bind non-const lvalue reference",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bind-lvalue-rref",
+  "language": "cpp",
+  "category": "compile",
+  "name": "cannot bind rvalue reference to lvalue",
+  "messages": [
+   "cannot bind rvalue reference of type"
+  ],
+  "title": "lvalue를 rvalue 참조에 바인딩",
+  "cause": "이름 있는 객체는 T&&에 직접 바인딩되지 않습니다.",
+  "fix": "소유권을 넘긴다면 std::move를 사용하세요.",
+  "bad": "void f(int&&); void g(int a){ f(a); }\n",
+  "good": "#include <utility>\nvoid f(int&&); void g(int a){ f(std::move(a)); }\n",
+  "keywords": [
+   "rvalue reference",
+   "std::move",
+   "lvalue",
+   "이동"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/reference"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "넘긴 뒤 객체를 다시 쓰지 않는지 확인합니다.",
+   "전달 참조라면 std::forward를 사용합니다."
+  ],
+  "verification": {
+   "pattern": "cannot bind rvalue reference of type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-range-for-begin",
+  "language": "cpp",
+  "category": "compile",
+  "name": "begin was not declared",
+  "messages": [
+   "‘begin’ was not declared"
+  ],
+  "title": "범위 for를 지원하지 않는 타입",
+  "cause": "타입에 begin/end가 없습니다.",
+  "fix": "begin()과 end()를 제공하거나 인덱스 반복을 사용하세요.",
+  "bad": "struct R{ int a; };\nvoid f(R r){ for(int x : r){} }\n",
+  "good": "struct R{ int a[2]; int* begin(){return a;} int* end(){return a+2;} };\nvoid f(R r){ for(int x : r){} }\n",
+  "keywords": [
+   "range for",
+   "begin",
+   "end",
+   "반복자"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/range-for"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "포인터나 배열 매개변수를 순회하는지 확인합니다.",
+   "멤버 함수 begin/end의 이름과 반환형을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘begin’ was not declared",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-constexpr-nonconstant",
+  "language": "cpp",
+  "category": "compile",
+  "name": "not usable in a constant expression",
+  "messages": [
+   "is not a constant expression"
+  ],
+  "title": "상수식에 런타임 값 사용",
+  "cause": "constexpr 문맥에서 실행 시점 변수를 읽었습니다.",
+  "fix": "값을 constexpr로 선언하거나 런타임 코드로 바꾸세요.",
+  "bad": "int f(int n){ constexpr int m=n; return m; }\n",
+  "good": "int f(){ constexpr int n=1; constexpr int m=n; return m; }\n",
+  "keywords": [
+   "constexpr",
+   "상수식",
+   "constant expression",
+   "템플릿 인수"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/constant_expression"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "배열 크기나 템플릿 인수에 변수를 쓰는지 확인합니다.",
+   "함수 매개변수는 constexpr이 아님을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is not a constant expression",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-consteval-runtime",
+  "language": "cpp",
+  "category": "compile",
+  "name": "consteval call not constant",
+  "messages": [
+   "call to consteval function"
+  ],
+  "title": "consteval 함수에 런타임 인수",
+  "cause": "consteval 함수는 컴파일 시간에만 호출할 수 있습니다.",
+  "fix": "상수를 전달하거나 constexpr로 바꾸세요.",
+  "bad": "consteval int sq(int x){return x*x;}\nint f(int n){ return sq(n); }\n",
+  "good": "constexpr int sq(int x){return x*x;}\nint f(int n){ return sq(n); }\n",
+  "keywords": [
+   "consteval",
+   "즉시 함수",
+   "C++20",
+   "런타임 인수"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/consteval"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "호출 인수가 상수식인지 확인합니다.",
+   "런타임 호출이 필요한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "call to consteval function",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-constinit",
+  "language": "cpp",
+  "category": "compile",
+  "name": "constinit not constant initialized",
+  "messages": [
+   "‘constinit’ variable"
+  ],
+  "title": "constinit 변수의 동적 초기화",
+  "cause": "constinit은 정적 초기화가 가능해야 합니다.",
+  "fix": "상수식으로 초기화하세요.",
+  "bad": "int g(); constinit int x=g();\n",
+  "good": "constexpr int g(){return 1;} constinit int x=g();\n",
+  "keywords": [
+   "constinit",
+   "정적 초기화",
+   "C++20",
+   "전역"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/constinit"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "초기화 함수가 constexpr인지 확인합니다.",
+   "초기화 순서 문제를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘constinit’ variable",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-concept-template",
+  "language": "cpp",
+  "category": "compile",
+  "name": "template constraint failure",
+  "messages": [
+   "template constraint failure for"
+  ],
+  "title": "제약을 위반한 클래스 템플릿 인수",
+  "cause": "requires 절을 만족하지 않는 타입을 넣었습니다.",
+  "fix": "제약을 만족하는 타입을 사용하세요.",
+  "bad": "#include <concepts>\ntemplate<std::integral T> struct A{};\nA<double> a;\n",
+  "good": "#include <concepts>\ntemplate<std::integral T> struct A{};\nA<int> a;\n",
+  "keywords": [
+   "concepts",
+   "requires",
+   "제약",
+   "C++20"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/constraints"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "note의 만족하지 않은 concept를 확인합니다.",
+   "참조나 cv가 붙은 타입인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "template constraint failure for",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-coroutine-traits",
+  "language": "cpp",
+  "category": "compile",
+  "name": "coroutine traits",
+  "messages": [
+   "unable to find the promise type for this coroutine"
+  ],
+  "title": "promise_type 없는 코루틴",
+  "cause": "co_return 하는 함수의 반환 타입에 promise_type이 없습니다.",
+  "fix": "반환 타입에 promise_type을 정의하세요.",
+  "bad": "#include <coroutine>\nint f(){ co_return 1; }\n",
+  "good": "#include <coroutine>\nstruct T{ struct promise_type{ T get_return_object(){return {};} std::suspend_never initial_suspend(){return {};} std::suspend_never final_suspend() noexcept {return {};} void return_value(int){} void unhandled_exception(){} }; };\nT f(){ co_return 1; }\n",
+  "keywords": [
+   "코루틴",
+   "coroutine",
+   "promise_type",
+   "co_return"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/coroutines"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "반환 타입의 promise_type 중첩 선언을 확인합니다.",
+   "<coroutine>을 include했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "unable to find the promise type for this coroutine",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-coroutine-no-include",
+  "language": "cpp",
+  "category": "compile",
+  "name": "coroutine header missing",
+  "messages": [
+   "coroutines require a traits template"
+  ],
+  "title": "<coroutine> 헤더 누락",
+  "cause": "코루틴 키워드를 쓰려면 <coroutine>이 필요합니다.",
+  "fix": "#include <coroutine>을 추가하세요.",
+  "bad": "int f(){ co_await 1; }\n",
+  "good": "#include <coroutine>\nvoid f(){ (void)std::suspend_never{}; }\n",
+  "keywords": [
+   "co_await",
+   "coroutine 헤더",
+   "C++20",
+   "include"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/header/coroutine"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-std=c++20 여부를 확인합니다.",
+   "헤더 include 순서를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "coroutines require a traits template",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-if-constexpr-old",
+  "language": "cpp",
+  "category": "standard",
+  "name": "if constexpr before C++17",
+  "messages": [
+   "‘if constexpr’ only available"
+  ],
+  "title": "C++17 이전의 if constexpr",
+  "cause": "if constexpr는 C++17부터입니다.",
+  "fix": "-std=c++17 이상을 사용하세요.",
+  "bad": "template<class T> void f(){ if constexpr(true){} }\n",
+  "good": "template<class T> void f(){ if(true){} }\n",
+  "keywords": [
+   "if constexpr",
+   "C++17",
+   "표준 버전",
+   "-std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/if"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "빌드 설정의 표준 버전을 확인합니다.",
+   "태그 디스패치로 대체 가능한지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘if constexpr’ only available",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-concept-old",
+  "language": "cpp",
+  "category": "standard",
+  "name": "concept before C++20",
+  "messages": [
+   "‘concept’ does not name a type"
+  ],
+  "title": "C++20 이전의 concept",
+  "cause": "concept 키워드는 C++20부터입니다.",
+  "fix": "-std=c++20을 사용하세요.",
+  "bad": "template<class T> concept C = true;\n",
+  "good": "template<class T> constexpr bool C = true;\n",
+  "keywords": [
+   "concept",
+   "C++20",
+   "표준 버전",
+   "-std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/constraints"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "컴파일 명령의 -std를 확인합니다.",
+   "이전 표준이면 enable_if를 검토합니다."
+  ],
+  "verification": {
+   "pattern": "‘concept’ does not name a type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-nullptr-cpp98",
+  "language": "cpp",
+  "category": "standard",
+  "name": "nullptr before C++11",
+  "messages": [
+   "‘nullptr’ was not declared"
+  ],
+  "title": "C++98의 nullptr",
+  "cause": "nullptr는 C++11부터입니다.",
+  "fix": "-std=c++11 이상을 사용하세요.",
+  "bad": "int* p = nullptr;\n",
+  "good": "int* p = 0;\n",
+  "keywords": [
+   "nullptr",
+   "C++11",
+   "C++98",
+   "std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/nullptr"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-std=c++98 설정이 남았는지 확인합니다.",
+   "컴파일러 기본 표준을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘nullptr’ was not declared",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-to-string-cpp98",
+  "language": "cpp",
+  "category": "standard",
+  "name": "std::to_string before C++11",
+  "messages": [
+   "‘to_string’ is not a member of ‘std’"
+  ],
+  "title": "std::to_string 미선언",
+  "cause": "C++11 이전 모드이거나 <string>이 없습니다.",
+  "fix": "<string>을 include하고 C++11 이상으로 컴파일하세요.",
+  "bad": "#include <string>\nstd::string s = std::to_string(1);\n",
+  "good": "#include <string>\n#include <sstream>\nstd::string f(){ std::ostringstream o; o<<1; return o.str(); }\n",
+  "keywords": [
+   "to_string",
+   "C++11",
+   "문자열 변환",
+   "std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/string/basic_string/to_string"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "<string> include를 확인합니다.",
+   "-std 값을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘to_string’ is not a member of ‘std’",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-make-unique-cpp11",
+  "language": "cpp",
+  "category": "standard",
+  "name": "std::make_unique before C++14",
+  "messages": [
+   "‘make_unique’ is not a member of ‘std’"
+  ],
+  "title": "C++11의 make_unique",
+  "cause": "make_unique는 C++14에 추가되었습니다.",
+  "fix": "-std=c++14 이상을 사용하세요.",
+  "bad": "#include <memory>\nauto f()->std::unique_ptr<int>{ return std::make_unique<int>(1); }\n",
+  "good": "#include <memory>\nauto f()->std::unique_ptr<int>{ return std::unique_ptr<int>(new int(1)); }\n",
+  "keywords": [
+   "make_unique",
+   "C++14",
+   "스마트 포인터",
+   "std"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "<memory> include를 확인합니다.",
+   "표준 버전을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘make_unique’ is not a member of ‘std’",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-optional-cpp14",
+  "language": "cpp",
+  "category": "standard",
+  "name": "std::optional before C++17",
+  "messages": [
+   "is only available from C++17 onwards"
+  ],
+  "title": "C++17 이전의 표준 타입",
+  "cause": "optional, string_view 같은 C++17 타입을 이전 모드에서 썼습니다.",
+  "fix": "-std=c++17 이상을 사용하세요.",
+  "bad": "#include <optional>\nstd::optional<int> x;\n",
+  "good": "#include <utility>\nstd::pair<bool,int> x;\n",
+  "keywords": [
+   "optional",
+   "C++17",
+   "available from",
+   "표준 버전"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/utility/optional"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "note의 헤더와 필요 표준을 확인합니다.",
+   "빌드 시스템의 CXX_STANDARD를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is only available from C++17 onwards",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-expected-cpp23",
+  "language": "cpp",
+  "category": "standard",
+  "name": "std::expected before C++23",
+  "messages": [
+   "‘expected’ in namespace ‘std’ does not name a template type"
+  ],
+  "title": "C++23 이전의 std::expected",
+  "cause": "expected는 C++23 라이브러리입니다.",
+  "fix": "-std=c++23을 사용하세요.",
+  "bad": "#include <expected>\nstd::expected<int,int> x;\n",
+  "good": "#include <utility>\nstd::pair<int,int> x;\n",
+  "keywords": [
+   "expected",
+   "C++23",
+   "std",
+   "표준 버전"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/utility/expected"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-std=c++23(c++2b) 설정을 확인합니다.",
+   "libstdc++ 버전을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "‘expected’ in namespace ‘std’ does not name a template type",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-nodiscard",
+  "language": "cpp",
+  "category": "compile",
+  "name": "attribute nodiscard warning",
+  "messages": [
+   "declared with attribute ‘nodiscard’"
+  ],
+  "title": "nodiscard 반환값 무시",
+  "cause": "[[nodiscard]] 함수의 결과를 버렸습니다.",
+  "fix": "반환값을 검사하거나 (void)로 의도를 표시하세요.",
+  "bad": "[[nodiscard]] int f();\nvoid g(){ f(); }\n",
+  "good": "[[nodiscard]] int f();\nvoid g(){ (void)f(); }\n",
+  "keywords": [
+   "nodiscard",
+   "반환값 무시",
+   "Wunused-result",
+   "C++17"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/attributes/nodiscard"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "반환값이 오류 코드인지 확인합니다.",
+   "empty()를 clear()로 착각했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "declared with attribute ‘nodiscard’",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-deprecated",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wdeprecated-declarations",
+  "messages": [
+   "is deprecated"
+  ],
+  "title": "폐기 예정 선언 사용",
+  "cause": "[[deprecated]]로 표시된 선언을 사용했습니다.",
+  "fix": "안내된 대체 API를 사용하세요.",
+  "bad": "[[deprecated]] void old();\nvoid g(){ old(); }\n",
+  "good": "void now();\nvoid g(){ now(); }\n",
+  "keywords": [
+   "deprecated",
+   "폐기",
+   "Wdeprecated",
+   "마이그레이션"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "선언의 deprecated 메시지를 확인합니다.",
+   "표준 라이브러리면 제거 예정 버전을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is deprecated",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-pessimizing-move",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wpessimizing-move",
+  "messages": [
+   "moving a local object in a return statement prevents copy elision"
+  ],
+  "title": "불필요한 return std::move",
+  "cause": "지역 객체에 std::move를 쓰면 복사 생략이 막힙니다.",
+  "fix": "return x; 로 쓰세요.",
+  "bad": "#include <string>\n#include <utility>\nstd::string f(){ std::string s; return std::move(s); }\n",
+  "good": "#include <string>\nstd::string f(){ std::string s; return s; }\n",
+  "keywords": [
+   "std::move",
+   "copy elision",
+   "RVO",
+   "성능"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "반환 대상이 지역 객체인지 확인합니다.",
+   "매개변수나 멤버 반환은 별도 규칙임을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "moving a local object in a return statement prevents copy elision",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-class-memaccess",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wclass-memaccess",
+  "messages": [
+   "with no trivial copy-assignment"
+  ],
+  "title": "비트리비얼 객체에 memset",
+  "cause": "생성자를 가진 객체를 memset/memcpy로 덮어썼습니다.",
+  "fix": "값 초기화나 대입을 사용하세요.",
+  "bad": "#include <cstring>\n#include <string>\nstruct A{ std::string s; };\nvoid f(A* a){ std::memset(a,0,sizeof *a); }\n",
+  "good": "#include <string>\nstruct A{ std::string s; };\nvoid f(A* a){ *a = A{}; }\n",
+  "keywords": [
+   "memset",
+   "class memaccess",
+   "객체 초기화",
+   "trivial"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "대상 타입에 문자열이나 가상 함수가 있는지 확인합니다.",
+   "a = {} 로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "with no trivial copy-assignment",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-mismatched-new-delete",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wmismatched-new-delete",
+  "messages": [
+   "called on pointer returned from a mismatched allocation function"
+  ],
+  "title": "new/delete 형태 불일치 경고",
+  "cause": "new[]로 만든 것을 delete로 해제하는 등 짝이 맞지 않습니다.",
+  "fix": "new[]에는 delete[]를 쓰거나 vector를 사용하세요.",
+  "bad": "void f(){ int* p=new int[2]; delete p; }\n",
+  "good": "void f(){ int* p=new int[2]; delete[] p; }\n",
+  "keywords": [
+   "delete[]",
+   "new[]",
+   "mismatch",
+   "메모리"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "할당과 해제 표현식을 짝지어 확인합니다.",
+   "std::vector나 unique_ptr<T[]>를 검토합니다."
+  ],
+  "verification": {
+   "pattern": "called on pointer returned from a mismatched allocation function",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-dangling-reference",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Wreturn-local-addr reference",
+  "messages": [
+   "reference to local variable"
+  ],
+  "title": "지역 변수 참조 반환",
+  "cause": "함수 종료 후 사라지는 객체의 참조를 반환합니다.",
+  "fix": "값으로 반환하세요.",
+  "bad": "const int& f(){ int x=1; return x; }\n",
+  "good": "int f(){ int x=1; return x; }\n",
+  "keywords": [
+   "댕글링 참조",
+   "dangling reference",
+   "반환",
+   "수명"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/reference"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "반환 타입의 &를 확인합니다.",
+   "임시 객체를 참조로 반환하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "reference to local variable",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-init-list-lifetime",
+  "language": "cpp",
+  "category": "compile",
+  "name": "-Winit-list-lifetime",
+  "messages": [
+   "does not extend the lifetime of the underlying array"
+  ],
+  "title": "initializer_list 수명 문제",
+  "cause": "initializer_list에 대입해도 임시 배열 수명이 늘지 않습니다.",
+  "fix": "std::vector나 std::array에 저장하세요.",
+  "bad": "#include <initializer_list>\nvoid f(){ std::initializer_list<int> l; l = {1,2}; }\n",
+  "good": "#include <vector>\nvoid f(){ std::vector<int> l; l = {1,2}; }\n",
+  "keywords": [
+   "initializer_list",
+   "수명",
+   "lifetime",
+   "임시 배열"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+  ],
+  "severity": "warning",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "initializer_list를 멤버나 변수에 보관하는지 확인합니다.",
+   "소유 컨테이너로 바꿉니다."
+  ],
+  "verification": {
+   "pattern": "does not extend the lifetime of the underlying array",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-undefined-vtable",
+  "language": "cpp",
+  "category": "link",
+  "name": "undefined reference to vtable",
+  "messages": [
+   "undefined reference to `vtable for"
+  ],
+  "title": "vtable 링크 오류",
+  "cause": "첫 비인라인 가상 함수의 정의가 링크되지 않았습니다.",
+  "fix": "선언한 가상 함수를 모두 정의하세요.",
+  "bad": "struct A{ virtual void f(); };\nint main(){ A a; }\n",
+  "good": "struct A{ virtual void f(){} };\nint main(){ A a; }\n",
+  "keywords": [
+   "vtable",
+   "가상 함수",
+   "링커",
+   "undefined reference"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/gcc/Vague-Linkage.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "선언만 한 virtual 함수를 확인합니다.",
+   "해당 .cpp가 빌드에 포함됐는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "undefined reference to `vtable for",
+   "mode": "g++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-pure-virtual",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "pure virtual method called",
+  "messages": [
+   "pure virtual method called"
+  ],
+  "title": "순수 가상 함수 호출",
+  "cause": "생성자나 소멸자에서 간접 호출했거나 파괴된 객체의 가상 함수를 불렀습니다.",
+  "fix": "생성·소멸 중 가상 호출을 피하고 수명을 확인하세요.",
+  "bad": "struct B{ B(){ g(); } void g(){ f(); } virtual void f()=0; };\nstruct D:B{ void f() override {} };\nint main(){ D d; }\n",
+  "good": "struct B{ virtual void f()=0; };\nstruct D:B{ void f() override {} };\nint main(){ D d; d.f(); }\n",
+  "keywords": [
+   "순수 가상 함수",
+   "pure virtual",
+   "생성자",
+   "abort"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/language/abstract_class"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "생성자·소멸자 호출 경로를 확인합니다.",
+   "삭제된 객체를 쓰는지 ASan으로 확인합니다."
+  ],
+  "verification": {
+   "pattern": "pure virtual method called",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-terminate-active",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "terminate called without an active exception",
+  "messages": [
+   "terminate called without an active exception"
+  ],
+  "title": "예외 없이 std::terminate",
+  "cause": "joinable 상태의 std::thread가 소멸되는 경우가 대표적입니다.",
+  "fix": "join 또는 detach하거나 std::jthread를 사용하세요.",
+  "bad": "#include <thread>\nint main(){ std::thread t([]{}); }\n",
+  "good": "#include <thread>\nint main(){ std::thread t([]{}); t.join(); }\n",
+  "keywords": [
+   "thread join",
+   "terminate",
+   "jthread",
+   "abort"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/thread/thread/~thread"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "모든 종료 경로에서 join하는지 확인합니다.",
+   "이동된 thread 객체의 상태를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "terminate called without an active exception",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-invalid-argument",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::invalid_argument",
+  "messages": [
+   "std::invalid_argument"
+  ],
+  "title": "숫자 변환 인수 오류",
+  "cause": "stoi 등에 숫자가 아닌 문자열을 전달했습니다.",
+  "fix": "입력을 검증하고 예외를 처리하거나 from_chars를 사용하세요.",
+  "bad": "#include <string>\nint main(){ return std::stoi(\"abc\"); }\n",
+  "good": "#include <string>\nint main(){ return std::stoi(\"0\"); }\n",
+  "keywords": [
+   "stoi",
+   "invalid_argument",
+   "문자열 변환",
+   "예외"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/string/basic_string/stol"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "입력 문자열을 로그로 확인합니다.",
+   "빈 문자열 처리를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::invalid_argument",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-stoi-range",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "stoi out of range",
+  "messages": [
+   "what():  stoi"
+  ],
+  "title": "stoi 범위 초과",
+  "cause": "변환 결과가 int 범위를 넘었습니다.",
+  "fix": "stoll을 쓰거나 범위를 검사하세요.",
+  "bad": "#include <string>\nint main(){ return std::stoi(\"99999999999\"); }\n",
+  "good": "#include <string>\nint main(){ return std::stoi(\"0\"); }\n",
+  "keywords": [
+   "stoi",
+   "out_of_range",
+   "overflow",
+   "변환"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/string/basic_string/stol"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "값의 최대 범위를 확인합니다.",
+   "from_chars의 ec를 검사하는 방식도 고려합니다."
+  ],
+  "verification": {
+   "pattern": "what():  stoi",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-logic-error-string",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "basic_string from nullptr",
+  "messages": [
+   "basic_string: construction from null is not valid"
+  ],
+  "title": "널 포인터로 string 생성",
+  "cause": "std::string을 nullptr char*로 만들었습니다.",
+  "fix": "널인지 검사한 뒤 생성하세요.",
+  "bad": "#include <string>\nint main(){ const char* volatile p=nullptr; std::string s(p); }\n",
+  "good": "#include <string>\nint main(){ const char* volatile p=\"a\"; std::string s(p); }\n",
+  "keywords": [
+   "string nullptr",
+   "logic_error",
+   "getenv",
+   "생성"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/string/basic_string/basic_string"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "getenv 같은 반환값이 널인지 확인합니다.",
+   "p ? p : \"\" 를 검토합니다."
+  ],
+  "verification": {
+   "pattern": "basic_string: construction from null is not valid",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bad-weak-ptr",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::bad_weak_ptr",
+  "messages": [
+   "std::bad_weak_ptr"
+  ],
+  "title": "만료된 weak_ptr로 shared_ptr 생성",
+  "cause": "소유자가 없는 상태에서 shared_ptr 생성자나 shared_from_this를 썼습니다.",
+  "fix": "lock() 결과를 검사하고 객체를 shared_ptr로 소유하세요.",
+  "bad": "#include <memory>\nint main(){ std::weak_ptr<int> w; std::shared_ptr<int> s(w); }\n",
+  "good": "#include <memory>\nint main(){ std::weak_ptr<int> w; auto s=w.lock(); }\n",
+  "keywords": [
+   "weak_ptr",
+   "bad_weak_ptr",
+   "shared_from_this",
+   "예외"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/memory/bad_weak_ptr"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "객체가 shared_ptr로 관리되는지 확인합니다.",
+   "생성자에서 shared_from_this를 호출하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::bad_weak_ptr",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bad-function-call",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::bad_function_call",
+  "messages": [
+   "std::bad_function_call"
+  ],
+  "title": "빈 std::function 호출",
+  "cause": "대상이 없는 std::function을 호출했습니다.",
+  "fix": "호출 전 bool 검사를 하세요.",
+  "bad": "#include <functional>\nint main(){ std::function<void()> f; f(); }\n",
+  "good": "#include <functional>\nint main(){ std::function<void()> f=[]{}; f(); }\n",
+  "keywords": [
+   "std::function",
+   "bad_function_call",
+   "콜백",
+   "빈 함수"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/utility/functional/bad_function_call"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "콜백 등록 순서를 확인합니다.",
+   "if(f) 검사를 추가합니다."
+  ],
+  "verification": {
+   "pattern": "std::bad_function_call",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bad-any-cast",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::bad_any_cast",
+  "messages": [
+   "std::bad_any_cast"
+  ],
+  "title": "any_cast 타입 불일치",
+  "cause": "std::any에 담긴 타입과 다른 타입으로 꺼냈습니다.",
+  "fix": "저장 타입과 같게 꺼내거나 포인터 형태 any_cast를 사용하세요.",
+  "bad": "#include <any>\nint main(){ std::any a=1; std::any_cast<double>(a); }\n",
+  "good": "#include <any>\nint main(){ std::any a=1; std::any_cast<int>(a); }\n",
+  "keywords": [
+   "any",
+   "bad_any_cast",
+   "타입",
+   "C++17"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/utility/any/any_cast"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "type().name()으로 저장 타입을 확인합니다.",
+   "const char*와 std::string 차이를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::bad_any_cast",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-bad-cast",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::bad_cast",
+  "messages": [
+   "std::bad_cast"
+  ],
+  "title": "dynamic_cast 참조 변환 실패",
+  "cause": "참조 dynamic_cast 대상의 실제 타입이 다릅니다.",
+  "fix": "포인터 캐스트로 바꿔 nullptr을 검사하세요.",
+  "bad": "#include <typeinfo>\nstruct B{virtual ~B()=default;}; struct D:B{};\nint main(){ B b; dynamic_cast<D&>(b); }\n",
+  "good": "struct B{virtual ~B()=default;}; struct D:B{};\nint main(){ B b; auto p=dynamic_cast<D*>(&b); return p!=nullptr; }\n",
+  "keywords": [
+   "dynamic_cast",
+   "bad_cast",
+   "RTTI",
+   "다운캐스트"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/types/bad_cast"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "객체의 실제 생성 타입을 확인합니다.",
+   "가상 함수로 대체할 수 있는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::bad_cast",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-system-error-thread",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::system_error",
+  "messages": [
+   "std::system_error"
+  ],
+  "title": "시스템 호출 실패 예외",
+  "cause": "join할 수 없는 thread를 join하는 등 OS 연산이 실패했습니다.",
+  "fix": "joinable()을 확인하고 code()로 원인을 처리하세요.",
+  "bad": "#include <thread>\nint main(){ std::thread t; t.join(); }\n",
+  "good": "#include <thread>\nint main(){ std::thread t; if(t.joinable()) t.join(); }\n",
+  "keywords": [
+   "system_error",
+   "thread",
+   "join",
+   "error_code"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/error/system_error"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "e.code()와 what()을 출력합니다.",
+   "join을 두 번 호출하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::system_error",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-future-error",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::future_error",
+  "messages": [
+   "std::future_error"
+  ],
+  "title": "future/promise 사용 오류",
+  "cause": "get_future를 두 번 호출하거나 promise가 값 없이 파괴되었습니다.",
+  "fix": "future는 한 번만 얻고 get도 한 번만 호출하세요.",
+  "bad": "#include <future>\nint main(){ std::promise<int> p; auto a=p.get_future(); auto b=p.get_future(); }\n",
+  "good": "#include <future>\nint main(){ std::promise<int> p; auto a=p.get_future(); }\n",
+  "keywords": [
+   "future_error",
+   "promise",
+   "future",
+   "비동기"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/thread/future_error"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "valid() 상태를 확인합니다.",
+   "promise가 모든 경로에서 값을 설정하는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "std::future_error",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-overflow-error",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::overflow_error",
+  "messages": [
+   "std::overflow_error"
+  ],
+  "title": "bitset 변환 오버플로",
+  "cause": "bitset::to_ulong에서 값이 unsigned long을 넘었습니다.",
+  "fix": "to_ullong을 쓰거나 상위 비트를 검사하세요.",
+  "bad": "#include <bitset>\nint main(){ std::bitset<80> b; b.set(70); b.to_ulong(); }\n",
+  "good": "#include <bitset>\nint main(){ std::bitset<80> b; b.set(1); b.to_ulong(); }\n",
+  "keywords": [
+   "bitset",
+   "overflow_error",
+   "to_ulong",
+   "예외"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/utility/bitset/to_ulong"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "bitset 크기와 대상 타입 폭을 비교합니다.",
+   "64비트 초과면 문자열로 처리합니다."
+  ],
+  "verification": {
+   "pattern": "std::overflow_error",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-filesystem-error",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::filesystem::filesystem_error",
+  "messages": [
+   "filesystem error:"
+  ],
+  "title": "파일시스템 작업 실패",
+  "cause": "존재하지 않는 경로 등으로 filesystem 함수가 예외를 던졌습니다.",
+  "fix": "exists 검사나 error_code 오버로드를 사용하세요.",
+  "bad": "#include <filesystem>\nint main(){ std::filesystem::file_size(\"no_such\"); }\n",
+  "good": "#include <filesystem>\nint main(){ std::error_code e; std::filesystem::file_size(\"no_such\",e); }\n",
+  "keywords": [
+   "filesystem_error",
+   "경로",
+   "C++17",
+   "파일"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/filesystem/filesystem_error"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "what()의 경로를 확인합니다.",
+   "실행 시 작업 디렉터리를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "filesystem error:",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-regex-error",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::regex_error",
+  "messages": [
+   "std::regex_error"
+  ],
+  "title": "잘못된 정규식",
+  "cause": "std::regex 패턴 문법이 잘못됐습니다.",
+  "fix": "괄호와 이스케이프를 고치고 raw 문자열을 사용하세요.",
+  "bad": "#include <regex>\nint main(){ std::regex r(\"(\"); }\n",
+  "good": "#include <regex>\nint main(){ std::regex r(\"\\\\(\"); }\n",
+  "keywords": [
+   "regex_error",
+   "정규식",
+   "패턴",
+   "예외"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/regex/regex_error"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "패턴 문자열을 그대로 출력해 확인합니다.",
+   "R\"(...)\" 리터럴을 사용합니다."
+  ],
+  "verification": {
+   "pattern": "std::regex_error",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-custom-runtime-error",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "std::runtime_error",
+  "messages": [
+   "terminate called after throwing an instance of"
+  ],
+  "title": "처리되지 않은 예외",
+  "cause": "던진 예외를 잡는 catch가 없어 프로그램이 종료됩니다.",
+  "fix": "적절한 위치에서 const 참조로 catch하세요.",
+  "bad": "#include <stdexcept>\nint main(){ throw std::runtime_error(\"x\"); }\n",
+  "good": "#include <stdexcept>\nint main(){ try{ throw std::runtime_error(\"x\"); }catch(const std::exception&){} }\n",
+  "keywords": [
+   "uncaught exception",
+   "terminate",
+   "catch",
+   "예외"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://en.cppreference.com/w/cpp/error/terminate"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "출력의 타입 이름과 what()을 확인합니다.",
+   "gdb에서 catch throw로 발생 지점을 찾습니다."
+  ],
+  "verification": {
+   "pattern": "terminate called after throwing an instance of",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-alloc-dealloc-mismatch",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "alloc-dealloc-mismatch",
+  "messages": [
+   "alloc-dealloc-mismatch"
+  ],
+  "title": "할당/해제 방식 불일치(실행)",
+  "cause": "new[]를 delete로, malloc을 delete로 해제했습니다.",
+  "fix": "할당 방식에 맞는 해제를 사용하세요.",
+  "bad": "int main(){ int* volatile p=new int[2]; delete p; }\n",
+  "good": "int main(){ int* volatile p=new int[2]; delete[] p; }\n",
+  "keywords": [
+   "new delete 불일치",
+   "ASan",
+   "malloc",
+   "free"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://en.cppreference.com/w/cpp/language/delete"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "allocated by 스택의 함수 이름을 확인합니다.",
+   "unique_ptr<T> 와 T[] 특수화를 혼동했는지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "alloc-dealloc-mismatch",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-glibcxx-assert",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "libstdc++ assertion",
+  "messages": [
+   "Assertion '__n < this->size()' failed"
+  ],
+  "title": "표준 라이브러리 경계 검사 실패",
+  "cause": "_GLIBCXX_ASSERTIONS 빌드에서 컨테이너 범위를 벗어났습니다.",
+  "fix": "인덱스를 size() 미만으로 제한하세요.",
+  "bad": "#include <vector>\nint main(){ std::vector<int> v(1); volatile int i=3; return v[i]; }\n",
+  "good": "#include <vector>\nint main(){ std::vector<int> v(4); volatile int i=3; return v[i]; }\n",
+  "keywords": [
+   "_GLIBCXX_ASSERTIONS",
+   "vector",
+   "assertion",
+   "범위"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug_mode.html"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "Aborted 앞의 함수 시그니처로 컨테이너를 확인합니다.",
+   "gdb 백트레이스로 호출 줄을 찾습니다."
+  ],
+  "verification": {
+   "pattern": "Assertion '__n < this->size()' failed",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-ub-downcast",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "vptr downcast",
+  "messages": [
+   "downcast of address"
+  ],
+  "title": "잘못된 static_cast 다운캐스트",
+  "cause": "실제 타입이 아닌 파생 타입으로 static_cast 후 사용했습니다.",
+  "fix": "dynamic_cast로 검사하세요.",
+  "bad": "struct B{virtual ~B()=default;}; struct D:B{int x=0;};\nint main(){ B b; D* volatile d=static_cast<D*>(&b); (void)d->x; }\n",
+  "good": "struct B{virtual ~B()=default;}; struct D:B{int x=0;};\nint main(){ D o; B& b=o; D* volatile d=static_cast<D*>(&b); (void)d->x; }\n",
+  "keywords": [
+   "downcast",
+   "static_cast",
+   "UBSan",
+   "vptr"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://en.cppreference.com/w/cpp/language/static_cast"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "객체의 실제 타입을 확인합니다.",
+   "-fsanitize=vptr로 재현합니다."
+  ],
+  "verification": {
+   "pattern": "downcast of address",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-ub-missing-return",
+  "language": "cpp",
+  "category": "runtime",
+  "name": "missing return",
+  "messages": [
+   "without returning a value"
+  ],
+  "title": "값 없이 끝난 함수(실행)",
+  "cause": "C++에서 값 반환 함수가 return 없이 끝나면 정의되지 않은 동작입니다.",
+  "fix": "모든 경로에서 반환하세요.",
+  "bad": "int f(volatile int a){ if(a) return 1; }\nint main(){ f(0); }\n",
+  "good": "int f(volatile int a){ if(a) return 1; return 0; }\nint main(){ f(0); }\n",
+  "keywords": [
+   "return 누락",
+   "UBSan",
+   "undefined behavior",
+   "반환"
+  ],
+  "environment": "GCC 13.3.0",
+  "sources": [
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "https://en.cppreference.com/w/cpp/language/return"
+  ],
+  "severity": "error",
+  "versions": [
+   "GCC 13.3.0"
+  ],
+  "checks": [
+   "-Wreturn-type 경고를 확인합니다.",
+   "switch의 default 경로를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "without returning a value",
+   "mode": "g++-run",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-clang-no-member",
+  "language": "cpp",
+  "category": "compile",
+  "name": "clang: no member named",
+  "messages": [
+   "no member named"
+  ],
+  "title": "Clang: 없는 멤버",
+  "cause": "타입에 해당 이름의 멤버가 없습니다.",
+  "fix": "멤버 이름을 확인하세요.",
+  "bad": "struct A{ int size; };\nint f(A a){ return a.length; }\n",
+  "good": "struct A{ int size; };\nint f(A a){ return a.size; }\n",
+  "keywords": [
+   "clang",
+   "멤버",
+   "no member",
+   "오타"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/class"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "타입의 실제 정의를 확인합니다.",
+   "제안된 did you mean을 확인합니다."
+  ],
+  "verification": {
+   "pattern": "no member named",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-clang-deleted",
+  "language": "cpp",
+  "category": "compile",
+  "name": "clang: deleted function",
+  "messages": [
+   "call to deleted"
+  ],
+  "title": "Clang: 삭제된 함수 호출",
+  "cause": "= delete된 함수나 생성자를 호출했습니다.",
+  "fix": "허용되는 오버로드나 이동을 사용하세요.",
+  "bad": "struct A{ A()=default; A(const A&)=delete; };\nvoid f(A a){ A b=a; }",
+  "good": "struct A{ A()=default; A(const A&)=default; };\nvoid f(A a){ A b=a; }\n",
+  "keywords": [
+   "clang",
+   "delete",
+   "삭제된 함수",
+   "복사 금지"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/function"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "삭제 선언 위치 note를 확인합니다.",
+   "unique_ptr 등 이동 전용 타입인지 확인합니다."
+  ],
+  "verification": {
+   "pattern": "call to deleted",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-clang-abstract",
+  "language": "cpp",
+  "category": "compile",
+  "name": "clang: abstract class",
+  "messages": [
+   "is an abstract class"
+  ],
+  "title": "Clang: 추상 클래스 생성",
+  "cause": "순수 가상 함수가 남은 클래스를 생성했습니다.",
+  "fix": "모든 순수 가상 함수를 구현하세요.",
+  "bad": "struct B{ virtual void f()=0; };\nB b;\n",
+  "good": "struct B{ virtual void f()=0; };\nstruct D:B{ void f() override {} };\nD d;\n",
+  "keywords": [
+   "clang",
+   "추상 클래스",
+   "순수 가상",
+   "abstract"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/abstract_class"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "note의 미구현 함수 목록을 확인합니다.",
+   "시그니처 불일치를 override로 확인합니다."
+  ],
+  "verification": {
+   "pattern": "is an abstract class",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ },
+ {
+  "id": "cpp-clang-viable",
+  "language": "cpp",
+  "category": "compile",
+  "name": "clang: no matching constructor",
+  "messages": [
+   "no matching constructor for initialization"
+  ],
+  "title": "Clang: 맞는 생성자 없음",
+  "cause": "전달한 인수에 맞는 생성자가 없습니다.",
+  "fix": "생성자 매개변수에 맞춰 전달하세요.",
+  "bad": "struct A{ A(int,int){} };\nA a(1);\n",
+  "good": "struct A{ A(int,int){} };\nA a(1,2);\n",
+  "keywords": [
+   "clang",
+   "생성자",
+   "no matching",
+   "초기화"
+  ],
+  "environment": "Clang 18.1.3",
+  "sources": [
+   "https://clang.llvm.org/docs/DiagnosticsReference.html",
+   "https://en.cppreference.com/w/cpp/language/constructor"
+  ],
+  "severity": "error",
+  "versions": [
+   "Clang 18.1.3"
+  ],
+  "checks": [
+   "candidate constructor note를 읽습니다.",
+   "() 와 {} 초기화 차이를 확인합니다."
+  ],
+  "verification": {
+   "pattern": "no matching constructor for initialization",
+   "mode": "clang++",
+   "status": "example-verified"
+  }
+ }
+]

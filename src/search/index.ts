@@ -6,7 +6,7 @@ import {
 } from '../environment'
 import { escapePattern, findNuType, normalize } from './nu'
 
-export const ENGINE_VERSION = '1.2.0'
+export const ENGINE_VERSION = '1.3.0'
 export const MAX_QUERY_LENGTH = 50_000
 export type MatchKind = 'exact' | 'context' | 'typo'
 export interface SearchMatch {
@@ -15,6 +15,23 @@ export interface SearchMatch {
   evidence: string[]
   compatibility?: Compatibility
   policy?: DiagnosticPolicy
+}
+export interface LogDiagnostic {
+  severity: Severity
+  code?: string
+  /** File base name with line and column. Directory paths are never returned. */
+  location?: string
+  message: string
+  occurrences: number
+  entryIds: string[]
+}
+export interface LogAnalysis {
+  items: LogDiagnostic[]
+  counts: Record<Severity, number>
+  unmatched: number
+  /** Index of the diagnostic to fix first. */
+  primary: number
+  truncated: boolean
 }
 export interface SearchResponse {
   status: 'empty' | 'invalid' | 'no-results' | 'uncertain' | 'matched'
@@ -97,18 +114,65 @@ const compilerDiagnostic = /^(.+?):\d+(?::\d+|\.\d+(?:-\d+\.\d+)?)?:\s*((?:fatal
 const linkerDiagnostic = /^(?:[\w/.-]*ld(?:\.exe)?:.*(?:undefined reference|multiple definition)|\S.*(?:undefined reference to|multiple definition of) [`'‘])/i
 const msvcDiagnostic = /^(.+?)\(\d+(?:,\d+)?\)\s*:\s*((?:fatal )?error|warning)\s+([A-Z]+\d+):\s*(.*)$/i
 const pythonWarning = /^(.*\.py):\d+:\s*(.+)$/i
+const typescriptDiagnostic = /^(?:.+?\.[mc]?tsx?(?:\(\d+,\d+\):|:\d+:\d+ -)\s*)?(error|warning|message)\s+(TS\d{4,5}):\s*(.+)$/i
+const javaThrowable = /^(?:Exception in thread "[^"]*"\s+|Caused by:\s+)?((?:java|javax|jdk)\.[\w.$]+(?:Exception|Error)\b.*)$/
+const javaFrame = /^\s*at [\w.$/<>]+\((?:[\w$]+\.java:\d+|Native Method|Unknown Source)\)/m
+const javascriptSignal = /^\s*at (?:.*[( ])?(?:node:[\w/]+|(?:file:\/\/)?[^\s()]+\.[mc]?jsx?):\d+:\d+\)?\s*$|^Uncaught\b|^(?:\w*Error) \[ERR_[A-Z0-9_]+\]|^Node\.js v\d|^\s*code: 'ERR_[A-Z0-9_]+'/m
+const javascriptError = /^(?:Uncaught\s+(?:\(in promise\)\s+)?)?((?:[A-Z]\w*)?(?:Error|Exception)(?: \[[A-Z0-9_]+\])?:.*)$/
+/** Error names that Python and JavaScript both define; the name alone does not identify a language. */
+const sharedNames = /^(?:[|+\s-]+)?(?:TypeError|SyntaxError|ReferenceError)\b/
+
+const extensionLanguages: ReadonlyArray<readonly [RegExp, Language]> = [
+  [/\.c$/, 'c'], [/\.(?:cpp|cc|cxx|hpp)$/i, 'cpp'], [/\.C$/, 'cpp'], [/\.html?$/i, 'html'],
+  [/\.[mc]?jsx?$/i, 'javascript'], [/\.[mc]?tsx?$/i, 'typescript'], [/\.java$/, 'java'], [/\.css$/i, 'css'],
+]
+
+const MAX_ANALYSIS_ITEMS = 30
+const codePatterns = [
+  /^(TS\d{4,5}|[A-Z]{1,3}\d{4})\b/, /\[(ERR_[A-Z0-9_]+)\]/, /\b(ERR_[A-Z0-9_]+)\b/, /(\[Errno \d+\])/,
+  /^(E[A-Z]{3,})\b/, /\[(-W[\w=+-]+)\]$/, /^(?:[\w$]+\.)*([A-Z]\w*(?:Error|Exception|Warning))\b/,
+  /\bstatus of (\d{3})\b/,
+]
+const diagnosticCode = (message: string) => {
+  for (const pattern of codePatterns) {
+    const found = pattern.exec(message)
+    if (found) return found[1]
+  }
+}
+const at = (file: string, line: string, column?: string) =>
+  `${file.split(/[\\/]/).pop()}:${line}${column ? `:${column}` : ''}`
+const compilerPosition = /^.+?(?::(\d+)(?:[:.](\d+))?|\((\d+)(?:,(\d+))?\))/
+const pythonFrame = /^(?:\|\s*)?File "(.+)", line (\d+)/
+const scriptFrame = /^at (?:.*[( ])?((?:file:\/\/)?[^\s()]+?):(\d+)(?::(\d+))?\)?$/
 
 function logSignals(input: string) {
+  const items = new Map<string, Omit<LogDiagnostic, 'entryIds'>>()
+  let pending: Omit<LogDiagnostic, 'entryIds'> | undefined
+  let frameLocation: string | undefined
+  let rootCause: string | undefined
   const diagnostics = new Map<string, Severity | undefined>()
   const traceback = { frames: 0, groups: 0, directCauses: 0, handlingContexts: 0, exceptions: [] as string[] }
   let tracebackActive = false
-  function add(message: string, level?: string) {
+  function add(message: string, level?: string, location?: string) {
     const severity = level?.toLowerCase()
-    diagnostics.set(normalize(message), severity === 'warning' || severity === 'info' ? severity
-      : severity ? 'error' : undefined)
+    const known = severity === 'warning' || severity === 'info' ? severity : severity ? 'error' : undefined
+    const key = normalize(message)
+    diagnostics.set(key, known)
+    let item = items.get(key)
+    if (item) item.occurrences++
+    else {
+      item = { severity: known ?? (/warning/i.test(message.split(':', 1)[0]) ? 'warning' : 'error'),
+        code: diagnosticCode(message), location: location ?? frameLocation, message: message.slice(0, 300), occurrences: 1 }
+      items.set(key, item)
+    }
+    pending = item.location ? undefined : item
+    return key
   }
   const languages = new Set<Language>()
   const hasTraceback = input.includes('Traceback (most recent call last):')
+  const javascript = !hasTraceback && javascriptSignal.test(input)
+  if (javascript) languages.add('javascript')
+  if (javaFrame.test(input)) languages.add('java')
   const lines = input.split(/\r?\n/)
   for (let index = 0; index < lines.length; index++) {
     let value = lines[index].trim()
@@ -136,6 +200,40 @@ function logSignals(input: string) {
       if (value === 'The above exception was the direct cause of the following exception:') traceback.directCauses++
       if (value === 'During handling of the above exception, another exception occurred:') traceback.handlingContexts++
     }
+    const frame = pythonFrame.exec(value)
+    if (frame) frameLocation = at(frame[1], frame[2])
+    const stack = value.startsWith('at ') ? scriptFrame.exec(value) : null
+    if (stack) {
+      // Java and JavaScript list the throwing frame after the message.
+      if (pending && !stack[1].startsWith('node:')) {
+        pending.location = at(stack[1], stack[2], stack[3])
+        pending = undefined
+      }
+      continue
+    }
+    const position = compilerPosition.exec(value)
+    const location = position && /^[^:(]*[\w-]\.\w+[:(]|^[A-Za-z]:\\|^\.{0,2}\//.test(value)
+      ? at(value.slice(0, value.search(/:\d+|\(\d+/)), position[1] ?? position[3], position[2] ?? position[4])
+      : undefined
+    const typed = typescriptDiagnostic.exec(value)
+    if (typed) {
+      languages.add('typescript')
+      add(`${typed[2]}: ${typed[3]}`, typed[1] === 'message' ? 'info' : typed[1], location)
+      continue
+    }
+    const thrown = javaThrowable.exec(value)
+    if (thrown) {
+      languages.add('java')
+      const key = add(thrown[1])
+      // The innermost "Caused by" is the root cause.
+      if (value.startsWith('Caused by:')) rootCause = key
+      continue
+    }
+    const script = javascript ? javascriptError.exec(value) ?? /^code: '([A-Z][A-Z0-9_]+)',?$/.exec(value) : null
+    if (script) {
+      add(script[1])
+      continue
+    }
     const microsoft = value.includes(')') ? msvcDiagnostic.exec(value) : null
     const compiler = compilerDiagnostic.exec(value) ?? (microsoft && [
       microsoft[0], microsoft[1], microsoft[2], `${microsoft[3]}: ${microsoft[4]}`,
@@ -143,12 +241,11 @@ function logSignals(input: string) {
     const warning = pythonWarning.exec(value)
     if (compiler) {
       const [, file, level, message] = compiler
-      if (/\.c$/.test(file)) languages.add('c')
-      if (/\.(?:cpp|cc|cxx|hpp)$/i.test(file) || /\.C$/.test(file)) languages.add('cpp')
-      if (/\.html?$/i.test(file)) languages.add('html')
-      add(level.toLowerCase() === 'runtime error' ? `runtime error: ${message}` : message, level)
+      const known = extensionLanguages.find(([extension]) => extension.test(file))
+      if (known) languages.add(known[1])
+      add(level.toLowerCase() === 'runtime error' ? `runtime error: ${message}` : message, level, location)
     } else if (pythonDiagnostic.test(value) || (warning && pythonDiagnostic.test(warning[2]))) {
-      languages.add('python')
+      if (tracebackActive || warning || !sharedNames.test(value)) languages.add('python')
       const exception = pythonDiagnostic.exec(warning ? warning[2] : value)?.[1]
       if (tracebackActive && exception) traceback.exceptions.push(exception)
       add(warning ? warning[2] : value)
@@ -161,19 +258,40 @@ function logSignals(input: string) {
       add(value.replace(/^[^:]+:\s*/, ''), value.split(':', 1)[0])
     }
   }
-  return { diagnostics, language: languages.size === 1 ? [...languages][0] : null,
+  return { diagnostics, items, rootCause, language: languages.size === 1 ? [...languages][0] : null,
     traceback: tracebackActive ? traceback : undefined }
 }
 
+const languageTags: ReadonlyArray<readonly [string, Language]> = [
+  ['python|파이썬', 'python'], ['g\\+\\+|c\\+\\+|cpp', 'cpp'], ['html', 'html'], ['gcc|c언어|c 언어', 'c'],
+  ['javascript|js|node\\.js|nodejs|자바스크립트', 'javascript'], ['typescript|tsc|타입스크립트', 'typescript'],
+  ['javac|java|jvm|자바', 'java'], ['css|스타일시트', 'css'],
+]
+const tagPatterns = languageTags.map(([words, language]) => [new RegExp(
+  `(?:^|[^\\p{L}\\p{N}_])(?:${words})(?:에서|으로|은|는|의)?(?=$|[^\\p{L}\\p{N}_+])`, 'u',
+), language] as const)
+
 function inferLanguage(input: string): Language | null {
-  const tags = normalize(input).match(/(?:^|[^\p{L}\p{N}_])(?:python|파이썬(?:에서|으로|은|는)?|g\+\+|c\+\+|cpp|html|gcc|c언어|c 언어)(?=$|[^\p{L}\p{N}_])/gu)
-  const languages = new Set(tags?.map(tag => {
-    if (/python|파이썬/.test(tag)) return 'python'
-    if (/g\+\+|c\+\+|cpp/.test(tag)) return 'cpp'
-    if (/html/.test(tag)) return 'html'
-    return 'c'
-  }))
-  return languages.size === 1 ? [...languages][0] ?? null : null
+  const text = normalize(input)
+  const languages = tagPatterns.filter(([pattern]) => pattern.test(text)).map(([, language]) => language)
+  return languages.length === 1 ? languages[0] : null
+}
+
+function analyze(
+  items: ReadonlyMap<string, Omit<LogDiagnostic, 'entryIds'>>, matches: ReadonlyMap<string, string[]>, rootCause?: string,
+): LogAnalysis | undefined {
+  if (!items.size) return
+  const all = [...items].map(([key, item]) => ({ key, ...item, entryIds: matches.get(key) ?? [] }))
+  const counts = { error: 0, warning: 0, info: 0 }
+  for (const item of all) counts[item.severity] += item.occurrences
+  const root = all.findIndex(item => item.key === rootCause)
+  const first = root >= 0 ? root : Math.max(0, all.findIndex(item => item.severity === 'error'))
+  const start = first >= MAX_ANALYSIS_ITEMS ? first : 0
+  return {
+    items: all.slice(start, start + MAX_ANALYSIS_ITEMS).map(({ key: _, ...item }) => item),
+    counts, unmatched: all.filter(item => !item.entryIds.length).length,
+    primary: first - start, truncated: all.length > MAX_ANALYSIS_ITEMS,
+  }
 }
 
 function oneEdit(left: string, right: string) {
@@ -190,6 +308,22 @@ function oneEdit(left: string, right: string) {
 export function searchErrors(
   input: unknown, manualLanguage?: Language, selection?: EnvironmentSelection,
 ): SearchResponse {
+  return searchWithAnalysis(input, manualLanguage, selection).response
+}
+
+/** The analysis quotes log lines for on-screen display, so it stays separate from the search response. */
+export function searchWithAnalysis(
+  input: unknown, manualLanguage?: Language, selection?: EnvironmentSelection,
+): { response: SearchResponse; analysis?: LogAnalysis } {
+  let analysis: LogAnalysis | undefined
+  const response = search(input, manualLanguage, selection, value => { analysis = value })
+  return { response, analysis }
+}
+
+function search(
+  input: unknown, manualLanguage: Language | undefined, selection: EnvironmentSelection | undefined,
+  report: (analysis: LogAnalysis | undefined) => void,
+): SearchResponse {
   const language = manualLanguage ?? null
   if (typeof input !== 'string' || input.length > MAX_QUERY_LENGTH || /\0/.test(input)) {
     return { status: 'invalid', language, results: [] }
@@ -199,6 +333,9 @@ export function searchErrors(
   const environment = resolveEnvironment(input, selection)
   const toolLanguage = environment.product === 'python' || environment.product === 'pip' ? 'python'
     : environment.product === 'nu' ? 'html'
+    : environment.product === 'node' ? 'javascript'
+    : environment.product === 'tsc' ? 'typescript'
+    : environment.product === 'jdk' ? 'java'
     : environment.standard ? (environment.standard.startsWith('cpp') ? 'cpp' : 'c') : null
   const inferred = language ?? log.language ?? toolLanguage ?? (log.diagnostics.size ? null : inferLanguage(input))
   function compatibility(entry: ErrorEntry) {
@@ -211,11 +348,14 @@ export function searchErrors(
   const accepts = (entry: ErrorEntry) => !inferred || entry.languages.includes(inferred)
   interface Ranked extends SearchMatch { score: number }
   const found = new Map<string, Ranked>()
+  const lineMatches = new Map<string, string[]>()
   for (const [line, level] of query) {
     const candidates: Array<Ranked & { specific: boolean }> = []
     for (const word of new Set(tokens(line))) {
       for (const { entry, text, value, pattern, isName } of exactByToken.get(word) ?? []) {
         if (!accepts(entry)) continue
+        // "SomethingError: ..." is a runtime format that the TypeScript compiler and CSS checker never print.
+        if (/^[a-z]+error: /.test(line) && (entry.language === 'typescript' || entry.language === 'css')) continue
         const entireLine = line === value
         if (isName && entry.verification.status === 'definition-reviewed' && entry.exception
           && !entireLine && !(line.replace(/^[|+\s-]+/, '').startsWith(value + ':'))) continue
@@ -231,10 +371,21 @@ export function searchErrors(
       const entry = rule && byId.get(rule.entry)
       if (entry) candidates.push({ entry, kind: 'exact', score: 10, evidence: [entry.name], specific: true })
     }
-    const specificExceptions = new Set(candidates.filter(match => match.specific).map(match => match.entry.exception))
+    const family = (entry: ErrorEntry) => entry.exception ?? entry.name
+    const specificFamilies = new Set(candidates.filter(match => match.specific).map(match => family(match.entry)))
+    // A log line that only names a class cannot tell its subtypes apart: keep the general entry.
+    const general = new Map<string, ErrorEntry>()
+    for (const { entry, specific } of candidates) {
+      const current = general.get(family(entry))
+      if (!specific && (!current || (!current.exception && entry.exception))) general.set(family(entry), entry)
+    }
+    // A matched message outranks the bare name shared with another language's entry.
+    const specificLanguages = new Set(candidates.filter(match => match.specific).flatMap(match => match.entry.languages))
+    const matched: Array<{ id: string; score: number }> = []
     for (const { entry, score, evidence, specific } of candidates) {
-      if (!specific && entry.exception && specificExceptions.has(entry.exception)
-        && candidates.some(match => match.specific && match.entry.exception === entry.exception && match.entry !== entry)) continue
+      if (!specific && specificLanguages.size && !entry.languages.some(item => specificLanguages.has(item))) continue
+      if (!specific && (specificFamilies.has(family(entry)) || general.get(family(entry)) !== entry)) continue
+      matched.push({ id: entry.id, score })
       const previous = found.get(entry.id)
       if (previous) {
         previous.score = Math.max(previous.score, score)
@@ -243,8 +394,10 @@ export function searchErrors(
         found.set(entry.id, { entry, kind: 'exact', score, evidence })
       }
     }
+    lineMatches.set(line, [...new Set(matched.sort((a, b) => b.score - a.score).map(match => match.id))].slice(0, 3))
   }
 
+  report(analyze(log.items, lineMatches, log.rootCause))
   const ranked = [...found.values()]
   // A structured log needs a known diagnostic. Loose word overlaps are for prose only.
   if (!ranked.length && !log.diagnostics.size) {
@@ -273,10 +426,12 @@ export function searchErrors(
   const priority = { compatible: 2, unknown: 1, incompatible: 0 }
   ranked.sort((a, b) => priority[compatibility(b.entry)] - priority[compatibility(a.entry)] || b.score - a.score)
   const best = ranked[0]
+  // Asking for a code or class name alone lists every diagnosis filed under it.
+  const isBareName = best !== undefined && normalize(input) === normalize(best.entry.name)
   if (best) {
     const results = ranked.filter(match => match.kind === best.kind && (
       best.kind === 'exact' || match.score >= best.score - 0.5
-    )).slice(0, 5).map(({ entry, kind, evidence }) => withEnvironment({ entry, kind, evidence }))
+    )).slice(0, best.kind === 'exact' && isBareName ? 100 : 5).map(({ entry, kind, evidence }) => withEnvironment({ entry, kind, evidence }))
     const possibleLanguages = best.entry.languages.filter(candidate =>
       results.every(match => match.entry.languages.includes(candidate)),
     )
