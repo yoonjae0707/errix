@@ -1,0 +1,68 @@
+exception	direct_parents	catalog_ids	unsupported_reason
+BaseException			Superclass represented in the hierarchy
+BaseExceptionGroup	BaseException		Control-flow signal or group, with no validated standalone repair fixture
+GeneratorExit	BaseException		Control-flow signal or group, with no validated standalone repair fixture
+KeyboardInterrupt	BaseException		Control-flow signal or group, with no validated standalone repair fixture
+SystemExit	BaseException		Control-flow signal or group, with no validated standalone repair fixture
+Exception	BaseException		Superclass represented in the hierarchy
+ArithmeticError	Exception		Superclass represented in the hierarchy
+FloatingPointError	ArithmeticError		Needs a reliable and safe fixture for this interpreter or a relevant extension
+OverflowError	ArithmeticError	python-overflowerror	
+ZeroDivisionError	ArithmeticError	python-zerodivisionerror	
+AssertionError	Exception	python-assertionerror	
+AttributeError	Exception	python-attributeerror	
+BufferError	Exception	python-buffererror	
+EOFError	Exception	python-eoferror	
+ExceptionGroup	Exception,BaseExceptionGroup	python-exceptiongroup	
+ImportError	Exception	python-importerror	
+ModuleNotFoundError	ImportError	python-modulenotfounderror	
+LookupError	Exception		Superclass represented in the hierarchy
+IndexError	LookupError	python-indexerror	
+KeyError	LookupError	python-keyerror	
+MemoryError	Exception		Needs a reliable and safe fixture for this interpreter or a relevant extension
+NameError	Exception	python-nameerror	
+UnboundLocalError	NameError	python-unboundlocalerror	
+OSError	Exception		Superclass represented in the hierarchy
+BlockingIOError	OSError	python-blockingioerror	
+ChildProcessError	OSError	python-childprocesserror	
+ConnectionError	OSError		Superclass represented in the hierarchy
+BrokenPipeError	ConnectionError	python-brokenpipeerror	
+ConnectionAbortedError	ConnectionError	python-connectionabortederror	
+ConnectionRefusedError	ConnectionError	python-connectionrefusederror	
+ConnectionResetError	ConnectionError	python-connectionreseterror	
+FileExistsError	OSError	python-fileexistserror	
+FileNotFoundError	OSError	python-filenotfounderror	
+InterruptedError	OSError	python-interruptederror	
+IsADirectoryError	OSError	python-isadirectoryerror	
+NotADirectoryError	OSError	python-notadirectoryerror	
+PermissionError	OSError	python-permissionerror	
+ProcessLookupError	OSError	python-processlookuperror	
+TimeoutError	OSError	python-timeouterror	
+ReferenceError	Exception	python-referenceerror	
+RuntimeError	Exception	python-runtimeerror	
+NotImplementedError	RuntimeError	python-notimplementederror	
+RecursionError	RuntimeError	python-recursionerror	
+StopAsyncIteration	Exception	python-stopasynciteration	
+StopIteration	Exception	python-stopiteration	
+SyntaxError	Exception	python-syntaxerror,python-unclosed-delimiter,python-unterminated-string,python-await-outside	
+IndentationError	SyntaxError	python-indentationerror	
+TabError	IndentationError	python-taberror	
+SystemError	Exception		Needs a reliable and safe fixture for this interpreter or a relevant extension
+TypeError	Exception	python-typeerror	
+ValueError	Exception	python-valueerror	
+UnicodeError	ValueError		Superclass represented in the hierarchy
+UnicodeDecodeError	UnicodeError	python-unicodedecodeerror	
+UnicodeEncodeError	UnicodeError	python-unicodeencodeerror	
+UnicodeTranslateError	UnicodeError	python-unicodetranslateerror	
+Warning	Exception		Superclass represented in the hierarchy
+BytesWarning	Warning		Reviewed; no separately verified repair fixture
+DeprecationWarning	Warning	python-deprecationwarning	
+EncodingWarning	Warning		Reviewed; no separately verified repair fixture
+FutureWarning	Warning	python-futurewarning	
+ImportWarning	Warning		Reviewed; no separately verified repair fixture
+PendingDeprecationWarning	Warning		Reviewed; no separately verified repair fixture
+ResourceWarning	Warning	python-resourcewarning	
+RuntimeWarning	Warning	python-runtimewarning	
+SyntaxWarning	Warning	python-syntaxwarning	
+UnicodeWarning	Warning		Reviewed; no separately verified repair fixture
+UserWarning	Warning	python-userwarning	

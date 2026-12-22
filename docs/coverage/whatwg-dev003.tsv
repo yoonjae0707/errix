@@ -1,0 +1,53 @@
+code	search	catalog_id	verification	reason	standard
+abrupt-closing-of-empty-comment	supported	html-abrupt-closing-of-empty-comment	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment
+abrupt-doctype-public-identifier	supported	html-abrupt-doctype-public-identifier	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier
+abrupt-doctype-system-identifier	supported	html-abrupt-doctype-system-identifier	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier
+absence-of-digits-in-numeric-character-reference	supported	html-absence-of-digits-in-numeric-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference
+cdata-in-html-content	supported	html-incorrectly-opened-comment	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content
+character-reference-outside-unicode-range	supported	html-character-reference-outside-unicode-range	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range
+control-character-in-input-stream	supported	html-control-character-in-input-stream	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-in-input-stream
+control-character-reference	supported	html-control-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-reference
+disallowed-processing-instruction-target	supported	html-disallowed-processing-instruction-target	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-disallowed-processing-instruction-target
+duplicate-attribute	supported	html-attribute	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-duplicate-attribute
+end-tag-with-attributes	supported	html-end-tag-with-attributes	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-attributes
+end-tag-with-trailing-solidus	supported	html-end-tag-with-trailing-solidus	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-trailing-solidus
+eof-before-tag-name	supported	html-eof-before-tag-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-before-tag-name
+eof-in-cdata	supported	html-eof-in-cdata	definition-reviewed	Nu 26.12.17은 열린 SVG 요소를 보고합니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-cdata
+eof-in-comment	supported	html-eof-in-comment	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-comment
+eof-in-doctype	supported	html-eof-in-doctype	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-doctype
+eof-in-processing-instruction	supported	html-eof-in-processing-instruction	definition-reviewed	Nu는 <? 공통 진단을 출력합니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-processing-instruction
+eof-in-script-html-comment-like-text	supported	html-eof-in-script-html-comment-like-text	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-script-html-comment-like-text
+eof-in-tag	supported	html-eof-in-tag	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-tag
+incorrectly-closed-comment	supported	html-incorrectly-closed-comment	definition-reviewed	Nu CLI 예제에서 별도 진단이 나오지 않았습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-closed-comment
+incorrectly-opened-comment	supported	html-incorrectly-opened-comment	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-opened-comment
+invalid-character-sequence-after-doctype-name	supported	html-invalid-character-sequence-after-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-character-sequence-after-doctype-name
+invalid-first-character-of-processing-instruction-target	supported	html-invalid-first-character-of-processing-instruction-target	definition-reviewed	Nu는 대상 이름의 첫 문자를 별도로 진단하지 않습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-processing-instruction-target
+invalid-first-character-of-tag-name	supported	html-invalid-first-character-of-tag-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-tag-name
+invalid-processing-instruction-target	supported	html-invalid-processing-instruction-target	definition-reviewed	Nu는 대상 이름 내부 문자를 별도로 진단하지 않습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-processing-instruction-target
+missing-attribute-value	supported	html-missing-attribute-value	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-attribute-value
+missing-doctype-name	supported	html-missing-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-name
+missing-doctype-public-identifier	supported	html-missing-doctype-public-identifier	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-public-identifier
+missing-doctype-system-identifier	supported	html-missing-doctype-system-identifier	definition-reviewed	Nu 예제에서 public 식별자 문구가 나와 해당 문구를 매핑하지 않았습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-system-identifier
+missing-end-tag-name	supported	html-missing-end-tag-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-end-tag-name
+missing-quote-before-doctype-public-identifier	supported	html-invalid-character-sequence-after-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-public-identifier
+missing-quote-before-doctype-system-identifier	supported	html-invalid-character-sequence-after-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-system-identifier
+missing-semicolon-after-character-reference	supported	html-missing-semicolon-after-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-semicolon-after-character-reference
+missing-whitespace-after-doctype-public-keyword	supported	html-missing-whitespace-after-doctype-public-keyword	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-public-keyword
+missing-whitespace-after-doctype-system-keyword	supported	html-missing-whitespace-after-doctype-system-keyword	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-system-keyword
+missing-whitespace-before-doctype-name	supported	html-missing-whitespace-before-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-before-doctype-name
+missing-whitespace-between-attributes	supported	html-missing-whitespace-between-attributes	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-attributes
+missing-whitespace-between-doctype-public-and-system-identifiers	supported	html-missing-whitespace-between-doctype-public-and-system-identifiers	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-doctype-public-and-system-identifiers
+nested-comment	supported	html-nested-comment	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-nested-comment
+noncharacter-character-reference	supported	html-noncharacter-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-character-reference
+noncharacter-in-input-stream	supported	html-noncharacter-in-input-stream	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-in-input-stream
+non-void-html-element-start-tag-with-trailing-solidus	supported	html-non-void-html-element-start-tag-with-trailing-solidus	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-non-void-html-element-start-tag-with-trailing-solidus
+null-character-reference	supported	html-null-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-null-character-reference
+surrogate-character-reference	supported	html-surrogate-character-reference	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-character-reference
+surrogate-in-input-stream	supported	html-surrogate-in-input-stream	definition-reviewed	코드 단위 예시이며 UTF-8 CLI에서 동일 입력을 만들 수 없습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-in-input-stream
+unexpected-character-after-doctype-system-identifier	supported	html-invalid-character-sequence-after-doctype-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-after-doctype-system-identifier
+unexpected-character-in-attribute-name	supported	html-unexpected-character-in-attribute-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-attribute-name
+unexpected-character-in-unquoted-attribute-value	supported	html-unexpected-character-in-unquoted-attribute-value	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-unquoted-attribute-value
+unexpected-equals-sign-before-attribute-name	supported	html-unexpected-equals-sign-before-attribute-name	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-equals-sign-before-attribute-name
+unexpected-null-character	supported	html-unexpected-null-character	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-null-character
+unexpected-solidus-in-tag	supported	html-unexpected-solidus-in-tag	example-verified		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-solidus-in-tag
+unknown-named-character-reference	supported	html-unknown-named-character-reference	definition-reviewed	Nu CLI 예제에서 별도 진단이 나오지 않았습니다.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unknown-named-character-reference

@@ -1,0 +1,21 @@
+[
+  {"entry":"html-invalid-child","level":"error","type":"invalid-child","template":"element {quoted} not allowed as child of element {quoted} in this context{tail}"},
+  {"entry":"html-missing-required-attribute","level":"error","type":"missing-required-attribute","template":"element {quoted} is missing required attribute {quoted}."},
+  {"entry":"html-missing-required-attribute","level":"error","type":"missing-required-attribute","template":"element {quoted} is missing one or more of the following attributes: {tail}"},
+  {"entry":"html-missing-required-child","level":"error","type":"missing-required-child","template":"element {quoted} is missing a required instance of child element {quoted}."},
+  {"entry":"html-forbidden-attribute-value","level":"error","type":"invalid-attribute-value","template":"bad value {quoted} for attribute {quoted} on element {quoted}{tail}"},
+  {"entry":"html-unsupported-attribute","level":"error","type":"disallowed-attribute","template":"attribute {quoted} not allowed on element {quoted} at this point{tail}"},
+  {"entry":"html-unexpected-text","level":"error","type":"disallowed-text","template":"text not allowed in element {quoted} in this context{tail}"},
+  {"entry":"html-stray-end","level":"error","type":"stray-end-tag","template":"stray end tag {quoted}."},
+  {"entry":"html-unclosed","level":"error","type":"unclosed-element","template":"unclosed element {quoted}."},
+  {"entry":"html-attribute","level":"error","type":"duplicate-attribute","template":"duplicate attribute {quoted}."},
+  {"entry":"html-duplicate-id","level":"error","type":"duplicate-id","template":"duplicate id {quoted}."},
+  {"entry":"html-duplicate-id-origin","level":"warning","type":"duplicate-id-origin","template":"the first occurrence of id {quoted} was here."},
+  {"entry":"html-duplicate-dt","level":"warning","type":"duplicate-dt","template":"duplicate \"dt\" name {quoted} in \"dl\" element.{tail}"},
+  {"entry":"html-first-duplicate-dt","level":"info","type":"duplicate-dt-origin","template":"the first occurrence of \"dt\" name {quoted} was here."},
+  {"entry":"html-obsolete-attribute","level":"warning","type":"obsolete-attribute-advice","template":"the {quoted} attribute on the {quoted} element is obsolete{tail}"},
+  {"entry":"html-obsolete-attribute","level":"error","type":"obsolete-attribute-error","template":"the {quoted} attribute on the {quoted} element is obsolete{tail}"},
+  {"entry":"html-table-row-count","level":"warning","type":"inconsistent-table-width","template":"a table row was {number} columns wide and exceeded the column count established by the first row ({number})."},
+  {"entry":"html-table-row-count","level":"warning","type":"inconsistent-table-width","template":"a table row was {number} columns wide, which is less than the column count established by the first row ({number})."},
+  {"entry":"html-heading-level","level":"error","type":"skipped-heading-level","template":"the heading {quoted} (with computed level {number}) follows the heading {quoted} (with computed level {number}), skipping {number} heading level{tail}"}
+]

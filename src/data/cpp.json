@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "cpp-scope",
+    "language": "cpp",
+    "category": "compile",
+    "name": "not declared in this scope",
+    "messages": [
+      "was not declared in this scope"
+    ],
+    "title": "스코프에 없는 이름",
+    "cause": "이름이 현재 범위에서 선언되지 않았습니다.",
+    "fix": "선언 위치와 네임스페이스를 확인하세요.",
+    "bad": "int main() { return x; }",
+    "good": "int main() { int x = 0; return x; }",
+    "keywords": [
+      "스코프",
+      "범위 선언",
+      "미선언",
+      "not declared"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html",
+      "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td"
+    ],
+    "verification": {
+      "pattern": "was not declared in this scope",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 이름이 현재 범위에서 선언되지 않았습니다.",
+      "선언 위치와 네임스페이스를 확인하세요."
+    ],
+    "patterns": [
+      {
+        "text": "use of undeclared identifier",
+        "status": "documented",
+        "source": "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td#L5858"
+      }
+    ]
+  },
+  {
+    "id": "cpp-member",
+    "language": "cpp",
+    "category": "compile",
+    "name": "no member named",
+    "messages": [
+      "has no member named"
+    ],
+    "title": "멤버를 찾을 수 없음",
+    "cause": "클래스에 호출한 멤버가 선언되어 있지 않습니다.",
+    "fix": "클래스 정의에서 실제 멤버 이름을 확인하세요.",
+    "bad": "struct S { int x; };\nint main() { return S{}.y; }",
+    "good": "struct S { int x; };\nint main() { return S{}.x; }",
+    "keywords": [
+      "멤버 없음",
+      "없는 멤버",
+      "no member"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "has no member named",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 클래스에 호출한 멤버가 선언되어 있지 않습니다.",
+      "클래스 정의에서 실제 멤버 이름을 확인하세요."
+    ]
+  },
+  {
+    "id": "cpp-overload",
+    "language": "cpp",
+    "category": "compile",
+    "name": "no matching function",
+    "messages": [
+      "no matching function for call"
+    ],
+    "title": "일치하는 함수 없음",
+    "cause": "인수 개수나 자료형에 맞는 오버로드가 없습니다.",
+    "fix": "목표 함수가 받는 타입과 인수 개수를 확인하세요.",
+    "bad": "int f(int x) { return x; }\nint f(int x, int y) { return x + y; }\nint main() { return f(); }",
+    "good": "int f(int x) { return x; }\nint f(int x, int y) { return x + y; }\nint main() { return f(0); }",
+    "keywords": [
+      "오버로드",
+      "함수 호출 불일치",
+      "no matching overload"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html",
+      "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td"
+    ],
+    "verification": {
+      "pattern": "no matching function for call",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 인수 개수나 자료형에 맞는 오버로드가 없습니다.",
+      "목표 함수가 받는 타입과 인수 개수를 확인하세요."
+    ],
+    "patterns": [
+      {
+        "text": "no matching function for call",
+        "status": "documented",
+        "source": "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td#L4737"
+      }
+    ]
+  },
+  {
+    "id": "cpp-conversion",
+    "language": "cpp",
+    "category": "compile",
+    "name": "invalid conversion",
+    "messages": [
+      "invalid conversion from"
+    ],
+    "title": "허용되지 않는 변환",
+    "cause": "문자열 리터럴에서 얻은 포인터를 정수 변수에 대입했습니다.",
+    "fix": "의도에 맞는 자료형으로 선언하세요.",
+    "bad": "int main() { int value = \"42\"; return value; }",
+    "good": "int main() { const char *value = \"42\"; return value[0] == 0; }",
+    "keywords": [
+      "자료형 변환",
+      "타입 변환",
+      "invalid conversion"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html"
+    ],
+    "verification": {
+      "pattern": "invalid conversion from",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 문자열 리터럴에서 얻은 포인터를 정수 변수에 대입했습니다.",
+      "의도에 맞는 자료형으로 선언하세요."
+    ]
+  },
+  {
+    "id": "cpp-narrowing",
+    "language": "cpp",
+    "category": "compile",
+    "name": "-Wnarrowing",
+    "messages": [
+      "narrowing conversion of"
+    ],
+    "title": "중괄호 초기화에서 축소 변환",
+    "cause": "실수 값을 중괄호 초기화로 정수에 넣었습니다.",
+    "fix": "실수를 보존하는 형을 사용하세요.",
+    "bad": "int main() { int x{1.5}; return x; }",
+    "good": "int main() { double x{1.5}; return x == 0; }",
+    "keywords": [
+      "축소 변환",
+      "중괄호 초기화",
+      "narrowing"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html"
+    ],
+    "verification": {
+      "pattern": "narrowing conversion of",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 실수 값을 중괄호 초기화로 정수에 넣었습니다.",
+      "실수를 보존하는 형을 사용하세요."
+    ]
+  },
+  {
+    "id": "cpp-private",
+    "language": "cpp",
+    "category": "compile",
+    "name": "private within this context",
+    "messages": [
+      "is private within this context"
+    ],
+    "title": "비공개 멤버 접근",
+    "cause": "클래스 외부에서 private 멤버를 읽었습니다.",
+    "fix": "공개된 메서드를 통해 필요한 값을 읽으세요.",
+    "bad": "class S { int value = 0; };\nint main() { return S{}.value; }",
+    "good": "class S { int value = 0; public: int get() const { return value; } };\nint main() { return S{}.get(); }",
+    "keywords": [
+      "비공개 접근",
+      "private 접근",
+      "private member"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "is private within this context",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 클래스 외부에서 private 멤버를 읽었습니다.",
+      "공개된 메서드를 통해 필요한 값을 읽으세요."
+    ]
+  },
+  {
+    "id": "cpp-deleted",
+    "language": "cpp",
+    "category": "compile",
+    "name": "use of deleted function",
+    "messages": [
+      "use of deleted function"
+    ],
+    "title": "삭제된 함수 호출",
+    "cause": "호출한 함수가 = delete로 선언되어 있습니다.",
+    "fix": "허용된 다른 함수나 생성 방식을 사용하세요.",
+    "bad": "int f() = delete;\nint main() { return f(); }",
+    "good": "int f() { return 0; }\nint main() { return f(); }",
+    "keywords": [
+      "삭제된 함수",
+      "deleted function"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "use of deleted function",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 호출한 함수가 = delete로 선언되어 있습니다.",
+      "허용된 다른 함수나 생성 방식을 사용하세요."
+    ]
+  },
+  {
+    "id": "cpp-undefined-reference",
+    "language": "cpp",
+    "category": "link",
+    "name": "undefined reference",
+    "messages": [
+      "undefined reference to"
+    ],
+    "title": "링크할 C++ 멤버 정의 없음",
+    "cause": "멤버가 선언만 되고 정의가 링크 입력에 없습니다.",
+    "fix": "클래스 선언과 같은 시그니처로 정의하고 해당 파일을 링크하세요.",
+    "bad": "struct S { int f(); };\nint main() { return S{}.f(); }",
+    "good": "struct S { int f(); };\nint S::f() { return 0; }\nint main() { return S{}.f(); }",
+    "keywords": [
+      "멤버 정의 누락",
+      "링커 오류",
+      "undefined reference"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Link-Options.html"
+    ],
+    "verification": {
+      "pattern": "undefined reference to",
+      "mode": "link",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 멤버가 선언만 되고 정의가 링크 입력에 없습니다.",
+      "클래스 선언과 같은 시그니처로 정의하고 해당 파일을 링크하세요."
+    ]
+  },
+  {
+    "id": "cpp-out-of-range",
+    "language": "cpp",
+    "category": "runtime",
+    "name": "std::out_of_range",
+    "messages": [
+      "std::out_of_range"
+    ],
+    "title": "컨테이너 범위 초과",
+    "cause": "vector::at에 크기 이상의 인덱스를 전달해 예외가 발생했습니다.",
+    "fix": "인덱스를 크기와 비교하거나 out_of_range를 처리하세요.",
+    "bad": "#include <vector>\nint main() { return std::vector<int>{0}.at(1); }",
+    "good": "#include <vector>\nint main() { return std::vector<int>{0}.at(0); }",
+    "keywords": [
+      "벡터 범위",
+      "vector at",
+      "out of range",
+      "범위 초과"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/libstdc%2B%2B-v3/include/bits/stl_vector.h",
+      "https://eel.is/c++draft/sequence.reqmts"
+    ],
+    "verification": {
+      "pattern": "std::out_of_range",
+      "mode": "runtime",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. vector::at에 크기 이상의 인덱스를 전달해 예외가 발생했습니다.",
+      "인덱스를 크기와 비교하거나 out_of_range를 처리하세요."
+    ]
+  },
+  {
+    "id": "cpp-null",
+    "language": "cpp",
+    "category": "runtime",
+    "name": "null pointer load",
+    "messages": [
+      "runtime error: load of null pointer"
+    ],
+    "title": "널 포인터 역참조",
+    "cause": "nullptr를 가리키는 포인터에서 값을 읽었습니다.",
+    "fix": "역참조 전에 유효한 객체를 가리키는지 확인하세요.",
+    "bad": "int main() { int *p = nullptr; return *p; }",
+    "good": "int main() { int *p = nullptr; return p ? *p : 0; }",
+    "keywords": [
+      "널 포인터",
+      "널 역참조",
+      "null dereference",
+      "null pointer"
+    ],
+    "environment": "G++ 14 / GNU ld / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Instrumentation-Options.html"
+    ],
+    "verification": {
+      "pattern": "runtime error: load of null pointer",
+      "mode": "runtime",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. nullptr를 가리키는 포인터에서 값을 읽었습니다.",
+      "역참조 전에 유효한 객체를 가리키는지 확인하세요."
+    ]
+  },
+  {
+    "id": "cpp-template-deduction",
+    "language": "cpp",
+    "category": "compile",
+    "name": "템플릿 매개변수 추론 충돌",
+    "messages": [
+      "no matching function for call to ‘pick(int, double)’"
+    ],
+    "title": "템플릿 매개변수 추론 충돌",
+    "cause": "두 인수에서 같은 T를 서로 다른 타입으로 추론했습니다.",
+    "fix": "함수 의도에 맞춰 인수 타입을 일치시키거나 템플릿 인수를 명시하세요.",
+    "bad": "template<class T> T pick(T a, T b) { return a; }\nint main() { return pick(1, 2.5); }",
+    "good": "template<class T> T pick(T a, T b) { return a; }\nint main() { return pick(1, 2) - 1; }",
+    "keywords": [
+      "템플릿 추론",
+      "template deduction conflict"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "no matching function for call to ‘pick(int, double)’",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "no matching function for call to ‘pick(int, double)’"
+      }
+    },
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 두 인수에서 같은 T를 서로 다른 타입으로 추론했습니다.",
+      "함수 의도에 맞춰 인수 타입을 일치시키거나 템플릿 인수를 명시하세요."
+    ]
+  },
+  {
+    "id": "cpp-template-arity",
+    "language": "cpp",
+    "category": "compile",
+    "name": "템플릿 인수 개수 불일치",
+    "messages": [
+      "wrong number of template arguments (1, should be 2)"
+    ],
+    "title": "템플릿 인수 개수 불일치",
+    "cause": "클래스 템플릿에 필요한 타입 인수를 모두 주지 않았습니다.",
+    "fix": "선언과 사용 위치에서 타입 인수 개수와 기본 인수를 비교하세요.",
+    "bad": "template<class T, class U> struct Pair {};\nPair<int> pair;\nint main() {}",
+    "good": "template<class T, class U> struct Pair {};\nPair<int, int> pair;\nint main() {}",
+    "keywords": [
+      "템플릿 인자 수",
+      "template argument arity"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html",
+      "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "wrong number of template arguments (1, should be 2)",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "wrong number of template arguments (1, should be 2)"
+      }
+    },
+    "patterns": [
+      {
+        "text": "wrong number of template arguments",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      },
+      {
+        "text": "few template arguments",
+        "status": "documented",
+        "source": "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td#L5200"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 클래스 템플릿에 필요한 타입 인수를 모두 주지 않았습니다.",
+      "선언과 사용 위치에서 타입 인수 개수와 기본 인수를 비교하세요."
+    ]
+  },
+  {
+    "id": "cpp-abstract-type",
+    "language": "cpp",
+    "category": "compile",
+    "name": "추상 클래스 인스턴스 생성",
+    "messages": [
+      "cannot declare variable ‘item’ to be of abstract type ‘Item’"
+    ],
+    "title": "추상 클래스 인스턴스 생성",
+    "cause": "순수 가상 메서드가 남은 클래스의 인스턴스를 만들었습니다.",
+    "fix": "메서드를 구현한 구체 클래스를 생성하세요.",
+    "bad": "struct Item { virtual void run() = 0; };\nint main() { Item item; }",
+    "good": "struct Item { virtual void run() = 0; };\nstruct Concrete : Item { void run() override {} };\nint main() { Concrete item; item.run(); }",
+    "keywords": [
+      "추상 클래스",
+      "abstract class instance"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "cannot declare variable ‘item’ to be of abstract type ‘Item’",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "cannot declare variable ‘item’ to be of abstract type ‘Item’"
+      }
+    },
+    "patterns": [
+      {
+        "text": "abstract type",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 순수 가상 메서드가 남은 클래스의 인스턴스를 만들었습니다.",
+      "메서드를 구현한 구체 클래스를 생성하세요."
+    ]
+  },
+  {
+    "id": "cpp-override",
+    "language": "cpp",
+    "category": "compile",
+    "name": "일치하는 가상 메서드를 재정의하지 못함",
+    "messages": [
+      "‘void Task::run(double)’ marked ‘override’, but does not override"
+    ],
+    "title": "일치하는 가상 메서드를 재정의하지 못함",
+    "cause": "기반 클래스 메서드와 인수 타입이 다릅니다.",
+    "fix": "함수 이름뿐 아니라 인수 타입과 const 한정자까지 비교하세요.",
+    "bad": "struct Base { virtual void run(int) {} };\nstruct Task : Base { void run(double) override {} };\nint main() {}",
+    "good": "struct Base { virtual void run(int) {} };\nstruct Task : Base { void run(int) override {} };\nint main() {}",
+    "keywords": [
+      "override 실패",
+      "does not override"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "‘void Task::run(double)’ marked ‘override’, but does not override",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "‘void Task::run(double)’ marked ‘override’, but does not override"
+      }
+    },
+    "patterns": [
+      {
+        "text": "marked ‘override’, but does not override",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 기반 클래스 메서드와 인수 타입이 다릅니다.",
+      "함수 이름뿐 아니라 인수 타입과 const 한정자까지 비교하세요."
+    ]
+  },
+  {
+    "id": "cpp-unique-ptr-copy",
+    "language": "cpp",
+    "category": "compile",
+    "name": "unique_ptr 복사 시도",
+    "messages": [
+      "use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = int; _Dp = std::default_delete<int>]’"
+    ],
+    "title": "unique_ptr 복사 시도",
+    "cause": "유일 소유 포인터는 복사 생성자가 삭제되어 있습니다.",
+    "fix": "소유권을 이전하려면 std::move를 쓰고, 공유가 필요한지 별도로 판단하세요.",
+    "bad": "#include <memory>\nint main() { auto first = std::make_unique<int>(3); auto second = first; }",
+    "good": "#include <memory>\n#include <utility>\nint main() { auto first = std::make_unique<int>(3); auto second = std::move(first); }",
+    "keywords": [
+      "unique_ptr 복사",
+      "copy unique_ptr",
+      "unique pointer copy"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C_002b_002b-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = int; _Dp = std::default_delete<int>]’",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = int; _Dp = std::default_delete<int>]’"
+      }
+    },
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 유일 소유 포인터는 복사 생성자가 삭제되어 있습니다.",
+      "소유권을 이전하려면 std::move를 쓰고, 공유가 필요한지 별도로 판단하세요."
+    ]
+  },
+  {
+    "id": "cpp-std-bad-optional-access",
+    "language": "cpp",
+    "category": "runtime",
+    "name": "값 없는 optional 접근",
+    "messages": [
+      "std::bad_optional_access"
+    ],
+    "title": "값 없는 optional 접근",
+    "cause": "비어 있는 std::optional에 value를 호출했습니다.",
+    "fix": "has_value로 확인하거나 value_or로 기본값을 지정하세요.",
+    "bad": "#include <optional>\nint main() { std::optional<int> x; return x.value(); }",
+    "good": "#include <optional>\nint main() { std::optional<int> x; return x.value_or(0); }",
+    "keywords": [
+      "optional 비어 있음",
+      "bad_optional_access"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::bad_optional_access",
+      "mode": "runtime",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "std::bad_optional_access"
+      }
+    },
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 비어 있는 std::optional에 value를 호출했습니다.",
+      "has_value로 확인하거나 value_or로 기본값을 지정하세요."
+    ]
+  },
+  {
+    "id": "cpp-std-bad-variant-access",
+    "language": "cpp",
+    "category": "runtime",
+    "name": "variant의 활성 타입과 다른 접근",
+    "messages": [
+      "std::bad_variant_access"
+    ],
+    "title": "variant의 활성 타입과 다른 접근",
+    "cause": "variant가 가진 값과 다른 대안을 std::get으로 요청했습니다.",
+    "fix": "std::get_if나 std::visit로 실제 활성 타입을 처리하세요.",
+    "bad": "#include <variant>\nint main() { std::variant<int, double> x = 1; return std::get<double>(x); }",
+    "good": "#include <variant>\nint main() { std::variant<int, double> x = 1; if (auto p = std::get_if<int>(&x)) return *p - 1; return 0; }",
+    "keywords": [
+      "variant 다른 타입",
+      "bad_variant_access"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::bad_variant_access",
+      "mode": "runtime",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "std::bad_variant_access"
+      }
+    },
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. variant가 가진 값과 다른 대안을 std::get으로 요청했습니다.",
+      "std::get_if나 std::visit로 실제 활성 타입을 처리하세요."
+    ]
+  },
+  {
+    "id": "cpp-std-length-error",
+    "language": "cpp",
+    "category": "runtime",
+    "name": "컨테이너 최대 크기 초과",
+    "messages": [
+      "std::length_error"
+    ],
+    "title": "컨테이너 최대 크기 초과",
+    "cause": "vector의 최대 크기보다 큰 용량을 요청했습니다.",
+    "fix": "개수 계산, 음수에서의 부호 없는 변환, 컨테이너의 max_size를 확인하세요.",
+    "bad": "#include <vector>\nint main() { std::vector<int> x; x.reserve(x.max_size() + 1); }",
+    "good": "#include <vector>\nint main() { std::vector<int> x; x.reserve(2); }",
+    "keywords": [
+      "벡터 최대 크기",
+      "length_error"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::length_error",
+      "mode": "runtime",
+      "status": "example-verified",
+      "expected_by_language": {
+        "cpp": "std::length_error"
+      }
+    },
+    "versions": [
+      "GCC 14.2.0 / C++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. vector의 최대 크기보다 큰 용량을 요청했습니다.",
+      "개수 계산, 음수에서의 부호 없는 변환, 컨테이너의 max_size를 확인하세요."
+    ]
+  },
+  {
+    "id": "cpp-dynamic-exception-specification",
+    "language": "cpp",
+    "category": "compile",
+    "name": "dynamic exception specification",
+    "messages": [
+      "ISO C++17 does not allow dynamic exception specifications"
+    ],
+    "title": "동적 예외 명세가 제거됨",
+    "cause": "throw(T) 형식의 동적 예외 명세는 C++17에서 제거됐습니다.",
+    "fix": "실제로 예외를 전달하는 함수에서 명세를 제거하세요. 예외를 전달하지 않겠다는 계약이 맞을 때만 noexcept를 쓰세요.",
+    "bad": "void run() throw(int) {}\nint main() { run(); }",
+    "good": "void run() {}\nint main() { run(); }",
+    "keywords": [
+      "동적 예외 명세",
+      "dynamic exception specification"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.except"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "ISO C++17 does not allow dynamic exception specifications",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. throw(T) 형식의 동적 예외 명세는 C++17에서 제거됐습니다.",
+      "실제로 예외를 전달하는 함수에서 명세를 제거하세요. 예외를 전달하지 않겠다는 계약이 맞을 때만 noexcept를 쓰세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp17",
+        "cpp20",
+        "cpp23",
+        "cpp26"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "deprecated",
+        "version": "C++11",
+        "detail": "동적 예외 명세가 사용 중단 권고에 포함됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.except",
+        "product": "C++"
+      },
+      {
+        "action": "removed",
+        "version": "C++17",
+        "detail": "throw(T) 명세가 제거됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.except",
+        "product": "C++"
+      }
+    ],
+    "policies": [
+      {
+        "text": "C++11/14의 사용 중단 경고",
+        "fix": "기존 예외 계약을 검토해 throw(T) 명세를 이관하세요.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.except",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "standards": [
+          "cpp11",
+          "cpp14"
+        ]
+      },
+      {
+        "text": "C++17 이상에서 구문 오류",
+        "fix": "예외가 전파돼야 하면 명세를 제거하고, 비전파 계약이 맞으면 noexcept를 사용하세요.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.except",
+        "verification": {
+          "method": "executed",
+          "version": "14.2.0 / C++17",
+          "detail": "격리된 오류 및 수정 예제를 실행해 진단을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "standards": [
+          "cpp17",
+          "cpp20",
+          "cpp23",
+          "cpp26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpp-register-removed",
+    "language": "cpp",
+    "category": "compile",
+    "name": "register removed",
+    "messages": [
+      "storage class specifier [-Wregister]"
+    ],
+    "title": "register 저장 클래스 지정자 제거",
+    "cause": "C++17부터 register는 저장 클래스 지정자로 사용할 수 없습니다.",
+    "fix": "변수 선언에서 register를 제거하세요.",
+    "bad": "int main() { register int value = 0; return value; }",
+    "good": "int main() { int value = 0; return value; }",
+    "keywords": [
+      "register 제거",
+      "register storage specifier"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.dcl.dcl"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "storage class specifier [-Wregister]",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C++17부터 register는 저장 클래스 지정자로 사용할 수 없습니다.",
+      "변수 선언에서 register를 제거하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp17",
+        "cpp20",
+        "cpp23",
+        "cpp26"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "removed",
+        "version": "C++17",
+        "detail": "register 저장 클래스 지정자가 제거됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.dcl.dcl",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-structured-bindings-before-cpp17",
+    "language": "cpp",
+    "category": "compile",
+    "name": "structured bindings before cpp17",
+    "messages": [
+      "structured bindings only available"
+    ],
+    "title": "이전 C++ 모드에서 구조적 바인딩 사용",
+    "cause": "구조적 바인딩은 C++17 기능입니다.",
+    "fix": "C++17 이상을 사용하거나 개별 멤버·std::get을 사용하세요.",
+    "bad": "#include <utility>\nint main() { auto [a,b] = std::pair<int,int>{0, 0}; return a+b; }",
+    "good": "#include <utility>\nint main() { std::pair<int,int> p{0, 0}; return p.first+p.second; }",
+    "keywords": [
+      "구조적 바인딩 버전",
+      "structured binding version"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/dcl.struct.bind"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "structured bindings only available",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++14"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++14"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 구조적 바인딩은 C++17 기능입니다.",
+      "C++17 이상을 사용하거나 개별 멤버·std::get을 사용하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp98",
+        "cpp03",
+        "cpp11",
+        "cpp14"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C++17",
+        "detail": "구조적 바인딩이 도입됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/dcl.struct.bind",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-consteval-before-cpp20",
+    "language": "cpp",
+    "category": "compile",
+    "name": "consteval before cpp20",
+    "messages": [
+      "‘consteval’ does not name a type"
+    ],
+    "title": "이전 C++ 모드에서 consteval 사용",
+    "cause": "즉시 함수 지정자 consteval은 C++20부터 지원합니다.",
+    "fix": "C++20 이상으로 빌드하거나 절대 컴파일 시간 평가 요구가 없다면 constexpr을 사용하세요.",
+    "bad": "consteval int twice(int n) { return n*2; }\nint main() { return twice(0); }",
+    "good": "constexpr int twice(int n) { return n*2; }\nint main() { return twice(0); }",
+    "keywords": [
+      "consteval 표준",
+      "consteval does not name a type"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/dcl.constexpr"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "‘consteval’ does not name a type",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 즉시 함수 지정자 consteval은 C++20부터 지원합니다.",
+      "C++20 이상으로 빌드하거나 절대 컴파일 시간 평가 요구가 없다면 constexpr을 사용하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp98",
+        "cpp03",
+        "cpp11",
+        "cpp14",
+        "cpp17"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C++20",
+        "detail": "즉시 함수와 consteval 지정자가 도입됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/dcl.constexpr",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-designator-order",
+    "language": "cpp",
+    "category": "compile",
+    "name": "designator order",
+    "messages": [
+      "designator order for field"
+    ],
+    "title": "지정 초기화 순서 불일치",
+    "cause": "C++ 지정 초기화자는 멤버 선언 순서를 따라야 합니다.",
+    "fix": "클래스 정의의 멤버 선언 순서대로 지정자를 배치하세요.",
+    "bad": "struct Point { int x; int y; };\nint main() { Point p{.y = 0, .x = 0}; return p.x + p.y; }",
+    "good": "struct Point { int x; int y; };\nint main() { Point p{.x = 0, .y = 0}; return p.x + p.y; }",
+    "keywords": [
+      "지정 초기화 순서",
+      "designator order"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/dcl.init.aggr"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "designator order for field",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++20"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++20"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C++ 지정 초기화자는 멤버 선언 순서를 따라야 합니다.",
+      "클래스 정의의 멤버 선언 순서대로 지정자를 배치하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp20",
+        "cpp23",
+        "cpp26"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C++20",
+        "detail": "C++ 지정 초기화가 도입됐습니다. C와 달리 선언 순서를 따라야 합니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/dcl.init.aggr",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-constraints-not-satisfied",
+    "language": "cpp",
+    "category": "compile",
+    "name": "constraints not satisfied",
+    "messages": [
+      "constraints not satisfied"
+    ],
+    "title": "템플릿 제약 조건 불충족",
+    "cause": "호출 인수가 함수 템플릿의 integral 컨셉을 충족하지 않습니다.",
+    "fix": "컴파일러가 표시한 제약과 타입을 확인하고 제약에 맞는 타입이나 적절한 오버로드를 선택하세요.",
+    "bad": "#include <concepts>\ntemplate<std::integral T> int apply(T n) { return n; }\nint main() { return apply(0.5); }",
+    "good": "#include <concepts>\ntemplate<std::integral T> int apply(T n) { return n; }\nint main() { return apply(0); }",
+    "keywords": [
+      "개념 제약",
+      "concepts constraints"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/temp.constr"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "constraints not satisfied",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++20"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++20"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 호출 인수가 함수 템플릿의 integral 컨셉을 충족하지 않습니다.",
+      "컴파일러가 표시한 제약과 타입을 확인하고 제약에 맞는 타입이나 적절한 오버로드를 선택하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp20",
+        "cpp23",
+        "cpp26"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C++20",
+        "detail": "컨셉 및 연관 제약 문법이 도입됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/temp.constr",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-ranges-before-cpp20",
+    "language": "cpp",
+    "category": "compile",
+    "name": "ranges before cpp20",
+    "messages": [
+      "‘std::ranges’ has not been declared"
+    ],
+    "title": "이전 C++ 모드에서 ranges 사용",
+    "cause": "표준 ranges 라이브러리는 C++20부터 제공됩니다.",
+    "fix": "지원되는 컴파일러와 표준 라이브러리에서 C++20을 선택하거나 기존 반복자 알고리즘을 쓰세요.",
+    "bad": "#include <algorithm>\n#include <array>\nint main() { std::array<int,2> a{1,0}; std::ranges::sort(a); return a[0]; }",
+    "good": "#include <algorithm>\n#include <array>\nint main() { std::array<int,2> a{1,0}; std::sort(a.begin(), a.end()); return a[0]; }",
+    "keywords": [
+      "ranges 없음",
+      "ranges not declared"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/range.factory"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "‘std::ranges’ has not been declared",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 표준 ranges 라이브러리는 C++20부터 제공됩니다.",
+      "지원되는 컴파일러와 표준 라이브러리에서 C++20을 선택하거나 기존 반복자 알고리즘을 쓰세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp98",
+        "cpp03",
+        "cpp11",
+        "cpp14",
+        "cpp17"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C++20",
+        "detail": "Ranges 라이브러리가 표준에 추가됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/range.factory",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-reference-member-uninitialized",
+    "language": "cpp",
+    "category": "compile",
+    "name": "reference member uninitialized",
+    "messages": [
+      "is uninitialized reference"
+    ],
+    "title": "참조 멤버 초기화 누락",
+    "cause": "참조 멤버는 생성될 때 유효한 객체에 바인딩돼야 합니다.",
+    "fix": "초기화 목록 또는 집계 초기화에 수명이 충분한 대상을 전달하세요.",
+    "bad": "struct Holder { const int& value; };\nint main() { Holder h{}; return h.value; }",
+    "good": "struct Holder { const int& value; };\nint main() { int value = 0; Holder h{value}; return h.value; }",
+    "keywords": [
+      "참조 멤버 수명",
+      "uninitialized reference"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/dcl.init.ref"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "is uninitialized reference",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 참조 멤버는 생성될 때 유효한 객체에 바인딩돼야 합니다.",
+      "초기화 목록 또는 집계 초기화에 수명이 충분한 대상을 전달하세요."
+    ]
+  },
+  {
+    "id": "cpp-incomplete-object-definition",
+    "language": "cpp",
+    "category": "compile",
+    "name": "incomplete object definition",
+    "messages": [
+      "has incomplete type and cannot be defined"
+    ],
+    "title": "정의가 없는 타입의 객체 선언",
+    "cause": "앞선 선언만 있고 클래스 정의는 현재 번역 단위에서 보이지 않습니다.",
+    "fix": "객체를 정의하기 전에 클래스 정의가 있는 헤더를 포함하거나 선언 위치를 옮기세요.",
+    "bad": "struct Node;\nint main() { Node x; }",
+    "good": "struct Node { int n; };\nint main() { Node x{}; return x.n; }",
+    "keywords": [
+      "불완전 객체 타입",
+      "incomplete class"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/basic.types.general"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "has incomplete type and cannot be defined",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 앞선 선언만 있고 클래스 정의는 현재 번역 단위에서 보이지 않습니다.",
+      "객체를 정의하기 전에 클래스 정의가 있는 헤더를 포함하거나 선언 위치를 옮기세요."
+    ]
+  },
+  {
+    "id": "cpp-std-thread-copy",
+    "language": "cpp",
+    "category": "compile",
+    "name": "std thread copy",
+    "messages": [
+      "std::thread::thread(const std::thread&)"
+    ],
+    "title": "복사할 수 없는 std::thread",
+    "cause": "std::thread의 복사 생성자가 삭제되어 있습니다.",
+    "fix": "스레드 핸들의 소유권을 이동하거나 참조를 사용하세요. 소유 객체 소멸 전에 join 또는 detach 조건을 확인하세요.",
+    "bad": "#include <thread>\nint main() { std::thread a; std::thread b = a; }",
+    "good": "#include <thread>\n#include <utility>\nint main() { std::thread a; std::thread b = std::move(a); }",
+    "keywords": [
+      "스레드 복사",
+      "thread deleted copy"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/thread.thread.constr"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::thread::thread(const std::thread&)",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "cpp": "c++17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c++17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. std::thread의 복사 생성자가 삭제되어 있습니다.",
+      "스레드 핸들의 소유권을 이동하거나 참조를 사용하세요. 소유 객체 소멸 전에 join 또는 detach 조건을 확인하세요."
+    ]
+  },
+  {
+    "id": "cpp-auto-ptr-removed",
+    "language": "cpp",
+    "category": "compile",
+    "name": "auto ptr removed",
+    "messages": [
+      "std::auto_ptr"
+    ],
+    "title": "표준 라이브러리의 auto_ptr 제거",
+    "cause": "auto_ptr는 C++11에서 사용 중단 권고 후 C++17에서 제거됐습니다. 일부 표준 라이브러리는 확장으로 제공할 수 있습니다.",
+    "fix": "유일 소유권에는 std::unique_ptr를 사용하고 소유권 이전에는 std::move를 명시하세요.",
+    "bad": "#include <memory>\nstd::auto_ptr<int> example;",
+    "good": "#include <memory>\nstd::unique_ptr<int> example;",
+    "keywords": [
+      "auto_ptr 삭제",
+      "auto ptr removed"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.depr"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::auto_ptr",
+      "mode": "compile",
+      "status": "definition-reviewed"
+    },
+    "versions": [
+      "공식 정의 확인"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. auto_ptr는 C++11에서 사용 중단 권고 후 C++17에서 제거됐습니다. 일부 표준 라이브러리는 확장으로 제공할 수 있습니다.",
+      "유일 소유권에는 std::unique_ptr를 사용하고 소유권 이전에는 std::move를 명시하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "cpp17",
+        "cpp20",
+        "cpp23",
+        "cpp26"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "deprecated",
+        "version": "C++11",
+        "detail": "auto_ptr가 사용 중단 권고에 포함됐습니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.depr",
+        "product": "C++"
+      },
+      {
+        "action": "removed",
+        "version": "C++17",
+        "detail": "표준에서 제거됐으며 일부 라이브러리 구현은 확장으로 유지합니다.",
+        "source": "https://timsong-cpp.github.io/cppwp/n4950/diff.cpp14.depr",
+        "product": "C++"
+      }
+    ]
+  },
+  {
+    "id": "cpp-std-bad-alloc",
+    "language": "cpp",
+    "category": "compile",
+    "name": "std bad alloc",
+    "messages": [
+      "std::bad_alloc"
+    ],
+    "title": "C++ 동적 메모리 할당 실패",
+    "cause": "기본 throwing new가 요청 메모리를 확보할 수 없을 때 std::bad_alloc을 던질 수 있습니다.",
+    "fix": "요청 크기와 메모리 사용량을 확인하고 처리 단위를 줄이거나 프로그램 경계에서 적절히 보고하세요.",
+    "bad": "",
+    "good": "",
+    "keywords": [
+      "동적 메모리 할당 실패",
+      "bad alloc"
+    ],
+    "environment": "GCC 14.2.0 / C++17",
+    "sources": [
+      "https://timsong-cpp.github.io/cppwp/n4950/new.badalloc"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "std::bad_alloc",
+      "mode": "compile",
+      "status": "definition-reviewed"
+    },
+    "versions": [
+      "공식 정의 확인"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 기본 throwing new가 요청 메모리를 확보할 수 없을 때 std::bad_alloc을 던질 수 있습니다.",
+      "요청 크기와 메모리 사용량을 확인하고 처리 단위를 줄이거나 프로그램 경계에서 적절히 보고하세요."
+    ]
+  }
+]

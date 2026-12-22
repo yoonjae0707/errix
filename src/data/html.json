@@ -1,0 +1,4233 @@
+[
+  {
+    "id": "html-alt",
+    "language": "html",
+    "category": "validation",
+    "name": "missing alt",
+    "messages": [
+      "An “img” element must have an “alt” attribute"
+    ],
+    "title": "이미지 대체 텍스트 누락",
+    "cause": "정보를 전달하는 이미지에 대체 텍스트가 없습니다.",
+    "fix": "이미지의 의미를 설명하는 alt를 추가하세요.",
+    "bad": "<img src=\"chart.png\">",
+    "good": "<img src=\"chart.png\" alt=\"월별 방문자가 증가한 그래프\">",
+    "keywords": [
+      "대체 텍스트",
+      "이미지 대체",
+      "alt attribute",
+      "missing alt"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/images.html#alt"
+    ],
+    "verification": {
+      "pattern": "must have an “alt” attribute",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 정보를 전달하는 이미지에 대체 텍스트가 없습니다.",
+      "이미지의 의미를 설명하는 alt를 추가하세요."
+    ],
+    "patterns": [
+      {
+        "text": "An “img” element must have an “alt” attribute",
+        "status": "observed"
+      }
+    ]
+  },
+  {
+    "id": "html-duplicate-id",
+    "language": "html",
+    "category": "validation",
+    "name": "duplicate ID",
+    "messages": [
+      "Duplicate ID “intro”."
+    ],
+    "title": "중복 ID",
+    "cause": "같은 문서 트리에 동일한 id가 여럿 있습니다.",
+    "fix": "각 요소에 고유한 ID를 부여하세요.",
+    "bad": "<p id=\"intro\">A</p><p id=\"intro\">B</p>",
+    "good": "<p id=\"intro\">A</p><p id=\"details\">B</p>",
+    "keywords": [
+      "중복 아이디",
+      "중복 id",
+      "duplicate identifier"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute"
+    ],
+    "verification": {
+      "pattern": "Duplicate ID",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 같은 문서 트리에 동일한 id가 여럿 있습니다.",
+      "각 요소에 고유한 ID를 부여하세요."
+    ],
+    "patterns": [
+      {
+        "text": "Duplicate ID",
+        "status": "observed"
+      }
+    ]
+  },
+  {
+    "id": "html-stray-end",
+    "language": "html",
+    "category": "validation",
+    "name": "stray end tag",
+    "messages": [
+      "Stray end tag “div”."
+    ],
+    "title": "대응하는 시작 태그 없음",
+    "cause": "열리지 않은 div를 닫았습니다.",
+    "fix": "불필요한 닫는 태그를 제거하거나 시작 태그와 짝을 맞추세요.",
+    "bad": "<p>Hi</p></div>",
+    "good": "<div><p>Hi</p></div>",
+    "keywords": [
+      "닫는 태그",
+      "여분 종료 태그",
+      "stray closing tag"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody"
+    ],
+    "verification": {
+      "pattern": "Stray end tag",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 열리지 않은 div를 닫았습니다.",
+      "불필요한 닫는 태그를 제거하거나 시작 태그와 짝을 맞추세요."
+    ],
+    "patterns": [
+      {
+        "text": "Stray end tag",
+        "status": "observed"
+      }
+    ]
+  },
+  {
+    "id": "html-unclosed",
+    "language": "html",
+    "category": "validation",
+    "name": "unclosed element",
+    "messages": [
+      "Unclosed element “div”."
+    ],
+    "title": "닫히지 않은 요소",
+    "cause": "종료 태그가 필요한 div가 닫히지 않았습니다.",
+    "fix": "적절한 위치에 div 종료 태그를 추가하세요.",
+    "bad": "<div>Hi",
+    "good": "<div>Hi</div>",
+    "keywords": [
+      "태그 미닫힘",
+      "닫지 않은 태그",
+      "닫히지 않은 태그",
+      "unclosed tag"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/syntax.html#optional-tags"
+    ],
+    "verification": {
+      "pattern": "Unclosed element",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 종료 태그가 필요한 div가 닫히지 않았습니다.",
+      "적절한 위치에 div 종료 태그를 추가하세요."
+    ],
+    "patterns": [
+      {
+        "text": "Unclosed element",
+        "status": "observed"
+      }
+    ]
+  },
+  {
+    "id": "html-attribute",
+    "language": "html",
+    "category": "validation",
+    "name": "duplicate attribute",
+    "messages": [
+      "Duplicate attribute “class”."
+    ],
+    "title": "중복 속성",
+    "cause": "한 시작 태그 안에 동일한 속성이 두 번 쓰였습니다.",
+    "fix": "여러 클래스는 하나의 class 속성 안에 공백으로 구분하세요.",
+    "bad": "<p class=\"a\" class=\"b\">Hi</p>",
+    "good": "<p class=\"a b\">Hi</p>",
+    "keywords": [
+      "속성 중복",
+      "클래스 중복",
+      "duplicate attribute"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-duplicate-attribute"
+    ],
+    "verification": {
+      "pattern": "Duplicate attribute",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 한 시작 태그 안에 동일한 속성이 두 번 쓰였습니다.",
+      "여러 클래스는 하나의 class 속성 안에 공백으로 구분하세요."
+    ],
+    "spec_ids": [
+      "parse-error-duplicate-attribute"
+    ],
+    "patterns": [
+      {
+        "text": "Duplicate attribute",
+        "status": "observed"
+      }
+    ]
+  },
+  {
+    "id": "html-title",
+    "language": "html",
+    "category": "validation",
+    "name": "missing title",
+    "messages": [
+      "Element “head” is missing a required instance of child element “title”."
+    ],
+    "title": "문서 제목 누락",
+    "cause": "일반적인 독립 문서의 head에 title이 없습니다.",
+    "fix": "문서를 설명하는 title을 head에 추가하세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head></head><body>Hi</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><title>문서</title></head><body>Hi</body></html>",
+    "keywords": [
+      "제목 누락",
+      "문서 제목",
+      "missing title",
+      "required title"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/semantics.html#the-title-element"
+    ],
+    "verification": {
+      "pattern": "missing a required instance of child element “title”",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 일반적인 독립 문서의 head에 title이 없습니다.",
+      "문서를 설명하는 title을 head에 추가하세요."
+    ]
+  },
+  {
+    "id": "html-doctype",
+    "language": "html",
+    "category": "validation",
+    "name": "missing doctype",
+    "messages": [
+      "Start tag seen without seeing a doctype first."
+    ],
+    "title": "문서 유형 선언 누락",
+    "cause": "문서 맨 앞에 HTML doctype이 없습니다.",
+    "fix": "문서 시작에 <!doctype html>을 추가하세요.",
+    "bad": "<html lang=\"ko\"><head><title>문서</title></head><body>Hi</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><title>문서</title></head><body>Hi</body></html>",
+    "keywords": [
+      "독타입 누락",
+      "문서 유형",
+      "doctype missing"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/syntax.html#the-doctype"
+    ],
+    "verification": {
+      "pattern": "without seeing a doctype first",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 문서 맨 앞에 HTML doctype이 없습니다.",
+      "문서 시작에 <!doctype html>을 추가하세요."
+    ]
+  },
+  {
+    "id": "html-button-type",
+    "language": "html",
+    "category": "validation",
+    "name": "invalid button type",
+    "messages": [
+      "Bad value “unknown” for attribute “type” on element “button”."
+    ],
+    "title": "잘못된 버튼 타입",
+    "cause": "button의 type에 정의되지 않은 값을 썼습니다.",
+    "fix": "용도에 맞게 button, submit, reset 중 하나를 지정하세요.",
+    "bad": "<button type=\"unknown\">Hi</button>",
+    "good": "<button type=\"button\">Hi</button>",
+    "keywords": [
+      "버튼 타입",
+      "button type",
+      "invalid attribute value"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type"
+    ],
+    "verification": {
+      "pattern": "Bad value “unknown” for attribute “type”",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. button의 type에 정의되지 않은 값을 썼습니다.",
+      "용도에 맞게 button, submit, reset 중 하나를 지정하세요."
+    ]
+  },
+  {
+    "id": "html-nested-anchor",
+    "language": "html",
+    "category": "validation",
+    "name": "nested anchor",
+    "messages": [
+      "Start tag “a” seen but an element of the same type was already open."
+    ],
+    "title": "링크 중첩",
+    "cause": "a 요소 내부에 새 a를 열었습니다.",
+    "fix": "링크를 각각 독립된 요소로 배치하세요.",
+    "bad": "<a href=\"/a\">A <a href=\"/b\">B</a></a>",
+    "good": "<a href=\"/a\">A</a> <a href=\"/b\">B</a>",
+    "keywords": [
+      "링크 중첩",
+      "a 태그 중첩",
+      "nested link"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element"
+    ],
+    "verification": {
+      "pattern": "same type was already open",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. a 요소 내부에 새 a를 열었습니다.",
+      "링크를 각각 독립된 요소로 배치하세요."
+    ]
+  },
+  {
+    "id": "html-list-child",
+    "language": "html",
+    "category": "validation",
+    "name": "invalid list child",
+    "messages": [
+      "Element “div” not allowed as child of element “ul” in this context."
+    ],
+    "title": "목록의 잘못된 자식 요소",
+    "cause": "ul에 항목을 li로 감싸지 않고 넣었습니다.",
+    "fix": "각 목록 항목을 li로 배치하세요.",
+    "bad": "<ul><div>Hi</div></ul>",
+    "good": "<ul><li>Hi</li></ul>",
+    "keywords": [
+      "목록 자식",
+      "리스트 항목",
+      "ul child",
+      "invalid list child"
+    ],
+    "environment": "WHATWG HTML / Nu Html Checker",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element"
+    ],
+    "verification": {
+      "pattern": "not allowed as child of element “ul”",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. ul에 항목을 li로 감싸지 않고 넣었습니다.",
+      "각 목록 항목을 li로 배치하세요."
+    ]
+  },
+  {
+    "id": "html-abrupt-closing-of-empty-comment",
+    "language": "html",
+    "category": "parsing",
+    "name": "abrupt-closing-of-empty-comment",
+    "messages": [
+      "Premature end of comment. Use “-->” to end a comment properly."
+    ],
+    "title": "빈 주석이 갑자기 닫힘",
+    "cause": "Nu Html Checker가 예제에서 ‘빈 주석이 갑자기 닫힘’ 진단을 출력합니다.",
+    "fix": "빈 주석도 여는 기호와 닫는 기호를 모두 사용하세요.",
+    "bad": "<!-->",
+    "good": "<!---->",
+    "keywords": [
+      "빈 주석이 갑자기 닫힘",
+      "abrupt closing of empty comment"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Premature end of comment. Use “-->” to end a comment properly.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 빈 주석이 갑자기 닫힘.",
+      "빈 주석도 여는 기호와 닫는 기호를 모두 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-abrupt-closing-of-empty-comment"
+    ]
+  },
+  {
+    "id": "html-abrupt-doctype-public-identifier",
+    "language": "html",
+    "category": "parsing",
+    "name": "abrupt-doctype-public-identifier",
+    "messages": [
+      "“>” in public identifier."
+    ],
+    "title": "공개 식별자 인용부호 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘공개 식별자 인용부호 누락’ 진단을 출력합니다.",
+    "fix": "HTML 문서에 단순한 <!doctype html>을 사용하세요.",
+    "bad": "<!DOCTYPE html PUBLIC \"label><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "공개 식별자 인용부호 누락",
+      "abrupt doctype public identifier"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "“>” in public identifier.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 공개 식별자 인용부호 누락.",
+      "HTML 문서에 단순한 <!doctype html>을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-abrupt-doctype-public-identifier"
+    ]
+  },
+  {
+    "id": "html-abrupt-doctype-system-identifier",
+    "language": "html",
+    "category": "parsing",
+    "name": "abrupt-doctype-system-identifier",
+    "messages": [
+      "“>” in system identifier."
+    ],
+    "title": "시스템 식별자 인용부호 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘시스템 식별자 인용부호 누락’ 진단을 출력합니다.",
+    "fix": "레거시 식별자를 제거하거나 인용부호를 닫으세요.",
+    "bad": "<!DOCTYPE html SYSTEM \"about:legacy-compat><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "시스템 식별자 인용부호 누락",
+      "abrupt doctype system identifier"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "“>” in system identifier.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 시스템 식별자 인용부호 누락.",
+      "레거시 식별자를 제거하거나 인용부호를 닫으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-abrupt-doctype-system-identifier"
+    ]
+  },
+  {
+    "id": "html-absence-of-digits-in-numeric-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "absence-of-digits-in-numeric-character-reference",
+    "messages": [
+      "No digits after “”."
+    ],
+    "title": "숫자 문자 참조의 숫자 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘숫자 문자 참조의 숫자 누락’ 진단을 출력합니다.",
+    "fix": "문자 그대로 보여 주려면 앰퍼샌드를 &amp;로 쓰세요.",
+    "bad": "&#x;",
+    "good": "&amp;#x;",
+    "keywords": [
+      "숫자 문자 참조의 숫자 누락",
+      "absence of digits in numeric character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No digits after “”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 숫자 문자 참조의 숫자 누락.",
+      "문자 그대로 보여 주려면 앰퍼샌드를 &amp;로 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-absence-of-digits-in-numeric-character-reference"
+    ]
+  },
+  {
+    "id": "html-character-reference-outside-unicode-range",
+    "language": "html",
+    "category": "parsing",
+    "name": "character-reference-outside-unicode-range",
+    "messages": [
+      "Character reference outside the permissible Unicode range."
+    ],
+    "title": "유니코드 범위를 벗어난 문자 참조",
+    "cause": "Nu Html Checker가 예제에서 ‘유니코드 범위를 벗어난 문자 참조’ 진단을 출력합니다.",
+    "fix": "U+10FFFF 이하의 유효한 코드 포인트를 지정하세요.",
+    "bad": "&#x110000;",
+    "good": "&#x1F600;",
+    "keywords": [
+      "유니코드 범위를 벗어난 문자 참조",
+      "character reference outside unicode range"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Character reference outside the permissible Unicode range.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 유니코드 범위를 벗어난 문자 참조.",
+      "U+10FFFF 이하의 유효한 코드 포인트를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-character-reference-outside-unicode-range"
+    ]
+  },
+  {
+    "id": "html-control-character-in-input-stream",
+    "language": "html",
+    "category": "parsing",
+    "name": "control-character-in-input-stream",
+    "messages": [
+      "Forbidden code point U+0001."
+    ],
+    "title": "입력 스트림의 제어 문자",
+    "cause": "Nu Html Checker가 예제에서 ‘입력 스트림의 제어 문자’ 진단을 출력합니다.",
+    "fix": "문서에서 C0 제어 문자를 제거하세요.",
+    "bad": "A\u0001B",
+    "good": "AB",
+    "keywords": [
+      "입력 스트림의 제어 문자",
+      "control character in input stream"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-in-input-stream",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Forbidden code point U+0001.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 입력 스트림의 제어 문자.",
+      "문서에서 C0 제어 문자를 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-control-character-in-input-stream"
+    ]
+  },
+  {
+    "id": "html-control-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "control-character-reference",
+    "messages": [
+      "A numeric character reference expanded to the C1 controls range."
+    ],
+    "title": "제어 문자에 대한 참조",
+    "cause": "Nu Html Checker가 예제에서 ‘제어 문자에 대한 참조’ 진단을 출력합니다.",
+    "fix": "의도한 유니코드 문자 값을 직접 지정하세요.",
+    "bad": "&#x80;",
+    "good": "&#x20AC;",
+    "keywords": [
+      "제어 문자에 대한 참조",
+      "control character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "A numeric character reference expanded to the C1 controls range.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 제어 문자에 대한 참조.",
+      "의도한 유니코드 문자 값을 직접 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-control-character-reference"
+    ]
+  },
+  {
+    "id": "html-disallowed-processing-instruction-target",
+    "language": "html",
+    "category": "parsing",
+    "name": "disallowed-processing-instruction-target",
+    "messages": [
+      "Saw “<?”. Probable cause: Attempt to use an XML processing instruction in HTML. (XML processing instructions are not supported in HTML.)"
+    ],
+    "title": "허용되지 않는 처리 명령 대상",
+    "cause": "Nu Html Checker가 예제에서 ‘허용되지 않는 처리 명령 대상’ 진단을 출력합니다.",
+    "fix": "HTML에서는 XML 선언을 생략하세요.",
+    "bad": "<?xml version=\"1.0\"?>",
+    "good": "<!-- 문서 -->",
+    "keywords": [
+      "허용되지 않는 처리 명령 대상",
+      "disallowed processing instruction target"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-disallowed-processing-instruction-target",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw “<?”. Probable cause: Attempt to use an XML processing instruction in HTML. (XML processing instructions are not supported in HTML.)",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 허용되지 않는 처리 명령 대상.",
+      "HTML에서는 XML 선언을 생략하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-disallowed-processing-instruction-target"
+    ]
+  },
+  {
+    "id": "html-end-tag-with-attributes",
+    "language": "html",
+    "category": "parsing",
+    "name": "end-tag-with-attributes",
+    "messages": [
+      "End tag had attributes."
+    ],
+    "title": "종료 태그에 속성 사용",
+    "cause": "Nu Html Checker가 예제에서 ‘종료 태그에 속성 사용’ 진단을 출력합니다.",
+    "fix": "속성은 시작 태그로 옮기거나 제거하세요.",
+    "bad": "<p>예제</p id=\"end\">",
+    "good": "<p>예제</p>",
+    "keywords": [
+      "종료 태그에 속성 사용",
+      "end tag with attributes"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-attributes",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End tag had attributes.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 종료 태그에 속성 사용.",
+      "속성은 시작 태그로 옮기거나 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-end-tag-with-attributes"
+    ]
+  },
+  {
+    "id": "html-end-tag-with-trailing-solidus",
+    "language": "html",
+    "category": "parsing",
+    "name": "end-tag-with-trailing-solidus",
+    "messages": [
+      "Stray “/” at the end of an end tag."
+    ],
+    "title": "종료 태그 뒤의 슬래시",
+    "cause": "Nu Html Checker가 예제에서 ‘종료 태그 뒤의 슬래시’ 진단을 출력합니다.",
+    "fix": "종료 태그의 이름 앞에만 슬래시를 쓰세요.",
+    "bad": "<div>예제</div/>",
+    "good": "<div>예제</div>",
+    "keywords": [
+      "종료 태그 뒤의 슬래시",
+      "end tag with trailing solidus"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-trailing-solidus",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Stray “/” at the end of an end tag.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 종료 태그 뒤의 슬래시.",
+      "종료 태그의 이름 앞에만 슬래시를 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-end-tag-with-trailing-solidus"
+    ]
+  },
+  {
+    "id": "html-eof-before-tag-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-before-tag-name",
+    "messages": [
+      "End of file after “<”."
+    ],
+    "title": "태그 이름 앞에서 파일 끝",
+    "cause": "Nu Html Checker가 예제에서 ‘태그 이름 앞에서 파일 끝’ 진단을 출력합니다.",
+    "fix": "리터럴 <를 &lt;로 표기하거나 태그를 완성하세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body></body></html><",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>&lt;</body></html>",
+    "keywords": [
+      "태그 이름 앞에서 파일 끝",
+      "eof before tag name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-before-tag-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End of file after “<”.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 태그 이름 앞에서 파일 끝.",
+      "리터럴 <를 &lt;로 표기하거나 태그를 완성하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-eof-before-tag-name"
+    ]
+  },
+  {
+    "id": "html-eof-in-comment",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-comment",
+    "messages": [
+      "End of file inside comment."
+    ],
+    "title": "주석 안에서 파일 끝",
+    "cause": "Nu Html Checker가 예제에서 ‘주석 안에서 파일 끝’ 진단을 출력합니다.",
+    "fix": "주석 끝에 -->를 추가하세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body></body></html><!-- 미완성",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body></body></html><!-- 완료 -->",
+    "keywords": [
+      "주석 안에서 파일 끝",
+      "eof in comment"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-comment",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End of file inside comment.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 주석 안에서 파일 끝.",
+      "주석 끝에 -->를 추가하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-comment"
+    ]
+  },
+  {
+    "id": "html-eof-in-doctype",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-doctype",
+    "messages": [
+      "End of file inside doctype."
+    ],
+    "title": "doctype 안에서 파일 끝",
+    "cause": "Nu Html Checker가 예제에서 ‘doctype 안에서 파일 끝’ 진단을 출력합니다.",
+    "fix": "파일 시작에 완전한 <!doctype html> 선언을 쓰세요.",
+    "bad": "<!DOCTYPE html",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "doctype 안에서 파일 끝",
+      "eof in doctype"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-doctype",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End of file inside doctype.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. doctype 안에서 파일 끝.",
+      "파일 시작에 완전한 <!doctype html> 선언을 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-doctype"
+    ]
+  },
+  {
+    "id": "html-eof-in-script-html-comment-like-text",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-script-html-comment-like-text",
+    "messages": [
+      "End of file seen when expecting text or an end tag."
+    ],
+    "title": "스크립트 주석 형태의 텍스트 중 파일 끝",
+    "cause": "Nu Html Checker가 예제에서 ‘스크립트 주석 형태의 텍스트 중 파일 끝’ 진단을 출력합니다.",
+    "fix": "스크립트를 닫고 레거시 HTML 주석 구문을 제거하세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body><script><!--\n",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body><script>const value = 1;</script></body></html>",
+    "keywords": [
+      "스크립트 주석 형태의 텍스트 중 파일 끝",
+      "eof in script html comment like text"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-script-html-comment-like-text",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End of file seen when expecting text or an end tag.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 스크립트 주석 형태의 텍스트 중 파일 끝.",
+      "스크립트를 닫고 레거시 HTML 주석 구문을 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-script-html-comment-like-text"
+    ]
+  },
+  {
+    "id": "html-eof-in-tag",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-tag",
+    "messages": [
+      "End of file reached when inside an attribute value. Ignoring tag."
+    ],
+    "title": "태그 안에서 파일 끝",
+    "cause": "Nu Html Checker가 예제에서 ‘태그 안에서 파일 끝’ 진단을 출력합니다.",
+    "fix": "속성의 인용부호와 태그를 완료하세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body></body></html><div id=\"a",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body><div id=\"a\">예제</div></body></html>",
+    "keywords": [
+      "태그 안에서 파일 끝",
+      "eof in tag"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-tag",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "End of file reached when inside an attribute value. Ignoring tag.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "End of file reached when inside an attribute value",
+        "status": "observed"
+      },
+      {
+        "text": "End of file reached when inside an attribute name",
+        "status": "documented",
+        "source": "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java#L644"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 태그 안에서 파일 끝.",
+      "속성의 인용부호와 태그를 완료하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-tag"
+    ]
+  },
+  {
+    "id": "html-incorrectly-opened-comment",
+    "language": "html",
+    "category": "parsing",
+    "name": "incorrectly-opened-comment",
+    "messages": [
+      "Bogus comment."
+    ],
+    "title": "잘못 열린 주석",
+    "cause": "HTML에서 인식되지 않는 <! 구문을 썼습니다. Nu는 잘못된 주석 시작과 HTML 본문의 CDATA를 같은 메시지로 보고합니다.",
+    "fix": "주석은 <!--로 시작하세요. HTML 본문의 CDATA는 일반 텍스트나 이스케이프된 텍스트로 바꾸세요.",
+    "bad": "<!note>",
+    "good": "<!-- note -->",
+    "keywords": [
+      "잘못 열린 주석",
+      "incorrectly opened comment"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-opened-comment",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bogus comment.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "cdata-in-html-content",
+        "status": "documented",
+        "source": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 잘못 열린 주석.",
+      "주석은 <!--로 시작하세요. HTML 본문의 CDATA는 일반 텍스트나 이스케이프된 텍스트로 바꾸세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-incorrectly-opened-comment",
+      "parse-error-cdata-in-html-content"
+    ]
+  },
+  {
+    "id": "html-invalid-character-sequence-after-doctype-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "invalid-character-sequence-after-doctype-name",
+    "messages": [
+      "Bogus doctype."
+    ],
+    "title": "doctype 이름 뒤 잘못된 문자열",
+    "cause": "doctype 이름이나 식별자 주변에 허용되지 않는 문자가 있습니다. Nu는 여러 doctype 구문 오류를 같은 메시지로 보고합니다.",
+    "fix": "HTML 문서에 <!doctype html>을 쓰세요. 레거시 식별자가 필요한 경우 인용부호와 식별자 경계를 확인하세요.",
+    "bad": "<!doctype html xyz><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "doctype 이름 뒤 잘못된 문자열",
+      "invalid character sequence after doctype name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-character-sequence-after-doctype-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bogus doctype.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "missing-quote-before-doctype-public-identifier",
+        "status": "documented",
+        "source": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-public-identifier"
+      },
+      {
+        "text": "missing-quote-before-doctype-system-identifier",
+        "status": "documented",
+        "source": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-system-identifier"
+      },
+      {
+        "text": "unexpected-character-after-doctype-system-identifier",
+        "status": "documented",
+        "source": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-after-doctype-system-identifier"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. doctype 이름 뒤 잘못된 문자열.",
+      "HTML 문서에 <!doctype html>을 쓰세요. 레거시 식별자가 필요한 경우 인용부호와 식별자 경계를 확인하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-invalid-character-sequence-after-doctype-name",
+      "parse-error-missing-quote-before-doctype-public-identifier",
+      "parse-error-missing-quote-before-doctype-system-identifier",
+      "parse-error-unexpected-character-after-doctype-system-identifier"
+    ]
+  },
+  {
+    "id": "html-invalid-first-character-of-tag-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "invalid-first-character-of-tag-name",
+    "messages": [
+      "Bad character “1” after “<”. Probable cause: Unescaped “<”. Try escaping it as “&lt;”."
+    ],
+    "title": "태그 이름의 첫 글자 오류",
+    "cause": "Nu Html Checker가 예제에서 ‘태그 이름의 첫 글자 오류’ 진단을 출력합니다.",
+    "fix": "텍스트면 <를 &lt;로 바꾸세요.",
+    "bad": "<1>",
+    "good": "&lt;1&gt;",
+    "keywords": [
+      "태그 이름의 첫 글자 오류",
+      "invalid first character of tag name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-tag-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad character “1” after “<”. Probable cause: Unescaped “<”. Try escaping it as “&lt;”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "Probable cause: Unescaped “<”. Try escaping it as “&lt;”.",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 태그 이름의 첫 글자 오류.",
+      "텍스트면 <를 &lt;로 바꾸세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-invalid-first-character-of-tag-name"
+    ]
+  },
+  {
+    "id": "html-missing-attribute-value",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-attribute-value",
+    "messages": [
+      "Attribute value missing."
+    ],
+    "title": "속성 값 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘속성 값 누락’ 진단을 출력합니다.",
+    "fix": "등호 뒤에 인용부호로 감싼 값을 넣으세요.",
+    "bad": "<p title=>예제</p>",
+    "good": "<p title=\"설명\">예제</p>",
+    "keywords": [
+      "속성 값 누락",
+      "missing attribute value"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-attribute-value",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Attribute value missing.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 속성 값 누락.",
+      "등호 뒤에 인용부호로 감싼 값을 넣으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-attribute-value"
+    ]
+  },
+  {
+    "id": "html-missing-doctype-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-doctype-name",
+    "messages": [
+      "Nameless doctype."
+    ],
+    "title": "doctype 이름 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘doctype 이름 누락’ 진단을 출력합니다.",
+    "fix": "doctype의 이름을 html로 지정하세요.",
+    "bad": "<!doctype><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "doctype 이름 누락",
+      "missing doctype name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Nameless doctype.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. doctype 이름 누락.",
+      "doctype의 이름을 html로 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-doctype-name"
+    ]
+  },
+  {
+    "id": "html-missing-doctype-public-identifier",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-doctype-public-identifier",
+    "messages": [
+      "Expected a public identifier but the doctype ended."
+    ],
+    "title": "doctype 공개 식별자 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘doctype 공개 식별자 누락’ 진단을 출력합니다.",
+    "fix": "PUBLIC 키워드가 필요 없다면 단순 doctype을 사용하세요.",
+    "bad": "<!doctype html PUBLIC><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "doctype 공개 식별자 누락",
+      "missing doctype public identifier"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-public-identifier",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Expected a public identifier but the doctype ended.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. doctype 공개 식별자 누락.",
+      "PUBLIC 키워드가 필요 없다면 단순 doctype을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-doctype-public-identifier"
+    ]
+  },
+  {
+    "id": "html-missing-end-tag-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-end-tag-name",
+    "messages": [
+      "Saw “</>”. Probable causes: Unescaped “<” (escape as “&lt;”) or mistyped end tag."
+    ],
+    "title": "종료 태그 이름 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘종료 태그 이름 누락’ 진단을 출력합니다.",
+    "fix": "종료 태그에 일치하는 요소 이름을 쓰거나 제거하세요.",
+    "bad": "</>",
+    "good": "<!-- 빈 마커 -->",
+    "keywords": [
+      "종료 태그 이름 누락",
+      "missing end tag name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-end-tag-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw “</>”. Probable causes: Unescaped “<” (escape as “&lt;”) or mistyped end tag.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 종료 태그 이름 누락.",
+      "종료 태그에 일치하는 요소 이름을 쓰거나 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-end-tag-name"
+    ]
+  },
+  {
+    "id": "html-missing-semicolon-after-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-semicolon-after-character-reference",
+    "messages": [
+      "Character reference was not terminated by a semicolon."
+    ],
+    "title": "문자 참조 끝 세미콜론 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘문자 참조 끝 세미콜론 누락’ 진단을 출력합니다.",
+    "fix": "문자 참조 뒤에 세미콜론을 넣으세요.",
+    "bad": "&#169 2026",
+    "good": "&#169; 2026",
+    "keywords": [
+      "문자 참조 끝 세미콜론 누락",
+      "missing semicolon after character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-semicolon-after-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Character reference was not terminated by a semicolon.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 문자 참조 끝 세미콜론 누락.",
+      "문자 참조 뒤에 세미콜론을 넣으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-semicolon-after-character-reference"
+    ]
+  },
+  {
+    "id": "html-missing-whitespace-after-doctype-public-keyword",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-whitespace-after-doctype-public-keyword",
+    "messages": [
+      "No space between the doctype “PUBLIC” keyword and the quote."
+    ],
+    "title": "PUBLIC 키워드 뒤 공백 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘PUBLIC 키워드 뒤 공백 누락’ 진단을 출력합니다.",
+    "fix": "PUBLIC과 식별자 사이에 공백을 쓰거나 단순 doctype을 사용하세요.",
+    "bad": "<!doctype html PUBLIC\"note\"><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "PUBLIC 키워드 뒤 공백 누락",
+      "missing whitespace after doctype public keyword"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-public-keyword",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No space between the doctype “PUBLIC” keyword and the quote.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. PUBLIC 키워드 뒤 공백 누락.",
+      "PUBLIC과 식별자 사이에 공백을 쓰거나 단순 doctype을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-whitespace-after-doctype-public-keyword"
+    ]
+  },
+  {
+    "id": "html-missing-whitespace-after-doctype-system-keyword",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-whitespace-after-doctype-system-keyword",
+    "messages": [
+      "No space between the doctype “SYSTEM” keyword and the quote."
+    ],
+    "title": "SYSTEM 키워드 뒤 공백 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘SYSTEM 키워드 뒤 공백 누락’ 진단을 출력합니다.",
+    "fix": "SYSTEM과 식별자 사이에 공백을 쓰세요.",
+    "bad": "<!doctype html SYSTEM\"about:legacy-compat\"><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "SYSTEM 키워드 뒤 공백 누락",
+      "missing whitespace after doctype system keyword"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-system-keyword",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No space between the doctype “SYSTEM” keyword and the quote.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. SYSTEM 키워드 뒤 공백 누락.",
+      "SYSTEM과 식별자 사이에 공백을 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-whitespace-after-doctype-system-keyword"
+    ]
+  },
+  {
+    "id": "html-missing-whitespace-before-doctype-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-whitespace-before-doctype-name",
+    "messages": [
+      "Missing space before doctype name."
+    ],
+    "title": "doctype 이름 앞 공백 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘doctype 이름 앞 공백 누락’ 진단을 출력합니다.",
+    "fix": "doctype과 html 사이에 공백을 넣으세요.",
+    "bad": "<!doctypehtml><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "doctype 이름 앞 공백 누락",
+      "missing whitespace before doctype name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-before-doctype-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Missing space before doctype name.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. doctype 이름 앞 공백 누락.",
+      "doctype과 html 사이에 공백을 넣으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-whitespace-before-doctype-name"
+    ]
+  },
+  {
+    "id": "html-missing-whitespace-between-attributes",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-whitespace-between-attributes",
+    "messages": [
+      "No space between attributes."
+    ],
+    "title": "속성 사이 공백 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘속성 사이 공백 누락’ 진단을 출력합니다.",
+    "fix": "각 속성을 공백으로 구분하세요.",
+    "bad": "<p id=\"a\"title=\"b\">예제</p>",
+    "good": "<p id=\"a\" title=\"b\">예제</p>",
+    "keywords": [
+      "속성 사이 공백 누락",
+      "missing whitespace between attributes"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-attributes",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No space between attributes.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 속성 사이 공백 누락.",
+      "각 속성을 공백으로 구분하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-whitespace-between-attributes"
+    ]
+  },
+  {
+    "id": "html-missing-whitespace-between-doctype-public-and-system-identifiers",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-whitespace-between-doctype-public-and-system-identifiers",
+    "messages": [
+      "No space between the doctype public and system identifiers."
+    ],
+    "title": "공개 및 시스템 식별자 사이 공백 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘공개 및 시스템 식별자 사이 공백 누락’ 진단을 출력합니다.",
+    "fix": "식별자 사이에 공백을 넣거나 단순 doctype을 사용하세요.",
+    "bad": "<!doctype html PUBLIC \"note\"\"about:legacy-compat\"><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "공개 및 시스템 식별자 사이 공백 누락",
+      "missing whitespace between doctype public and system identifiers"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-doctype-public-and-system-identifiers",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No space between the doctype public and system identifiers.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 공개 및 시스템 식별자 사이 공백 누락.",
+      "식별자 사이에 공백을 넣거나 단순 doctype을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-missing-whitespace-between-doctype-public-and-system-identifiers"
+    ]
+  },
+  {
+    "id": "html-nested-comment",
+    "language": "html",
+    "category": "parsing",
+    "name": "nested-comment",
+    "messages": [
+      "Saw “<!--” within a comment. Probable cause: Nested comment (not allowed)."
+    ],
+    "title": "주석 안에 주석 시작 기호",
+    "cause": "Nu Html Checker가 예제에서 ‘주석 안에 주석 시작 기호’ 진단을 출력합니다.",
+    "fix": "주석을 중첩하지 말고 하나로 합치거나 나누세요.",
+    "bad": "<!-- 바깥 <!-- 안쪽 -->",
+    "good": "<!-- 바깥과 안쪽 -->",
+    "keywords": [
+      "주석 안에 주석 시작 기호",
+      "nested comment"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-nested-comment",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw “<!--” within a comment. Probable cause: Nested comment (not allowed).",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 주석 안에 주석 시작 기호.",
+      "주석을 중첩하지 말고 하나로 합치거나 나누세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-nested-comment"
+    ]
+  },
+  {
+    "id": "html-noncharacter-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "noncharacter-character-reference",
+    "messages": [
+      "Character reference expands to a permanently unassigned code point."
+    ],
+    "title": "비문자 코드 포인트에 대한 참조",
+    "cause": "Nu Html Checker가 예제에서 ‘비문자 코드 포인트에 대한 참조’ 진단을 출력합니다.",
+    "fix": "표시하려는 유효한 유니코드 문자를 지정하세요.",
+    "bad": "&#xFDD0;",
+    "good": "&#xAC00;",
+    "keywords": [
+      "비문자 코드 포인트에 대한 참조",
+      "noncharacter character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Character reference expands to a permanently unassigned code point.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 비문자 코드 포인트에 대한 참조.",
+      "표시하려는 유효한 유니코드 문자를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-noncharacter-character-reference"
+    ]
+  },
+  {
+    "id": "html-noncharacter-in-input-stream",
+    "language": "html",
+    "category": "parsing",
+    "name": "noncharacter-in-input-stream",
+    "messages": [
+      "Forbidden code point U+fdd0."
+    ],
+    "title": "입력에 유니코드 비문자 포함",
+    "cause": "Nu Html Checker가 예제에서 ‘입력에 유니코드 비문자 포함’ 진단을 출력합니다.",
+    "fix": "문서에서 유니코드 비문자를 제거하세요.",
+    "bad": "A﷐B",
+    "good": "AB",
+    "keywords": [
+      "입력에 유니코드 비문자 포함",
+      "noncharacter in input stream"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-in-input-stream",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Forbidden code point U+fdd0.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 입력에 유니코드 비문자 포함.",
+      "문서에서 유니코드 비문자를 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-noncharacter-in-input-stream"
+    ]
+  },
+  {
+    "id": "html-non-void-html-element-start-tag-with-trailing-solidus",
+    "language": "html",
+    "category": "parsing",
+    "name": "non-void-html-element-start-tag-with-trailing-solidus",
+    "messages": [
+      "Self-closing syntax (“/>”) used on a non-void HTML element. Ignoring the slash and treating as a start tag."
+    ],
+    "title": "비공백 요소의 자기 닫기 구문",
+    "cause": "Nu Html Checker가 예제에서 ‘비공백 요소의 자기 닫기 구문’ 진단을 출력합니다.",
+    "fix": "div 등의 일반 HTML 요소에 별도의 종료 태그를 쓰세요.",
+    "bad": "<div/>",
+    "good": "<div></div>",
+    "keywords": [
+      "비공백 요소의 자기 닫기 구문",
+      "non void html element start tag with trailing solidus"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-non-void-html-element-start-tag-with-trailing-solidus",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Self-closing syntax (“/>”) used on a non-void HTML element. Ignoring the slash and treating as a start tag.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "Self-closing syntax (“/>”) used on a non-void HTML element",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 비공백 요소의 자기 닫기 구문.",
+      "div 등의 일반 HTML 요소에 별도의 종료 태그를 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-non-void-html-element-start-tag-with-trailing-solidus"
+    ]
+  },
+  {
+    "id": "html-null-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "null-character-reference",
+    "messages": [
+      "Character reference expands to zero."
+    ],
+    "title": "널 문자 참조",
+    "cause": "Nu Html Checker가 예제에서 ‘널 문자 참조’ 진단을 출력합니다.",
+    "fix": "널 참조를 제거하거나 의도한 문자로 바꾸세요.",
+    "bad": "&#0;",
+    "good": "&#xFFFD;",
+    "keywords": [
+      "널 문자 참조",
+      "null character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-null-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Character reference expands to zero.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 널 문자 참조.",
+      "널 참조를 제거하거나 의도한 문자로 바꾸세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-null-character-reference"
+    ]
+  },
+  {
+    "id": "html-surrogate-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "surrogate-character-reference",
+    "messages": [
+      "Character reference expands to a surrogate."
+    ],
+    "title": "서로게이트 코드 포인트 참조",
+    "cause": "Nu Html Checker가 예제에서 ‘서로게이트 코드 포인트 참조’ 진단을 출력합니다.",
+    "fix": "문자 전체의 유니코드 스칼라 값을 참조하세요.",
+    "bad": "&#xD800;",
+    "good": "&#x1F600;",
+    "keywords": [
+      "서로게이트 코드 포인트 참조",
+      "surrogate character reference"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-character-reference",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Character reference expands to a surrogate.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 서로게이트 코드 포인트 참조.",
+      "문자 전체의 유니코드 스칼라 값을 참조하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-surrogate-character-reference"
+    ]
+  },
+  {
+    "id": "html-unexpected-character-in-attribute-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "unexpected-character-in-attribute-name",
+    "messages": [
+      "Quote “\"” in attribute name. Probable cause: Matching quote missing somewhere earlier."
+    ],
+    "title": "속성 이름의 잘못된 문자",
+    "cause": "Nu Html Checker가 예제에서 ‘속성 이름의 잘못된 문자’ 진단을 출력합니다.",
+    "fix": "속성 이름에서 인용부호를 제거하세요.",
+    "bad": "<p cla\"ss=\"box\">예제</p>",
+    "good": "<p class=\"box\">예제</p>",
+    "keywords": [
+      "속성 이름의 잘못된 문자",
+      "unexpected character in attribute name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-attribute-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Quote “\"” in attribute name. Probable cause: Matching quote missing somewhere earlier.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "in attribute name. Probable cause: Matching quote missing",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 속성 이름의 잘못된 문자.",
+      "속성 이름에서 인용부호를 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-unexpected-character-in-attribute-name"
+    ]
+  },
+  {
+    "id": "html-unexpected-character-in-unquoted-attribute-value",
+    "language": "html",
+    "category": "parsing",
+    "name": "unexpected-character-in-unquoted-attribute-value",
+    "messages": [
+      "“=” in an unquoted attribute value. Probable causes: Attributes running together or a URL query string in an unquoted attribute value."
+    ],
+    "title": "따옴표 없는 속성 값에 금지 문자",
+    "cause": "Nu Html Checker가 예제에서 ‘따옴표 없는 속성 값에 금지 문자’ 진단을 출력합니다.",
+    "fix": "속성 값을 인용부호로 감싸세요.",
+    "bad": "<p title=a=b>예제</p>",
+    "good": "<p title=\"a=b\">예제</p>",
+    "keywords": [
+      "따옴표 없는 속성 값에 금지 문자",
+      "unexpected character in unquoted attribute value"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-unquoted-attribute-value",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "“=” in an unquoted attribute value. Probable causes: Attributes running together or a URL query string in an unquoted attribute value.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "in an unquoted attribute value. Probable causes",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 따옴표 없는 속성 값에 금지 문자.",
+      "속성 값을 인용부호로 감싸세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-unexpected-character-in-unquoted-attribute-value"
+    ]
+  },
+  {
+    "id": "html-unexpected-equals-sign-before-attribute-name",
+    "language": "html",
+    "category": "parsing",
+    "name": "unexpected-equals-sign-before-attribute-name",
+    "messages": [
+      "Saw “=” when expecting an attribute name. Probable cause: Attribute name missing."
+    ],
+    "title": "속성 이름 앞의 등호",
+    "cause": "Nu Html Checker가 예제에서 ‘속성 이름 앞의 등호’ 진단을 출력합니다.",
+    "fix": "등호 앞에 유효한 속성 이름을 적으세요.",
+    "bad": "<p =note>예제</p>",
+    "good": "<p title=\"note\">예제</p>",
+    "keywords": [
+      "속성 이름 앞의 등호",
+      "unexpected equals sign before attribute name"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-equals-sign-before-attribute-name",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw “=” when expecting an attribute name. Probable cause: Attribute name missing.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 속성 이름 앞의 등호.",
+      "등호 앞에 유효한 속성 이름을 적으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-unexpected-equals-sign-before-attribute-name"
+    ]
+  },
+  {
+    "id": "html-unexpected-null-character",
+    "language": "html",
+    "category": "parsing",
+    "name": "unexpected-null-character",
+    "messages": [
+      "Saw U+0000 in stream."
+    ],
+    "title": "예기치 않은 널 문자",
+    "cause": "Nu Html Checker가 예제에서 ‘예기치 않은 널 문자’ 진단을 출력합니다.",
+    "fix": "문서에서 널 문자를 제거하세요.",
+    "bad": "A\u0000B",
+    "good": "AB",
+    "keywords": [
+      "예기치 않은 널 문자",
+      "unexpected null character"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-null-character",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw U+0000 in stream.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 예기치 않은 널 문자.",
+      "문서에서 널 문자를 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-unexpected-null-character"
+    ]
+  },
+  {
+    "id": "html-unexpected-solidus-in-tag",
+    "language": "html",
+    "category": "parsing",
+    "name": "unexpected-solidus-in-tag",
+    "messages": [
+      "A slash was not immediately followed by “>”."
+    ],
+    "title": "시작 태그의 불필요한 슬래시",
+    "cause": "Nu Html Checker가 예제에서 ‘시작 태그의 불필요한 슬래시’ 진단을 출력합니다.",
+    "fix": "속성 앞의 슬래시를 제거하세요.",
+    "bad": "<p / title=\"note\">예제</p>",
+    "good": "<p title=\"note\">예제</p>",
+    "keywords": [
+      "시작 태그의 불필요한 슬래시",
+      "unexpected solidus in tag"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-solidus-in-tag",
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/htmlparser/src/nu/validator/htmlparser/impl/ErrorReportingTokenizer.java"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "A slash was not immediately followed by “>”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 시작 태그의 불필요한 슬래시.",
+      "속성 앞의 슬래시를 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": [
+      "parse-error-unexpected-solidus-in-tag"
+    ]
+  },
+  {
+    "id": "html-unknown-element",
+    "language": "html",
+    "category": "element",
+    "name": "unknown element",
+    "messages": [
+      "The “widget” element is a completely-unknown element that is not allowed anywhere in any HTML content."
+    ],
+    "title": "지원하지 않는 요소",
+    "cause": "Nu Html Checker가 예제에서 ‘지원하지 않는 요소’ 진단을 출력합니다.",
+    "fix": "표준 요소나 하이픈을 포함한 적법한 사용자 정의 요소를 쓰세요.",
+    "bad": "<widget>예제</widget>",
+    "good": "<div>예제</div>",
+    "keywords": [
+      "지원하지 않는 요소",
+      "unknown element"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The “widget” element is a completely-unknown element that is not allowed anywhere in any HTML content.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "element is a completely-unknown element that is not allowed anywhere",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 지원하지 않는 요소.",
+      "표준 요소나 하이픈을 포함한 적법한 사용자 정의 요소를 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-unsupported-attribute",
+    "language": "html",
+    "category": "attribute",
+    "name": "unsupported attribute",
+    "messages": [
+      "Attribute “href” not allowed on element “p” at this point."
+    ],
+    "title": "요소에 허용되지 않는 속성",
+    "cause": "Nu Html Checker가 예제에서 ‘요소에 허용되지 않는 속성’ 진단을 출력합니다.",
+    "fix": "링크의 href는 a 요소에 지정하세요.",
+    "bad": "<p href=\"/home\">홈</p>",
+    "good": "<p><a href=\"/home\">홈</a></p>",
+    "keywords": [
+      "요소에 허용되지 않는 속성",
+      "unsupported attribute"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/dom.html#global-attributes"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Attribute “href” not allowed on element “p” at this point.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 요소에 허용되지 않는 속성.",
+      "링크의 href는 a 요소에 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-label-for",
+    "language": "html",
+    "category": "accessibility",
+    "name": "label for",
+    "messages": [
+      "The value of the “for” attribute of the “label” element must be the ID of a non-hidden form control."
+    ],
+    "title": "라벨이 연결할 입력 요소 없음",
+    "cause": "label의 for 값과 같은 ID를 가진 연결 가능한 입력 요소가 문서에 없습니다.",
+    "fix": "label의 for를 입력 요소의 ID와 일치시키세요.",
+    "bad": "<label for=\"missing\">이름</label><input id=\"name\">",
+    "good": "<label for=\"name\">이름</label><input id=\"name\">",
+    "keywords": [
+      "라벨이 연결할 입력 요소 없음",
+      "label for"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/forms.html#the-label-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The value of the “for” attribute of the “label” element must be the ID of a non-hidden form control.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "The value of the “for” attribute of the “label” element must be the ID",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. label의 for 값과 같은 ID를 가진 연결 가능한 입력 요소가 문서에 없습니다.",
+      "label의 for를 입력 요소의 ID와 일치시키세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-aria-role",
+    "language": "html",
+    "category": "accessibility",
+    "name": "aria role",
+    "messages": [
+      "Bad value “errix” for attribute “role” on element “div”."
+    ],
+    "title": "알 수 없는 ARIA 역할",
+    "cause": "Nu Html Checker가 예제에서 ‘알 수 없는 ARIA 역할’ 진단을 출력합니다.",
+    "fix": "표준에 정의된 역할을 사용하거나 기본 의미를 유지하세요.",
+    "bad": "<div role=\"errix\">예제</div>",
+    "good": "<div>예제</div>",
+    "keywords": [
+      "알 수 없는 ARIA 역할",
+      "aria role"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html-aria"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad value “errix” for attribute “role” on element “div”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 알 수 없는 ARIA 역할.",
+      "표준에 정의된 역할을 사용하거나 기본 의미를 유지하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-redundant-role",
+    "language": "html",
+    "category": "accessibility",
+    "name": "redundant role",
+    "messages": [
+      "The “button” role is unnecessary for element “button”."
+    ],
+    "title": "기본 의미와 중복되는 역할",
+    "cause": "button은 네이티브 버튼 역할이 있어서 같은 ARIA role을 명시할 필요가 없습니다.",
+    "fix": "요소의 기본 역할과 같은 role 속성을 제거하세요.",
+    "bad": "<button role=\"button\">열기</button>",
+    "good": "<button>열기</button>",
+    "keywords": [
+      "기본 의미와 중복되는 역할",
+      "redundant role"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html-aria"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The “button” role is unnecessary for element “button”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. button은 네이티브 버튼 역할이 있어서 같은 ARIA role을 명시할 필요가 없습니다.",
+      "요소의 기본 역할과 같은 role 속성을 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-obsolete-center",
+    "language": "html",
+    "category": "element",
+    "name": "obsolete center",
+    "messages": [
+      "The “center” element is obsolete. Use CSS instead."
+    ],
+    "title": "폐기된 center 요소",
+    "cause": "Nu Html Checker가 예제에서 ‘폐기된 center 요소’ 진단을 출력합니다.",
+    "fix": "현대 HTML 요소와 CSS로 정렬하세요.",
+    "bad": "<center>예제</center>",
+    "good": "<div style=\"text-align: center\">예제</div>",
+    "keywords": [
+      "폐기된 center 요소",
+      "obsolete center"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The “center” element is obsolete. Use CSS instead.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 폐기된 center 요소.",
+      "현대 HTML 요소와 CSS로 정렬하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-nested-button",
+    "language": "html",
+    "category": "content-model",
+    "name": "nested button",
+    "messages": [
+      "Start tag “button” seen but an element of the same type was already open."
+    ],
+    "title": "버튼 안에 버튼 중첩",
+    "cause": "열린 button 안에서 두 번째 button을 시작했습니다.",
+    "fix": "서로 독립된 버튼을 나란히 배치하세요.",
+    "bad": "<button>열기 <button>닫기</button></button>",
+    "good": "<button>열기</button><button>닫기</button>",
+    "keywords": [
+      "버튼 안에 버튼 중첩",
+      "nested button"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Start tag “button” seen but an element of the same type was already open.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 열린 button 안에서 두 번째 button을 시작했습니다.",
+      "서로 독립된 버튼을 나란히 배치하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-nested-form",
+    "language": "html",
+    "category": "content-model",
+    "name": "nested form",
+    "messages": [
+      "Saw a “form” start tag, but there was already an active “form” element. Nested forms are not allowed. Ignoring the tag."
+    ],
+    "title": "폼 중첩",
+    "cause": "새 form을 열 때 기존 form을 아직 닫지 않았습니다. HTML 파서는 그 상태에서 안쪽 시작 태그를 무시합니다.",
+    "fix": "form 요소를 중첩하지 말고 독립적으로 배치하세요.",
+    "bad": "<form><form><input></form></form>",
+    "good": "<form><input></form>",
+    "keywords": [
+      "폼 중첩",
+      "nested form"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/forms.html#the-form-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Saw a “form” start tag, but there was already an active “form” element. Nested forms are not allowed. Ignoring the tag.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 새 form을 열 때 기존 form을 아직 닫지 않았습니다. HTML 파서는 그 상태에서 안쪽 시작 태그를 무시합니다.",
+      "form 요소를 중첩하지 말고 독립적으로 배치하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-table-cell",
+    "language": "html",
+    "category": "content-model",
+    "name": "table cell",
+    "messages": [
+      "Start tag “div” seen in “table”."
+    ],
+    "title": "테이블 안에 허용되지 않는 요소",
+    "cause": "Nu Html Checker가 예제에서 ‘테이블 안에 허용되지 않는 요소’ 진단을 출력합니다.",
+    "fix": "표 제목은 caption을 사용하고 행은 tr로 구성하세요.",
+    "bad": "<table><div>예제</div><tr><td>내용</td></tr></table>",
+    "good": "<table><caption>예제</caption><tr><td>내용</td></tr></table>",
+    "keywords": [
+      "테이블 안에 허용되지 않는 요소",
+      "table cell"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Start tag “div” seen in “table”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 테이블 안에 허용되지 않는 요소.",
+      "표 제목은 caption을 사용하고 행은 tr로 구성하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-required-src",
+    "language": "html",
+    "category": "attribute",
+    "name": "required src",
+    "messages": [
+      "Element “img” is missing one or more of the following attributes: “src”, “srcset”."
+    ],
+    "title": "이미지 소스 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘이미지 소스 누락’ 진단을 출력합니다.",
+    "fix": "이미지의 src 또는 적용 가능한 srcset을 채우세요.",
+    "bad": "<img alt=\"표지\">",
+    "good": "<img src=\"cover.png\" alt=\"표지\">",
+    "keywords": [
+      "이미지 소스 누락",
+      "required src"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 이미지 소스 누락.",
+      "이미지의 src 또는 적용 가능한 srcset을 채우세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-input-type",
+    "language": "html",
+    "category": "attribute",
+    "name": "input type",
+    "messages": [
+      "Bad value “unknown” for attribute “type” on element “input”."
+    ],
+    "title": "정의되지 않은 입력 타입",
+    "cause": "Nu Html Checker가 예제에서 ‘정의되지 않은 입력 타입’ 진단을 출력합니다.",
+    "fix": "input의 type에 표준 값인 text 등을 사용하세요.",
+    "bad": "<input type=\"unknown\">",
+    "good": "<input type=\"text\">",
+    "keywords": [
+      "정의되지 않은 입력 타입",
+      "input type"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/input.html#states-of-the-type-attribute"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad value “unknown” for attribute “type” on element “input”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 정의되지 않은 입력 타입.",
+      "input의 type에 표준 값인 text 등을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-heading-level",
+    "language": "html",
+    "category": "accessibility",
+    "name": "heading level",
+    "messages": [
+      "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+    ],
+    "title": "제목 수준 건너뜀",
+    "cause": "Nu Html Checker가 예제에서 ‘제목 수준 건너뜀’ 진단을 출력합니다.",
+    "fix": "문서 구조에 맞춰 제목 수준을 순서대로 지정하세요.",
+    "bad": "<h1>제목</h1><h3>절</h3>",
+    "good": "<h1>제목</h1><h2>절</h2>",
+    "keywords": [
+      "제목 수준 건너뜀",
+      "heading level"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/sections.html#headings-and-outlines"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "skipping 1 heading level",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 제목 수준 건너뜀.",
+      "문서 구조에 맞춰 제목 수준을 순서대로 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-missing-language",
+    "language": "html",
+    "category": "accessibility",
+    "name": "missing language",
+    "messages": [
+      "Consider adding a “lang” attribute to the “html” start tag to declare the language of this document."
+    ],
+    "title": "문서 언어 선언 권장",
+    "cause": "Nu Html Checker가 예제에서 ‘문서 언어 선언 권장’ 진단을 출력합니다.",
+    "fix": "html에 콘텐츠의 주 언어를 나타내는 lang을 지정하세요.",
+    "bad": "<!doctype html><html><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>한글 예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>한글 예제</body></html>",
+    "keywords": [
+      "문서 언어 선언 권장",
+      "missing language"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/dom.html#attr-lang"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "Consider adding a “lang” attribute to the “html” start tag to declare the language of this document.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 문서 언어 선언 권장.",
+      "html에 콘텐츠의 주 언어를 나타내는 lang을 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-lang-value",
+    "language": "html",
+    "category": "attribute",
+    "name": "lang value",
+    "messages": [
+      "Bad value “not a tag” for attribute “lang” on element “html”: Subtags must not exceed 8 characters in length."
+    ],
+    "title": "유효하지 않은 언어 태그",
+    "cause": "lang의 값이 BCP 47의 언어 태그 형식을 따르지 않습니다.",
+    "fix": "lang에 ko나 en-US 같은 BCP 47 언어 태그를 지정하세요.",
+    "bad": "<!doctype html><html lang=\"not a tag\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "유효하지 않은 언어 태그",
+      "lang value"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/dom.html#attr-lang"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad value “not a tag” for attribute “lang” on element “html”: Subtags must not exceed 8 characters in length.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. lang의 값이 BCP 47의 언어 태그 형식을 따르지 않습니다.",
+      "lang에 ko나 en-US 같은 BCP 47 언어 태그를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-empty-title",
+    "language": "html",
+    "category": "structure",
+    "name": "empty title",
+    "messages": [
+      "Element “title” must not be empty."
+    ],
+    "title": "빈 문서 제목",
+    "cause": "Nu Html Checker가 예제에서 ‘빈 문서 제목’ 진단을 출력합니다.",
+    "fix": "문서의 내용을 설명하는 제목을 적으세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title></title></head><body>예제</body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "빈 문서 제목",
+      "empty title"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/semantics.html#the-title-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “title” must not be empty.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 빈 문서 제목.",
+      "문서의 내용을 설명하는 제목을 적으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-duplicate-main",
+    "language": "html",
+    "category": "structure",
+    "name": "duplicate main",
+    "messages": [
+      "A document must not include more than one visible “main” element."
+    ],
+    "title": "보이는 main이 여러 개 있음",
+    "cause": "Nu Html Checker가 예제에서 ‘보이는 main이 여러 개 있음’ 진단을 출력합니다.",
+    "fix": "활성화된 주 콘텐츠를 한 main에 넣으세요.",
+    "bad": "<main>하나</main><main>둘</main>",
+    "good": "<main>하나와 둘</main>",
+    "keywords": [
+      "보이는 main이 여러 개 있음",
+      "duplicate main"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-main-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "A document must not include more than one visible “main” element.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 보이는 main이 여러 개 있음.",
+      "활성화된 주 콘텐츠를 한 main에 넣으세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-textarea-rows",
+    "language": "html",
+    "category": "attribute",
+    "name": "textarea rows",
+    "messages": [
+      "Bad value “0” for attribute “rows” on element “textarea”: Zero is not a positive integer."
+    ],
+    "title": "0 이하인 textarea 행 수",
+    "cause": "Nu Html Checker가 예제에서 ‘0 이하인 textarea 행 수’ 진단을 출력합니다.",
+    "fix": "rows에는 양의 정수를 지정하세요.",
+    "bad": "<textarea rows=\"0\"></textarea>",
+    "good": "<textarea rows=\"2\"></textarea>",
+    "keywords": [
+      "0 이하인 textarea 행 수",
+      "textarea rows"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/form-elements.html#attr-textarea-rows"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad value “0” for attribute “rows” on element “textarea”: Zero is not a positive integer.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 0 이하인 textarea 행 수.",
+      "rows에는 양의 정수를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-stray-body",
+    "language": "html",
+    "category": "structure",
+    "name": "stray body",
+    "messages": [
+      "Start tag “body” seen but an element of the same type was already open."
+    ],
+    "title": "body 시작 태그 중복",
+    "cause": "Nu Html Checker가 예제에서 ‘body 시작 태그 중복’ 진단을 출력합니다.",
+    "fix": "문서에 body 시작 태그를 한 번만 쓰세요.",
+    "bad": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제<body></body></html>",
+    "good": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>검증 문서</title></head><body>예제</body></html>",
+    "keywords": [
+      "body 시작 태그 중복",
+      "stray body"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/sections.html#the-body-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Start tag “body” seen but an element of the same type was already open.",
+      "mode": "document",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. body 시작 태그 중복.",
+      "문서에 body 시작 태그를 한 번만 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-empty-heading",
+    "language": "html",
+    "category": "accessibility",
+    "name": "empty heading",
+    "messages": [
+      "Empty heading."
+    ],
+    "title": "비어 있는 제목 요소",
+    "cause": "Nu Html Checker가 예제에서 ‘비어 있는 제목 요소’ 진단을 출력합니다.",
+    "fix": "제목 텍스트를 채우거나 빈 제목을 제거하세요.",
+    "bad": "<h1></h1>",
+    "good": "<h1>안내</h1>",
+    "keywords": [
+      "비어 있는 제목 요소",
+      "empty heading"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/sections.html#headings-and-outlines"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "Empty heading.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 비어 있는 제목 요소.",
+      "제목 텍스트를 채우거나 빈 제목을 제거하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-redundant-type",
+    "language": "html",
+    "category": "attribute",
+    "name": "redundant type",
+    "messages": [
+      "The “type” attribute is unnecessary for JavaScript resources."
+    ],
+    "title": "기본 JavaScript 타입 중복",
+    "cause": "일반 JavaScript 스크립트는 type 속성을 생략해도 기본으로 JavaScript로 처리됩니다.",
+    "fix": "일반 JavaScript에는 type 속성을 생략하세요.",
+    "bad": "<script type=\"text/javascript\">const x = 1;</script>",
+    "good": "<script>const x = 1;</script>",
+    "keywords": [
+      "기본 JavaScript 타입 중복",
+      "redundant type"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The “type” attribute is unnecessary for JavaScript resources.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 일반 JavaScript 스크립트는 type 속성을 생략해도 기본으로 JavaScript로 처리됩니다.",
+      "일반 JavaScript에는 type 속성을 생략하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-section-heading",
+    "language": "html",
+    "category": "accessibility",
+    "name": "section heading",
+    "messages": [
+      "Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed."
+    ],
+    "title": "섹션 제목 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘섹션 제목 누락’ 진단을 출력합니다.",
+    "fix": "섹션에 제목을 추가하세요.",
+    "bad": "<h1>문서</h1><section><p>예제</p></section>",
+    "good": "<h1>문서</h1><section><h2>주제</h2><p>예제</p></section>",
+    "keywords": [
+      "섹션 제목 누락",
+      "section heading"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/sections.html#the-section-element"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 섹션 제목 누락.",
+      "섹션에 제목을 추가하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-duplicate-dt",
+    "language": "html",
+    "category": "content-model",
+    "name": "duplicate dt",
+    "messages": [
+      "Duplicate “dt” name “이름” in “dl” element. Within a single “dl” element, there should not be more than one “dt” element for each name."
+    ],
+    "title": "정의 목록의 용어 중복",
+    "cause": "같은 정의 목록 안에서 동일한 용어를 두 개의 정의 그룹에 사용했습니다.",
+    "fix": "같은 용어의 설명을 하나의 항목으로 합치세요.",
+    "bad": "<dl><dt>이름</dt><dd>A</dd><dt>이름</dt><dd>B</dd></dl>",
+    "good": "<dl><dt>이름</dt><dd>A와 B</dd></dl>",
+    "keywords": [
+      "정의 목록의 용어 중복",
+      "duplicate dt"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "Duplicate “dt” name “이름” in “dl” element. Within a single “dl” element, there should not be more than one “dt” element for each name.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "in “dl” element. Within a single “dl” element",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 같은 정의 목록 안에서 동일한 용어를 두 개의 정의 그룹에 사용했습니다.",
+      "같은 용어의 설명을 하나의 항목으로 합치세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-first-duplicate-dt",
+    "language": "html",
+    "category": "content-model",
+    "name": "first duplicate dt",
+    "messages": [
+      "The first occurrence of “dt” name “이름” was here."
+    ],
+    "title": "중복 용어가 처음 등장한 위치",
+    "cause": "Nu가 중복 경고와 함께 같은 용어가 먼저 나온 위치를 알려 줍니다.",
+    "fix": "함께 표시된 중복 용어 경고를 보고 목록에서 같은 용어를 합치세요.",
+    "bad": "<dl><dt>이름</dt><dd>A</dd><dt>이름</dt><dd>B</dd></dl>",
+    "good": "<dl><dt>이름</dt><dd>A와 B</dd></dl>",
+    "keywords": [
+      "중복 용어가 처음 등장한 위치",
+      "first duplicate dt"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element"
+    ],
+    "severity": "info",
+    "verification": {
+      "pattern": "The first occurrence of “dt” name “이름” was here.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "patterns": [
+      {
+        "text": "The first occurrence of “dt” name",
+        "status": "observed"
+      }
+    ],
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. Nu가 중복 경고와 함께 같은 용어가 먼저 나온 위치를 알려 줍니다.",
+      "함께 표시된 중복 용어 경고를 보고 목록에서 같은 용어를 합치세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-empty-form-action",
+    "language": "html",
+    "category": "attribute",
+    "name": "empty form action",
+    "messages": [
+      "To set the document’s location as the action for a form, omit the “action” attribute."
+    ],
+    "title": "현재 문서를 제출 대상으로 쓰는 방법",
+    "cause": "빈 절대·상대 URL을 action에 지정했습니다. action이 생략되면 현재 문서 URL을 사용합니다.",
+    "fix": "현재 문서의 주소로 제출하려면 action을 생략하세요.",
+    "bad": "<form action=\"\"><input aria-label=\"이름\"></form>",
+    "good": "<form><input aria-label=\"이름\"></form>",
+    "keywords": [
+      "현재 문서를 제출 대상으로 쓰는 방법",
+      "empty form action"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-action"
+    ],
+    "severity": "info",
+    "verification": {
+      "pattern": "To set the document’s location as the action for a form, omit the “action” attribute.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 빈 절대·상대 URL을 action에 지정했습니다. action이 생략되면 현재 문서 URL을 사용합니다.",
+      "현재 문서의 주소로 제출하려면 action을 생략하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-obsolete-align",
+    "language": "html",
+    "category": "attribute",
+    "name": "obsolete align",
+    "messages": [
+      "The “align” attribute on the “tr” element is obsolete. Use CSS instead."
+    ],
+    "title": "행의 정렬 속성 폐기",
+    "cause": "Nu Html Checker가 예제에서 ‘행의 정렬 속성 폐기’ 진단을 출력합니다.",
+    "fix": "align 대신 CSS의 text-align을 사용하세요.",
+    "bad": "<table><tr align=\"center\"><td>예제</td></tr></table>",
+    "good": "<table><tr style=\"text-align:center\"><td>예제</td></tr></table>",
+    "keywords": [
+      "행의 정렬 속성 폐기",
+      "obsolete align"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The “align” attribute on the “tr” element is obsolete. Use CSS instead.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 행의 정렬 속성 폐기.",
+      "align 대신 CSS의 text-align을 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-obsolete-bgcolor",
+    "language": "html",
+    "category": "attribute",
+    "name": "obsolete bgcolor",
+    "messages": [
+      "The “bgcolor” attribute on the “td” element is obsolete. Use CSS instead."
+    ],
+    "title": "셀의 배경색 속성 폐기",
+    "cause": "Nu Html Checker가 예제에서 ‘셀의 배경색 속성 폐기’ 진단을 출력합니다.",
+    "fix": "bgcolor 대신 CSS background-color를 사용하세요.",
+    "bad": "<table><tr><td bgcolor=\"yellow\">예제</td></tr></table>",
+    "good": "<table><tr><td style=\"background-color:yellow\">예제</td></tr></table>",
+    "keywords": [
+      "셀의 배경색 속성 폐기",
+      "obsolete bgcolor"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The “bgcolor” attribute on the “td” element is obsolete. Use CSS instead.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 셀의 배경색 속성 폐기.",
+      "bgcolor 대신 CSS background-color를 사용하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-void-slash",
+    "language": "html",
+    "category": "attribute",
+    "name": "void slash",
+    "messages": [
+      "Trailing slash on void elements has no effect and interacts badly with unquoted attribute values."
+    ],
+    "title": "공백 요소의 불필요한 슬래시",
+    "cause": "br 같은 HTML 공백 요소는 여는 태그만 사용합니다. 인용부호 없는 속성 값에 슬래시가 붙으면 슬래시가 값의 일부가 될 수 있습니다.",
+    "fix": "br 같은 HTML 공백 요소의 끝에 슬래시를 두지 않아도 됩니다.",
+    "bad": "<br/>",
+    "good": "<br>",
+    "keywords": [
+      "공백 요소의 불필요한 슬래시",
+      "void slash"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "info",
+    "verification": {
+      "pattern": "Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. br 같은 HTML 공백 요소는 여는 태그만 사용합니다. 인용부호 없는 속성 값에 슬래시가 붙으면 슬래시가 값의 일부가 될 수 있습니다.",
+      "br 같은 HTML 공백 요소의 끝에 슬래시를 두지 않아도 됩니다.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-heading-start-level",
+    "language": "html",
+    "category": "accessibility",
+    "name": "heading start level",
+    "messages": [
+      "This document has heading elements but none of them has a computed heading level of 1."
+    ],
+    "title": "최상위 제목 수준 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘최상위 제목 수준 누락’ 진단을 출력합니다.",
+    "fix": "문서 제목에 h1을 배치하고 하위 절의 제목을 단계에 맞추세요.",
+    "bad": "<h2>제목</h2>",
+    "good": "<h1>제목</h1>",
+    "keywords": [
+      "최상위 제목 수준 누락",
+      "heading start level"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html-aria"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "This document has heading elements but none of them has a computed heading level of 1.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 최상위 제목 수준 누락.",
+      "문서 제목에 h1을 배치하고 하위 절의 제목을 단계에 맞추세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-iframe-text",
+    "language": "html",
+    "category": "content-model",
+    "name": "iframe text",
+    "messages": [
+      "Text not allowed in element “iframe” in this context."
+    ],
+    "title": "iframe 요소 내부의 텍스트",
+    "cause": "HTML iframe 요소에는 일반 설명 텍스트를 자식으로 둘 수 없습니다.",
+    "fix": "설명이나 대체 링크는 iframe 바깥에 두세요.",
+    "bad": "<iframe title=\"예제\" src=\"about:blank\">문장</iframe>",
+    "good": "<iframe title=\"예제\" src=\"about:blank\"></iframe>",
+    "keywords": [
+      "iframe 요소 내부의 텍스트",
+      "iframe text"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Text not allowed in element “iframe” in this context.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. HTML iframe 요소에는 일반 설명 텍스트를 자식으로 둘 수 없습니다.",
+      "설명이나 대체 링크는 iframe 바깥에 두세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-area-href",
+    "language": "html",
+    "category": "attribute",
+    "name": "area href",
+    "messages": [
+      "Element “area” is missing required attribute “href”."
+    ],
+    "title": "링크 영역에 href가 없음",
+    "cause": "Nu Html Checker가 예제에서 ‘링크 영역에 href가 없음’ 진단을 출력합니다.",
+    "fix": "영역을 링크로 쓸 때 href를 추가하고 적절한 대체 텍스트를 제공하세요.",
+    "bad": "<map name=\"plan\"><area shape=\"default\" alt=\"링크\"></map>",
+    "good": "<map name=\"plan\"><area shape=\"default\" href=\"/plan\" alt=\"링크\"></map>",
+    "keywords": [
+      "링크 영역에 href가 없음",
+      "area href"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “area” is missing required attribute “href”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 링크 영역에 href가 없음.",
+      "영역을 링크로 쓸 때 href를 추가하고 적절한 대체 텍스트를 제공하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-obsolete-param",
+    "language": "html",
+    "category": "element",
+    "name": "obsolete param",
+    "messages": [
+      "The “param” element is obsolete. Use the “data” attribute of the “object” element to set the URL of the external resource."
+    ],
+    "title": "폐기된 param 요소",
+    "cause": "Nu Html Checker가 예제에서 ‘폐기된 param 요소’ 진단을 출력합니다.",
+    "fix": "리소스 경로는 object의 data 속성에 직접 지정하세요.",
+    "bad": "<object data=\"example.svg\"><param name=\"data\" value=\"example.svg\"></object>",
+    "good": "<object data=\"example.svg\"></object>",
+    "keywords": [
+      "폐기된 param 요소",
+      "obsolete param"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The “param” element is obsolete. Use the “data” attribute of the “object” element to set the URL of the external resource.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 폐기된 param 요소.",
+      "리소스 경로는 object의 data 속성에 직접 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-object-data",
+    "language": "html",
+    "category": "attribute",
+    "name": "object data",
+    "messages": [
+      "Element “object” is missing required attribute “data”."
+    ],
+    "title": "object의 리소스 경로 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘object의 리소스 경로 누락’ 진단을 출력합니다.",
+    "fix": "불러올 리소스의 경로를 data 속성에 지정하세요.",
+    "bad": "<object></object>",
+    "good": "<object data=\"example.svg\"></object>",
+    "keywords": [
+      "object의 리소스 경로 누락",
+      "object data"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “object” is missing required attribute “data”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. object의 리소스 경로 누락.",
+      "불러올 리소스의 경로를 data 속성에 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-picture-img",
+    "language": "html",
+    "category": "content-model",
+    "name": "picture img",
+    "messages": [
+      "Element “picture” is missing a required instance of child element “img”."
+    ],
+    "title": "picture의 기본 이미지 누락",
+    "cause": "picture는 source 후보 목록 뒤에 기본 이미지로 사용할 img가 필요합니다.",
+    "fix": "source 목록 뒤에 img를 놓고 기본 이미지와 대체 텍스트를 지정하세요.",
+    "bad": "<picture><source srcset=\"cover.webp\" type=\"image/webp\"></picture>",
+    "good": "<picture><source srcset=\"cover.webp\" type=\"image/webp\"><img src=\"cover.png\" alt=\"표지\"></picture>",
+    "keywords": [
+      "picture의 기본 이미지 누락",
+      "picture img"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “picture” is missing a required instance of child element “img”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. picture는 source 후보 목록 뒤에 기본 이미지로 사용할 img가 필요합니다.",
+      "source 목록 뒤에 img를 놓고 기본 이미지와 대체 텍스트를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-readonly-type",
+    "language": "html",
+    "category": "attribute",
+    "name": "readonly type",
+    "messages": [
+      "Attribute “readonly” is only allowed when the input type is “date”, “datetime-local”, “email”, “month”, “number”, “password”, “search”, “tel”, “text”, “time”, “url”, or “week”."
+    ],
+    "title": "입력 타입에서 readonly 사용 불가",
+    "cause": "Nu Html Checker가 예제에서 ‘입력 타입에서 readonly 사용 불가’ 진단을 출력합니다.",
+    "fix": "체크박스의 조작을 막으려면 disabled를 고려하고 비활성 입력값은 제출되지 않는 점을 확인하세요.",
+    "bad": "<input type=\"checkbox\" readonly>",
+    "good": "<input type=\"checkbox\" disabled>",
+    "keywords": [
+      "입력 타입에서 readonly 사용 불가",
+      "readonly type"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Attribute “readonly” is only allowed when the input type is “date”, “datetime-local”, “email”, “month”, “number”, “password”, “search”, “tel”, “text”, “time”, “url”, or “week”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 입력 타입에서 readonly 사용 불가.",
+      "체크박스의 조작을 막으려면 disabled를 고려하고 비활성 입력값은 제출되지 않는 점을 확인하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-implicit-role-checked",
+    "language": "html",
+    "category": "accessibility",
+    "name": "implicit role checked",
+    "messages": [
+      "The “aria-checked” attribute must not be used on an “input” element which has a “type” attribute whose value is “checkbox”."
+    ],
+    "title": "기본 체크박스에 ARIA 상태 중복",
+    "cause": "type=checkbox는 checked로 상태를 이미 제공하므로 aria-checked를 같이 쓰면 상태가 불일치할 수 있습니다.",
+    "fix": "네이티브 체크박스 상태는 checked 속성이나 DOM 프로퍼티로 관리하세요.",
+    "bad": "<input type=\"checkbox\" aria-checked=\"true\">",
+    "good": "<input type=\"checkbox\" checked>",
+    "keywords": [
+      "기본 체크박스에 ARIA 상태 중복",
+      "implicit role checked"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html-aria"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The “aria-checked” attribute must not be used on an “input” element which has a “type” attribute whose value is “checkbox”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. type=checkbox는 checked로 상태를 이미 제공하므로 aria-checked를 같이 쓰면 상태가 불일치할 수 있습니다.",
+      "네이티브 체크박스 상태는 checked 속성이나 DOM 프로퍼티로 관리하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-module-defer",
+    "language": "html",
+    "category": "attribute",
+    "name": "module defer",
+    "messages": [
+      "A “script” element with “type=module” must not have a “defer” attribute."
+    ],
+    "title": "모듈 스크립트에 defer 지정",
+    "cause": "모듈 스크립트는 기본적으로 문서 파싱 후 실행되어 별도 defer 속성이 필요하지 않습니다.",
+    "fix": "모듈 스크립트는 별도의 defer 속성 없이 지연 실행됩니다.",
+    "bad": "<script type=\"module\" src=\"main.js\" defer></script>",
+    "good": "<script type=\"module\" src=\"main.js\"></script>",
+    "keywords": [
+      "모듈 스크립트에 defer 지정",
+      "module defer"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "A “script” element with “type=module” must not have a “defer” attribute.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 모듈 스크립트는 기본적으로 문서 파싱 후 실행되어 별도 defer 속성이 필요하지 않습니다.",
+      "모듈 스크립트는 별도의 defer 속성 없이 지연 실행됩니다.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-link-href",
+    "language": "html",
+    "category": "attribute",
+    "name": "link href",
+    "messages": [
+      "A “link” element must have an “href” or “imagesrcset” attribute, or both."
+    ],
+    "title": "link 리소스 경로 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘link 리소스 경로 누락’ 진단을 출력합니다.",
+    "fix": "스타일시트 링크의 href에 파일 주소를 지정하세요.",
+    "bad": "<link rel=\"stylesheet\">",
+    "good": "<link rel=\"stylesheet\" href=\"theme.css\">",
+    "keywords": [
+      "link 리소스 경로 누락",
+      "link href"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "A “link” element must have an “href” or “imagesrcset” attribute, or both.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. link 리소스 경로 누락.",
+      "스타일시트 링크의 href에 파일 주소를 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-article-heading",
+    "language": "html",
+    "category": "accessibility",
+    "name": "article heading",
+    "messages": [
+      "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+    ],
+    "title": "article 제목 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘article 제목 누락’ 진단을 출력합니다.",
+    "fix": "독립 콘텐츠에 내용을 설명하는 제목을 추가하세요.",
+    "bad": "<h1>문서</h1><article><p>본문</p></article>",
+    "good": "<h1>문서</h1><article><h2>기사</h2><p>본문</p></article>",
+    "keywords": [
+      "article 제목 누락",
+      "article heading"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html-aria"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. article 제목 누락.",
+      "독립 콘텐츠에 내용을 설명하는 제목을 추가하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-paragraph-stray",
+    "language": "html",
+    "category": "parsing",
+    "name": "paragraph stray",
+    "messages": [
+      "No “p” element in scope but a “p” end tag seen."
+    ],
+    "title": "열린 문단 없이 p 종료 태그 사용",
+    "cause": "Nu Html Checker가 예제에서 ‘열린 문단 없이 p 종료 태그 사용’ 진단을 출력합니다.",
+    "fix": "문단의 시작 태그와 종료 태그를 맞추고 자동으로 닫히는 중첩 구조를 점검하세요.",
+    "bad": "</p>",
+    "good": "<p>문단</p>",
+    "keywords": [
+      "열린 문단 없이 p 종료 태그 사용",
+      "paragraph stray"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "No “p” element in scope but a “p” end tag seen.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. 열린 문단 없이 p 종료 태그 사용.",
+      "문단의 시작 태그와 종료 태그를 맞추고 자동으로 닫히는 중첩 구조를 점검하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-xml-lang",
+    "language": "html",
+    "category": "attribute",
+    "name": "xml lang",
+    "messages": [
+      "When the attribute “xml:lang” in no namespace is specified, the element must also have the attribute “lang” present with the same value."
+    ],
+    "title": "xml:lang과 lang 불일치",
+    "cause": "Nu Html Checker가 예제에서 ‘xml:lang과 lang 불일치’ 진단을 출력합니다.",
+    "fix": "xml:lang이 필요하면 lang과 같은 값을 쓰세요.",
+    "bad": "<p xml:lang=\"en\">Text</p>",
+    "good": "<p lang=\"en\" xml:lang=\"en\">Text</p>",
+    "keywords": [
+      "xml:lang과 lang 불일치",
+      "xml lang"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "When the attribute “xml:lang” in no namespace is specified, the element must also have the attribute “lang” present with the same value.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. xml:lang과 lang 불일치.",
+      "xml:lang이 필요하면 lang과 같은 값을 쓰세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-source-srcset",
+    "language": "html",
+    "category": "attribute",
+    "name": "source srcset",
+    "messages": [
+      "Element “source” is missing required attribute “srcset”."
+    ],
+    "title": "picture의 source에 srcset 누락",
+    "cause": "Nu Html Checker가 예제에서 ‘picture의 source에 srcset 누락’ 진단을 출력합니다.",
+    "fix": "picture 안의 각 source에 사용할 후보 이미지 URL을 지정하세요.",
+    "bad": "<picture><source media=\"(min-width: 30em)\"><img src=\"cover.png\" alt=\"표지\"></picture>",
+    "good": "<picture><source media=\"(min-width: 30em)\" srcset=\"large.png\"><img src=\"cover.png\" alt=\"표지\"></picture>",
+    "keywords": [
+      "picture의 source에 srcset 누락",
+      "source srcset"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “source” is missing required attribute “srcset”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "Nu 진단의 줄과 열에서 예제와 같은 구문이 있는지 확인합니다. picture의 source에 srcset 누락.",
+      "picture 안의 각 source에 사용할 후보 이미지 URL을 지정하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-table-row-count",
+    "language": "html",
+    "category": "structure",
+    "name": "table row count",
+    "messages": [
+      "A table row was 2 columns wide and exceeded the column count established by the first row (1)."
+    ],
+    "title": "테이블 행의 열 수가 다름",
+    "cause": "두 번째 행의 유효 열 수가 첫 행이 정한 열 수보다 많습니다.",
+    "fix": "colspan과 rowspan을 반영한 실제 열 배치를 확인하세요.",
+    "bad": "<table><tr><td>A</td></tr><tr><td>B</td><td>C</td></tr></table>",
+    "good": "<table><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>",
+    "keywords": [
+      "테이블 행의 열 수가 다름",
+      "table row count"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://github.com/validator/validator/blob/70eb67a6b667376bea7ff6adb8002144b6b968f8/tests/html"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "A table row was 2 columns wide and exceeded the column count established by the first row (1).",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 조건을 확인합니다. 두 번째 행의 유효 열 수가 첫 행이 정한 열 수보다 많습니다.",
+      "colspan과 rowspan을 반영한 실제 열 배치를 확인하세요.",
+      "수정한 문서를 동일한 검사기로 다시 확인합니다."
+    ],
+    "spec_ids": []
+  },
+  {
+    "id": "html-eof-in-cdata",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-cdata",
+    "messages": [
+      "eof-in-cdata"
+    ],
+    "title": "CDATA 내부에서 파일 끝",
+    "cause": "외부 콘텐츠의 CDATA 구역이 열린 상태에서 입력이 끝났습니다.",
+    "fix": "CDATA를 ]]>로 닫고, HTML 본문에서는 텍스트를 이스케이프하세요.",
+    "bad": "<svg><text><![CDATA[예제",
+    "good": "<svg><text><![CDATA[예제]]></text></svg>",
+    "keywords": [
+      "CDATA 종료",
+      "cdata eof"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-cdata"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "eof-in-cdata",
+      "note": "Nu 26.12.17은 열린 SVG 요소를 보고합니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 외부 콘텐츠의 CDATA 구역이 열린 상태에서 입력이 끝났습니다.",
+      "CDATA를 ]]>로 닫고, HTML 본문에서는 텍스트를 이스케이프하세요."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-cdata"
+    ]
+  },
+  {
+    "id": "html-eof-in-processing-instruction",
+    "language": "html",
+    "category": "parsing",
+    "name": "eof-in-processing-instruction",
+    "messages": [
+      "eof-in-processing-instruction"
+    ],
+    "title": "처리 명령 내부에서 파일 끝",
+    "cause": "처리 명령을 시작했으나 종료 기호 전에 입력이 끝났습니다.",
+    "fix": "환경이 처리 명령을 지원하는지 확인하세요. 일반 HTML 주석으로 표현할 수 있으면 주석을 사용하세요.",
+    "bad": "<?marker name=",
+    "good": "<!-- marker name -->",
+    "keywords": [
+      "처리 명령 종료",
+      "processing instruction eof"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-processing-instruction"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "eof-in-processing-instruction",
+      "note": "Nu는 <? 공통 진단을 출력합니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 처리 명령을 시작했으나 종료 기호 전에 입력이 끝났습니다.",
+      "환경이 처리 명령을 지원하는지 확인하세요. 일반 HTML 주석으로 표현할 수 있으면 주석을 사용하세요."
+    ],
+    "spec_ids": [
+      "parse-error-eof-in-processing-instruction"
+    ]
+  },
+  {
+    "id": "html-incorrectly-closed-comment",
+    "language": "html",
+    "category": "parsing",
+    "name": "incorrectly-closed-comment",
+    "messages": [
+      "incorrectly-closed-comment"
+    ],
+    "title": "잘못 닫힌 HTML 주석",
+    "cause": "주석 종료 기호로 --!>를 사용했습니다.",
+    "fix": "--!>를 표준 종료 기호인 -->로 바꾸세요.",
+    "bad": "<!-- 예제 --!>",
+    "good": "<!-- 예제 -->",
+    "keywords": [
+      "주석 종료 기호",
+      "incorrect comment close"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-closed-comment"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "incorrectly-closed-comment",
+      "note": "Nu CLI 예제에서 별도 진단이 나오지 않았습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 주석 종료 기호로 --!>를 사용했습니다.",
+      "--!>를 표준 종료 기호인 -->로 바꾸세요."
+    ],
+    "spec_ids": [
+      "parse-error-incorrectly-closed-comment"
+    ]
+  },
+  {
+    "id": "html-invalid-first-character-of-processing-instruction-target",
+    "language": "html",
+    "category": "parsing",
+    "name": "invalid-first-character-of-processing-instruction-target",
+    "messages": [
+      "invalid-first-character-of-processing-instruction-target"
+    ],
+    "title": "처리 명령 대상의 첫 문자 오류",
+    "cause": "처리 명령 대상의 첫 문자가 ASCII 영문자나 밑줄이 아닙니다.",
+    "fix": "처리 명령 대상의 첫 문자를 영문자나 밑줄로 시작하세요. 필요하면 HTML 주석으로 바꾸세요.",
+    "bad": "<?1marker?>",
+    "good": "<?marker?>",
+    "keywords": [
+      "처리 명령 첫 문자",
+      "processing target first character"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-processing-instruction-target"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "invalid-first-character-of-processing-instruction-target",
+      "note": "Nu는 대상 이름의 첫 문자를 별도로 진단하지 않습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 처리 명령 대상의 첫 문자가 ASCII 영문자나 밑줄이 아닙니다.",
+      "처리 명령 대상의 첫 문자를 영문자나 밑줄로 시작하세요. 필요하면 HTML 주석으로 바꾸세요."
+    ],
+    "spec_ids": [
+      "parse-error-invalid-first-character-of-processing-instruction-target"
+    ]
+  },
+  {
+    "id": "html-invalid-processing-instruction-target",
+    "language": "html",
+    "category": "parsing",
+    "name": "invalid-processing-instruction-target",
+    "messages": [
+      "invalid-processing-instruction-target"
+    ],
+    "title": "처리 명령 대상의 문자 오류",
+    "cause": "처리 명령 대상에 ASCII 영숫자, 하이픈, 밑줄 이외의 문자가 있습니다.",
+    "fix": "대상 이름을 유효한 영숫자, 밑줄, 하이픈으로 구성하세요.",
+    "bad": "<?mark+er?>",
+    "good": "<?marker?>",
+    "keywords": [
+      "처리 명령 문자",
+      "processing target character"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-processing-instruction-target"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "invalid-processing-instruction-target",
+      "note": "Nu는 대상 이름 내부 문자를 별도로 진단하지 않습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 처리 명령 대상에 ASCII 영숫자, 하이픈, 밑줄 이외의 문자가 있습니다.",
+      "대상 이름을 유효한 영숫자, 밑줄, 하이픈으로 구성하세요."
+    ],
+    "spec_ids": [
+      "parse-error-invalid-processing-instruction-target"
+    ]
+  },
+  {
+    "id": "html-missing-doctype-system-identifier",
+    "language": "html",
+    "category": "parsing",
+    "name": "missing-doctype-system-identifier",
+    "messages": [
+      "missing-doctype-system-identifier"
+    ],
+    "title": "DOCTYPE 시스템 식별자 누락",
+    "cause": "SYSTEM 키워드 다음에 시스템 식별자 없이 선언을 닫았습니다.",
+    "fix": "레거시 식별자가 필요하지 않으면 <!doctype html>을 사용하세요.",
+    "bad": "<!doctype html SYSTEM >",
+    "good": "<!doctype html>",
+    "keywords": [
+      "시스템 식별자 누락",
+      "doctype system identifier"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-system-identifier"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "missing-doctype-system-identifier",
+      "note": "Nu 예제에서 public 식별자 문구가 나와 해당 문구를 매핑하지 않았습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. SYSTEM 키워드 다음에 시스템 식별자 없이 선언을 닫았습니다.",
+      "레거시 식별자가 필요하지 않으면 <!doctype html>을 사용하세요."
+    ],
+    "spec_ids": [
+      "parse-error-missing-doctype-system-identifier"
+    ]
+  },
+  {
+    "id": "html-surrogate-in-input-stream",
+    "language": "html",
+    "category": "parsing",
+    "name": "surrogate-in-input-stream",
+    "messages": [
+      "surrogate-in-input-stream"
+    ],
+    "title": "입력 스트림의 고립 서로게이트",
+    "cause": "유니코드 코드 단위가 올바르게 짝을 이루지 않은 상태로 파서 입력에 전달됐습니다.",
+    "fix": "문자열을 생성·디코딩하는 경로에서 고립 서로게이트를 점검하고 유니코드 스칼라 텍스트를 사용하세요.",
+    "bad": "입력 코드 단위: \\uD800",
+    "good": "스칼라 값의 올바른 UTF-8: 예제",
+    "keywords": [
+      "입력 서로게이트",
+      "isolated surrogate"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-in-input-stream"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "surrogate-in-input-stream",
+      "note": "코드 단위 예시이며 UTF-8 CLI에서 동일 입력을 만들 수 없습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 유니코드 코드 단위가 올바르게 짝을 이루지 않은 상태로 파서 입력에 전달됐습니다.",
+      "문자열을 생성·디코딩하는 경로에서 고립 서로게이트를 점검하고 유니코드 스칼라 텍스트를 사용하세요."
+    ],
+    "spec_ids": [
+      "parse-error-surrogate-in-input-stream"
+    ]
+  },
+  {
+    "id": "html-unknown-named-character-reference",
+    "language": "html",
+    "category": "parsing",
+    "name": "unknown-named-character-reference",
+    "messages": [
+      "unknown-named-character-reference"
+    ],
+    "title": "알 수 없는 이름 문자 참조",
+    "cause": "앰퍼샌드, 등록되지 않은 참조 이름과 세미콜론을 함께 사용했습니다.",
+    "fix": "표준 참조 이름을 확인하세요. 문자 그대로 표시하려면 &를 &amp;로 적으세요.",
+    "bad": "&errix;",
+    "good": "&amp;errix;",
+    "keywords": [
+      "알 수 없는 문자 참조",
+      "unknown named entity"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unknown-named-character-reference"
+    ],
+    "severity": "error",
+    "verification": {
+      "status": "definition-reviewed",
+      "mode": "reference",
+      "pattern": "unknown-named-character-reference",
+      "note": "Nu CLI 예제에서 별도 진단이 나오지 않았습니다."
+    },
+    "versions": [
+      "WHATWG HTML dfb63a4"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 앰퍼샌드, 등록되지 않은 참조 이름과 세미콜론을 함께 사용했습니다.",
+      "표준 참조 이름을 확인하세요. 문자 그대로 표시하려면 &를 &amp;로 적으세요."
+    ],
+    "spec_ids": [
+      "parse-error-unknown-named-character-reference"
+    ]
+  },
+  {
+    "id": "html-non-space-table",
+    "language": "html",
+    "category": "content-model",
+    "name": "non space table",
+    "messages": [
+      "Misplaced non-space characters inside a table"
+    ],
+    "title": "표에 직접 들어간 텍스트",
+    "cause": "table 내부에서 셀이나 캡션 밖에 일반 텍스트를 넣었습니다.",
+    "fix": "텍스트를 caption이나 적절한 th 또는 td 요소 안에 넣으세요.",
+    "bad": "<table>예제<tr><td>셀</td></tr></table>",
+    "good": "<table><caption>예제</caption><tr><td>셀</td></tr></table>",
+    "keywords": [
+      "표 안 텍스트",
+      "misplaced table text"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Misplaced non-space characters inside a table",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. table 내부에서 셀이나 캡션 밖에 일반 텍스트를 넣었습니다.",
+      "텍스트를 caption이나 적절한 th 또는 td 요소 안에 넣으세요."
+    ]
+  },
+  {
+    "id": "html-multiple-label",
+    "language": "html",
+    "category": "accessibility",
+    "name": "multiple label",
+    "messages": [
+      "The “label” element may contain at most one"
+    ],
+    "title": "라벨에 연결할 컨트롤이 여러 개",
+    "cause": "label 내부에 둘 이상의 라벨 지정 가능 요소를 중첩했습니다.",
+    "fix": "각 label에 하나의 입력을 연결하고 다른 컨트롤은 별도 라벨을 사용하세요.",
+    "bad": "<label>이름 <input><input></label>",
+    "good": "<label>이름 <input></label><label>성 <input></label>",
+    "keywords": [
+      "label 입력 여러 개",
+      "label multiple inputs"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/forms.html#the-label-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "The “label” element may contain at most one",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. label 내부에 둘 이상의 라벨 지정 가능 요소를 중첩했습니다.",
+      "각 label에 하나의 입력을 연결하고 다른 컨트롤은 별도 라벨을 사용하세요."
+    ]
+  },
+  {
+    "id": "html-missing-required-attribute",
+    "language": "html",
+    "category": "attribute",
+    "name": "missing required attribute",
+    "messages": [
+      "Element “track” is missing required attribute “src”."
+    ],
+    "title": "필수 속성 누락",
+    "cause": "요소 종류와 조건에 따라 필수인 속성을 생략했습니다.",
+    "fix": "메시지의 요소와 속성을 확인하고 해당 요소의 표준 정의에서 값 형식을 확인하세요.",
+    "bad": "<video><track srclang=\"ko\"></video>",
+    "good": "<video><track src=\"captions.vtt\" srclang=\"ko\"></video>",
+    "keywords": [
+      "필수 속성",
+      "required attribute"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/media.html#the-track-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “track” is missing required attribute “src”.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 요소 종류와 조건에 따라 필수인 속성을 생략했습니다.",
+      "메시지의 요소와 속성을 확인하고 해당 요소의 표준 정의에서 값 형식을 확인하세요."
+    ]
+  },
+  {
+    "id": "html-duplicate-id-origin",
+    "language": "html",
+    "category": "attribute",
+    "name": "duplicate id origin",
+    "messages": [
+      "The first occurrence of ID “name” was here."
+    ],
+    "title": "중복 ID의 첫 선언 위치",
+    "cause": "동일 ID가 처음 정의된 위치를 알리는 후속 경고입니다.",
+    "fix": "함께 표시된 Duplicate ID 오류와 두 요소를 확인해 서로 다른 ID를 쓰세요.",
+    "bad": "<p id=\"name\">A</p><p id=\"name\">B</p>",
+    "good": "<p id=\"name\">A</p><p id=\"other\">B</p>",
+    "keywords": [
+      "첫 아이디",
+      "first id occurrence"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The first occurrence of ID “name” was here.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 동일 ID가 처음 정의된 위치를 알리는 후속 경고입니다.",
+      "함께 표시된 Duplicate ID 오류와 두 요소를 확인해 서로 다른 ID를 쓰세요."
+    ]
+  },
+  {
+    "id": "html-forbidden-attribute-value",
+    "language": "html",
+    "category": "attribute",
+    "name": "forbidden attribute value",
+    "messages": [
+      "Bad value “first” for attribute “start” on element “ol”"
+    ],
+    "title": "허용되지 않는 속성 값",
+    "cause": "속성 값이 허용되는 값의 집합이나 데이터 형식을 벗어났습니다.",
+    "fix": "진단의 속성명과 상세 제약을 확인하고 해당 요소에 맞는 값을 쓰세요.",
+    "bad": "<ol start=\"first\"><li>예제</li></ol>",
+    "good": "<ol start=\"1\"><li>예제</li></ol>",
+    "keywords": [
+      "속성 값 검증",
+      "invalid attribute value"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-start"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Bad value “first” for attribute “start” on element “ol”",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 속성 값이 허용되는 값의 집합이나 데이터 형식을 벗어났습니다.",
+      "진단의 속성명과 상세 제약을 확인하고 해당 요소에 맞는 값을 쓰세요."
+    ]
+  },
+  {
+    "id": "html-invalid-child",
+    "language": "html",
+    "category": "content-model",
+    "name": "invalid child",
+    "messages": [
+      "Element “p” not allowed as child of element “dl” in this context"
+    ],
+    "title": "부모 요소가 허용하지 않는 자식 요소",
+    "cause": "부모 요소의 콘텐츠 모델에 맞지 않는 자식 요소를 배치했습니다.",
+    "fix": "진단에 표시된 부모와 자식 요소의 관계를 확인하고 허용되는 위치로 옮기세요.",
+    "bad": "<dl><p>예제</p></dl>",
+    "good": "<dl><dt>용어</dt><dd>예제</dd></dl>",
+    "keywords": [
+      "콘텐츠 모델",
+      "invalid children"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Element “p” not allowed as child of element “dl” in this context",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 부모 요소의 콘텐츠 모델에 맞지 않는 자식 요소를 배치했습니다.",
+      "진단에 표시된 부모와 자식 요소의 관계를 확인하고 허용되는 위치로 옮기세요."
+    ]
+  },
+  {
+    "id": "html-missing-required-child",
+    "language": "html",
+    "category": "content-model",
+    "name": "missing required child",
+    "messages": [
+      "missing a required instance of child element “summary”"
+    ],
+    "title": "필수 자식 요소 누락",
+    "cause": "요소에 있어야 하는 자식이 빠졌습니다.",
+    "fix": "메시지에서 요구한 자식 요소와 순서를 확인하세요.",
+    "bad": "<details><p>내용</p></details>",
+    "good": "<details><summary>요약</summary><p>내용</p></details>",
+    "keywords": [
+      "필수 자식 요소",
+      "required child element"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "missing a required instance of child element “summary”",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 요소에 있어야 하는 자식이 빠졌습니다.",
+      "메시지에서 요구한 자식 요소와 순서를 확인하세요."
+    ]
+  },
+  {
+    "id": "html-unexpected-text",
+    "language": "html",
+    "category": "content-model",
+    "name": "unexpected text",
+    "messages": [
+      "Text not allowed in element “ul” in this context."
+    ],
+    "title": "텍스트를 허용하지 않는 요소",
+    "cause": "텍스트 노드가 자식으로 허용되지 않는 위치에 일반 문자를 넣었습니다.",
+    "fix": "텍스트를 허용하는 요소로 옮기거나 해당 부모에서 요구하는 마크업으로 감싸세요.",
+    "bad": "<ul>일반 텍스트</ul>",
+    "good": "<ul><li>일반 텍스트</li></ul>",
+    "keywords": [
+      "텍스트 불가",
+      "text not allowed"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "Text not allowed in element “ul” in this context.",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 텍스트 노드가 자식으로 허용되지 않는 위치에 일반 문자를 넣었습니다.",
+      "텍스트를 허용하는 요소로 옮기거나 해당 부모에서 요구하는 마크업으로 감싸세요."
+    ]
+  },
+  {
+    "id": "html-obsolete-attribute",
+    "language": "html",
+    "category": "attribute",
+    "name": "obsolete attribute",
+    "messages": [
+      "The “border” attribute on the “table” element is obsolete"
+    ],
+    "title": "폐기된 표현 속성이 사용됨",
+    "cause": "현재 HTML에서 폐기된 속성이 있습니다.",
+    "fix": "해당 속성의 현대 대체 방식이나 진단이 안내하는 CSS 속성을 확인하세요.",
+    "bad": "<table border=\"5\"><tr><td>A</td></tr></table>",
+    "good": "<table style=\"border:5px solid\"><tr><td>A</td></tr></table>",
+    "keywords": [
+      "폐기된 속성",
+      "obsolete attribute"
+    ],
+    "environment": "Nu Html Checker 26.12.17",
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+    ],
+    "severity": "warning",
+    "verification": {
+      "pattern": "The “border” attribute on the “table” element is obsolete",
+      "mode": "validation",
+      "status": "example-verified"
+    },
+    "versions": [
+      "Nu Html Checker 26.12.17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 현재 HTML에서 폐기된 속성이 있습니다.",
+      "해당 속성의 현대 대체 방식이나 진단이 안내하는 CSS 속성을 확인하세요."
+    ]
+  }
+]

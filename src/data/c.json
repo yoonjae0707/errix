@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "c-semicolon",
+    "language": "c",
+    "category": "compile",
+    "name": "missing semicolon",
+    "messages": [
+      "expected ‘;’ before"
+    ],
+    "title": "세미콜론 누락",
+    "cause": "return 문 끝에 세미콜론이 없습니다.",
+    "fix": "return 문 끝에 세미콜론을 추가하세요.",
+    "bad": "int main(void) { return 0 }",
+    "good": "int main(void) { return 0; }",
+    "keywords": [
+      "세미콜론",
+      "semicolon",
+      "expected ; before"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "expected ‘;’ before",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. return 문 끝에 세미콜론이 없습니다.",
+      "return 문 끝에 세미콜론을 추가하세요."
+    ]
+  },
+  {
+    "id": "c-undeclared",
+    "language": "c",
+    "category": "compile",
+    "name": "undeclared identifier",
+    "messages": [
+      "undeclared (first use in this function)"
+    ],
+    "title": "선언되지 않은 식별자",
+    "cause": "변수를 선언하기 전에 참조했습니다.",
+    "fix": "변수를 사용 가능한 범위에서 먼저 선언하세요.",
+    "bad": "int main(void) { return x; }",
+    "good": "int main(void) { int x = 0; return x; }",
+    "keywords": [
+      "선언되지 않은 변수",
+      "미선언",
+      "undeclared identifier"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html",
+      "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td"
+    ],
+    "verification": {
+      "pattern": "undeclared (first use in this function)",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 변수를 선언하기 전에 참조했습니다.",
+      "변수를 사용 가능한 범위에서 먼저 선언하세요."
+    ],
+    "patterns": [
+      {
+        "text": "use of undeclared identifier",
+        "status": "documented",
+        "source": "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td#L5858"
+      }
+    ]
+  },
+  {
+    "id": "c-implicit-function",
+    "language": "c",
+    "category": "compile",
+    "name": "-Wimplicit-function-declaration",
+    "messages": [
+      "implicit declaration of function"
+    ],
+    "title": "함수 선언 누락",
+    "cause": "호출 위치에서 함수 선언을 찾을 수 없습니다.",
+    "fix": "함수를 선언한 헤더를 포함하세요.",
+    "bad": "int main(void) { puts(\"hi\"); }",
+    "good": "#include <stdio.h>\nint main(void) { puts(\"hi\"); }",
+    "keywords": [
+      "함수 선언",
+      "헤더 누락",
+      "implicit function declaration"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html"
+    ],
+    "verification": {
+      "pattern": "implicit declaration of function",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 호출 위치에서 함수 선언을 찾을 수 없습니다.",
+      "함수를 선언한 헤더를 포함하세요."
+    ],
+    "lifecycle": [
+      {
+        "action": "removed",
+        "version": "C99",
+        "detail": "암시적 함수 선언이 표준에서 제거됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration",
+        "product": "C"
+      },
+      {
+        "action": "severity-changed",
+        "version": "14",
+        "detail": "GCC 14에서 C99 및 이후 표준 모드에 기본 오류가 됩니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration",
+        "product": "gcc"
+      }
+    ],
+    "policies": [
+      {
+        "text": "GCC 13 이하 · C99 이상",
+        "fix": "함수 원형이나 헤더를 추가하세요. 진단은 옵션과 표준 모드에 따라 경고에서 오류로 바뀔 수 있습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-13.4.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "before": "14",
+        "standards": [
+          "c99",
+          "c11",
+          "c17",
+          "c23"
+        ],
+        "severity": "warning",
+        "options": [
+          "-Werror=implicit-function-declaration"
+        ]
+      },
+      {
+        "text": "GCC 14 이상 · C99 이상",
+        "fix": "호출보다 먼저 정확한 함수 원형이 보이게 하세요. 타입이 맞는 공식 헤더를 포함하는 것이 일반적입니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "min": "14",
+        "standards": [
+          "c99",
+          "c11",
+          "c17",
+          "c23"
+        ],
+        "severity": "error",
+        "options": [
+          "-Wno-error=implicit-function-declaration"
+        ]
+      },
+      {
+        "text": "Clang C99 이상",
+        "fix": "함수 선언이 없는 호출을 허용하지 않는 모드에서는 정확한 원형이 보이도록 수정하세요.",
+        "source": "https://clang.llvm.org/docs/DiagnosticsReference.html#wimplicit-function-declaration",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "products": [
+          "clang"
+        ],
+        "standards": [
+          "c99",
+          "c11",
+          "c17",
+          "c23"
+        ],
+        "message": "call to undeclared function",
+        "options": [
+          "-Wimplicit-function-declaration"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-arguments",
+    "language": "c",
+    "category": "compile",
+    "name": "too few arguments",
+    "messages": [
+      "too few arguments to function"
+    ],
+    "title": "함수 인수 부족",
+    "cause": "함수 선언에 있는 필수 인수를 전달하지 않았습니다.",
+    "fix": "선언에 맞춰 모든 인수를 전달하세요.",
+    "bad": "int f(int x) { return x; }\nint main(void) { return f(); }",
+    "good": "int f(int x) { return x; }\nint main(void) { return f(0); }",
+    "keywords": [
+      "인수 부족",
+      "인자 개수",
+      "missing argument"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "too few arguments to function",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 함수 선언에 있는 필수 인수를 전달하지 않았습니다.",
+      "선언에 맞춰 모든 인수를 전달하세요."
+    ]
+  },
+  {
+    "id": "c-redefinition",
+    "language": "c",
+    "category": "compile",
+    "name": "redefinition",
+    "messages": [
+      "redefinition of"
+    ],
+    "title": "중복 정의",
+    "cause": "같은 범위에서 변수의 정의를 반복했습니다.",
+    "fix": "선언은 한 번만 하고 이후 값을 대입하세요.",
+    "bad": "int main(void) { int x = 0; int x = 1; return x; }",
+    "good": "int main(void) { int x = 0; x = 1; return x - 1; }",
+    "keywords": [
+      "재정의",
+      "변수 중복",
+      "redefinition"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "verification": {
+      "pattern": "redefinition of",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 같은 범위에서 변수의 정의를 반복했습니다.",
+      "선언은 한 번만 하고 이후 값을 대입하세요."
+    ]
+  },
+  {
+    "id": "c-pointer",
+    "language": "c",
+    "category": "compile",
+    "name": "-Wincompatible-pointer-types",
+    "messages": [
+      "incompatible pointer type"
+    ],
+    "title": "호환되지 않는 포인터",
+    "cause": "가리키는 자료형이 다른 포인터를 대입했습니다.",
+    "fix": "포인터 선언을 실제 대상의 자료형과 일치시키세요.",
+    "bad": "int main(void) { int x = 0; double *p = &x; return p == 0; }",
+    "good": "int main(void) { int x = 0; int *p = &x; return p == 0; }",
+    "keywords": [
+      "포인터 타입",
+      "포인터 자료형",
+      "incompatible pointer"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html"
+    ],
+    "verification": {
+      "pattern": "incompatible pointer type",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 가리키는 자료형이 다른 포인터를 대입했습니다.",
+      "포인터 선언을 실제 대상의 자료형과 일치시키세요."
+    ]
+  },
+  {
+    "id": "c-return",
+    "language": "c",
+    "category": "compile",
+    "name": "-Wreturn-mismatch",
+    "messages": [
+      "‘return’ with no value, in function returning non-void"
+    ],
+    "title": "반환값 누락",
+    "cause": "int를 반환하는 함수에서 값 없이 return을 썼습니다.",
+    "fix": "선언된 반환형에 맞는 값을 반환하세요.",
+    "bad": "int f(void) { return; }\nint main(void) { return f(); }",
+    "good": "int f(void) { return 0; }\nint main(void) { return f(); }",
+    "keywords": [
+      "반환값 누락",
+      "return with no value",
+      "return type"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html",
+      "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td"
+    ],
+    "verification": {
+      "pattern": "‘return’ with no value, in function returning non-void",
+      "mode": "compile",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. int를 반환하는 함수에서 값 없이 return을 썼습니다.",
+      "선언된 반환형에 맞는 값을 반환하세요."
+    ],
+    "patterns": [
+      {
+        "text": "should return a value",
+        "status": "documented",
+        "source": "https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/clang/include/clang/Basic/DiagnosticSemaKinds.td#L10401"
+      }
+    ]
+  },
+  {
+    "id": "c-undefined-reference",
+    "language": "c",
+    "category": "link",
+    "name": "undefined reference",
+    "messages": [
+      "undefined reference to"
+    ],
+    "title": "링크할 함수 정의 없음",
+    "cause": "함수 선언은 보였지만 링크 입력에 정의가 없습니다.",
+    "fix": "정의를 추가하거나 정의를 제공하는 소스나 라이브러리를 링크하세요.",
+    "bad": "int f(void);\nint main(void) { return f(); }",
+    "good": "int f(void) { return 0; }\nint main(void) { return f(); }",
+    "keywords": [
+      "링커 오류",
+      "함수 정의 누락",
+      "unresolved symbol",
+      "undefined reference"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Link-Options.html"
+    ],
+    "verification": {
+      "pattern": "undefined reference to",
+      "mode": "link",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 함수 선언은 보였지만 링크 입력에 정의가 없습니다.",
+      "정의를 추가하거나 정의를 제공하는 소스나 라이브러리를 링크하세요."
+    ]
+  },
+  {
+    "id": "c-division",
+    "language": "c",
+    "category": "runtime",
+    "name": "integer division by zero",
+    "messages": [
+      "runtime error: division by zero"
+    ],
+    "title": "정수 0 나눗셈",
+    "cause": "정수 나눗셈의 나누는 수가 0이어서 정의되지 않은 동작이 발생합니다.",
+    "fix": "분모가 0이면 계산 전에 해당 경우를 처리하세요.",
+    "bad": "int main(void) { volatile int d = 0; return 1 / d; }",
+    "good": "int main(void) { volatile int d = 0; return d ? 1 / d : 0; }",
+    "keywords": [
+      "정수 0으로 나누",
+      "ubsan division",
+      "divide by zero"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Instrumentation-Options.html"
+    ],
+    "verification": {
+      "pattern": "runtime error: division by zero",
+      "mode": "runtime",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 정수 나눗셈의 나누는 수가 0이어서 정의되지 않은 동작이 발생합니다.",
+      "분모가 0이면 계산 전에 해당 경우를 처리하세요."
+    ]
+  },
+  {
+    "id": "c-bounds",
+    "language": "c",
+    "category": "runtime",
+    "name": "array index out of bounds",
+    "messages": [
+      "index 2 out of bounds for type"
+    ],
+    "title": "배열 범위 초과",
+    "cause": "길이 2인 배열에서 인덱스 2를 읽었습니다.",
+    "fix": "인덱스가 0 이상이고 배열 길이보다 작은지 확인하세요.",
+    "bad": "int main(void) { int a[2] = {0}; volatile int i = 2; return a[i]; }",
+    "good": "int main(void) { int a[2] = {0}; volatile int i = 2; return i >= 0 && i < 2 ? a[i] : 0; }",
+    "keywords": [
+      "배열 범위",
+      "배열 인덱스",
+      "array out of bounds"
+    ],
+    "environment": "GCC 14 / GNU ld / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Instrumentation-Options.html"
+    ],
+    "verification": {
+      "pattern": "index 2 out of bounds for type",
+      "mode": "runtime",
+      "status": "example-verified"
+    },
+    "severity": "error",
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 길이 2인 배열에서 인덱스 2를 읽었습니다.",
+      "인덱스가 0 이상이고 배열 길이보다 작은지 확인하세요."
+    ]
+  },
+  {
+    "id": "c-struct-member",
+    "language": "c",
+    "category": "compile",
+    "name": "구조체에 없는 멤버",
+    "messages": [
+      "‘struct Item’ has no member named ‘total’"
+    ],
+    "title": "구조체에 없는 멤버",
+    "cause": "구조체에 total 멤버가 없습니다.",
+    "fix": "구조체 멤버 선언과 접근 식의 이름을 맞추세요.",
+    "bad": "struct Item { int value; };\nint main(void) { struct Item x = {0}; return x.total; }",
+    "good": "struct Item { int value; };\nint main(void) { struct Item x = {0}; return x.value; }",
+    "keywords": [
+      "구조체 멤버 없음",
+      "struct missing member"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "‘struct Item’ has no member named ‘total’",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "c": "‘struct Item’ has no member named ‘total’"
+      }
+    },
+    "patterns": [
+      {
+        "text": "has no member named",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 구조체에 total 멤버가 없습니다.",
+      "구조체 멤버 선언과 접근 식의 이름을 맞추세요."
+    ]
+  },
+  {
+    "id": "c-case-duplicate",
+    "language": "c",
+    "category": "compile",
+    "name": "switch의 case 값 중복",
+    "messages": [
+      "duplicate case value"
+    ],
+    "title": "switch의 case 값 중복",
+    "cause": "같은 switch에 동일한 값의 case 레이블이 있습니다.",
+    "fix": "레이블 상수를 계산한 값이 각 분기에서 고유한지 확인하세요.",
+    "bad": "int main(void) { switch (0) { case 0: return 0; case 0: return 1; } return 0; }",
+    "good": "int main(void) { switch (0) { case 0: return 0; case 1: return 1; } return 0; }",
+    "keywords": [
+      "case 중복",
+      "duplicate case"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "duplicate case value",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "c": "duplicate case value"
+      }
+    },
+    "patterns": [
+      {
+        "text": "duplicate case value",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 같은 switch에 동일한 값의 case 레이블이 있습니다.",
+      "레이블 상수를 계산한 값이 각 분기에서 고유한지 확인하세요."
+    ]
+  },
+  {
+    "id": "c-conflicting-types",
+    "language": "c",
+    "category": "compile",
+    "name": "이미 선언된 함수와 타입 충돌",
+    "messages": [
+      "conflicting types for ‘f’; have ‘double(int)’"
+    ],
+    "title": "이미 선언된 함수와 타입 충돌",
+    "cause": "선언과 정의의 반환형이 다릅니다.",
+    "fix": "헤더의 선언과 실제 정의의 반환형 및 매개변수 타입을 일치시키세요.",
+    "bad": "int f(int x);\ndouble f(int x) { return x; }\nint main(void) { return 0; }",
+    "good": "int f(int x);\nint f(int x) { return x; }\nint main(void) { return f(0); }",
+    "keywords": [
+      "선언 타입 불일치",
+      "conflicting function types"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "conflicting types for ‘f’; have ‘double(int)’",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "c": "conflicting types for ‘f’; have ‘double(int)’"
+      }
+    },
+    "patterns": [
+      {
+        "text": "conflicting types for",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 선언과 정의의 반환형이 다릅니다.",
+      "헤더의 선언과 실제 정의의 반환형 및 매개변수 타입을 일치시키세요."
+    ]
+  },
+  {
+    "id": "c-static-assert",
+    "language": "c",
+    "category": "compile",
+    "name": "C 컴파일 시간 단언 실패",
+    "messages": [
+      "static assertion failed: \"unexpected byte size\""
+    ],
+    "title": "C 컴파일 시간 단언 실패",
+    "cause": "_Static_assert의 상수 조건이 거짓입니다.",
+    "fix": "대상 플랫폼의 타입 크기 같은 전제와 단언의 조건을 확인하세요.",
+    "bad": "_Static_assert(sizeof(char) == 2, \"unexpected byte size\");\nint main(void) { return 0; }",
+    "good": "_Static_assert(sizeof(char) == 1, \"unexpected byte size\");\nint main(void) { return 0; }",
+    "keywords": [
+      "C 정적 단언",
+      "static assertion"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "static assertion failed: \"unexpected byte size\"",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "c": "static assertion failed: \"unexpected byte size\""
+      }
+    },
+    "patterns": [
+      {
+        "text": "static assertion failed",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. _Static_assert의 상수 조건이 거짓입니다.",
+      "대상 플랫폼의 타입 크기 같은 전제와 단언의 조건을 확인하세요."
+    ]
+  },
+  {
+    "id": "c-void-value",
+    "language": "c",
+    "category": "compile",
+    "name": "void 식을 값으로 사용",
+    "messages": [
+      "void value not ignored as it ought to be"
+    ],
+    "title": "void 식을 값으로 사용",
+    "cause": "반환값이 없는 호출을 정수로 초기화하려 했습니다.",
+    "fix": "값이 필요하면 의미 있는 반환형을 선언하거나 호출을 별도의 문장으로 분리하세요.",
+    "bad": "void f(void) {}\nint main(void) { int n = f(); return n; }",
+    "good": "void f(void) {}\nint main(void) { f(); return 0; }",
+    "keywords": [
+      "void 반환값",
+      "void value"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "void value not ignored as it ought to be",
+      "mode": "compile",
+      "status": "example-verified",
+      "expected_by_language": {
+        "c": "void value not ignored as it ought to be"
+      }
+    },
+    "patterns": [
+      {
+        "text": "void value not ignored",
+        "status": "observed",
+        "source": "GCC 14.2.0 / GNU ld"
+      }
+    ],
+    "versions": [
+      "GCC 14.2.0 / C17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 반환값이 없는 호출을 정수로 초기화하려 했습니다.",
+      "값이 필요하면 의미 있는 반환형을 선언하거나 호출을 별도의 문장으로 분리하세요."
+    ]
+  },
+  {
+    "id": "c-old-style-function",
+    "language": "c",
+    "category": "compile",
+    "name": "old style function",
+    "messages": [
+      "old-style function definition"
+    ],
+    "title": "옛 스타일 함수 정의 제거",
+    "cause": "C23에는 K&R 방식 매개변수 선언이 없습니다.",
+    "fix": "함수 이름 뒤 괄호에 타입과 이름을 함께 선언하세요.",
+    "bad": "int add(a) int a; { return a; }\nint main(void) { return add(0); }",
+    "good": "int add(int a) { return a; }\nint main(void) { return add(0); }",
+    "keywords": [
+      "K&R 함수",
+      "old style function",
+      "old-style function definition"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "old-style function definition",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c2x"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c2x"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C23에는 K&R 방식 매개변수 선언이 없습니다.",
+      "함수 이름 뒤 괄호에 타입과 이름을 함께 선언하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c23"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "removed",
+        "version": "C23",
+        "detail": "C23은 별도 매개변수 선언을 포함한 구식 함수 정의를 제거했습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition",
+        "product": "C"
+      }
+    ],
+    "policies": [
+      {
+        "text": "C17 이하 구식 정의",
+        "fix": "구식 정의를 피하고 프로토타입을 사용하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "standards": [
+          "c89",
+          "c99",
+          "c11",
+          "c17"
+        ]
+      },
+      {
+        "text": "C23에서 구식 정의 오류",
+        "fix": "인수 타입을 괄호 안에 명시하는 프로토타입으로 전환하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition",
+        "verification": {
+          "method": "executed",
+          "version": "14.2.0 / -std=c2x",
+          "detail": "격리된 오류 및 수정 예제를 실행해 진단을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "standards": [
+          "c23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-empty-parameter-list",
+    "language": "c",
+    "category": "compile",
+    "name": "empty parameter list",
+    "messages": [
+      "too many arguments to function"
+    ],
+    "title": "빈 매개변수 목록의 의미 변경",
+    "cause": "C23에서 f()는 미지정 매개변수가 아니라 매개변수가 없는 함수 선언입니다.",
+    "fix": "인수가 필요한 함수에는 선언과 정의 모두에 매개변수 타입을 명시하세요.",
+    "bad": "int f();\nint main(void) { return f(1); }",
+    "good": "int f(int n) { return n; }\nint main(void) { return f(0); }",
+    "keywords": [
+      "빈 함수 매개변수",
+      "empty parameter list",
+      "C23 void prototype"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "too many arguments to function",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c2x"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c2x"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C23에서 f()는 미지정 매개변수가 아니라 매개변수가 없는 함수 선언입니다.",
+      "인수가 필요한 함수에는 선언과 정의 모두에 매개변수 타입을 명시하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c23"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "condition-changed",
+        "version": "C23",
+        "detail": "빈 매개변수 목록이 무매개변수 프로토타입이 됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wold-style-definition",
+        "product": "C"
+      }
+    ]
+  },
+  {
+    "id": "c-implicit-int",
+    "language": "c",
+    "category": "compile",
+    "name": "implicit int",
+    "messages": [
+      "-Wimplicit-int"
+    ],
+    "title": "반환형을 생략한 함수",
+    "cause": "C99 이상에서 선언 타입을 생략할 수 없습니다.",
+    "fix": "함수의 반환형을 명시하고 호출 측 선언과 맞추세요.",
+    "bad": "f(void) { return 0; }\nint main(void) { return f(); }",
+    "good": "int f(void) { return 0; }\nint main(void) { return f(); }",
+    "keywords": [
+      "암시적 int",
+      "implicit int"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "-Wimplicit-int",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c99"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c99"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C99 이상에서 선언 타입을 생략할 수 없습니다.",
+      "함수의 반환형을 명시하고 호출 측 선언과 맞추세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c99",
+        "c11",
+        "c17",
+        "c23"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "removed",
+        "version": "C99",
+        "detail": "암시적 int가 표준에서 제외됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int",
+        "product": "C"
+      },
+      {
+        "action": "severity-changed",
+        "version": "14",
+        "detail": "C99 이후 모드에서 기본 진단이 오류가 됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int",
+        "product": "gcc"
+      }
+    ],
+    "policies": [
+      {
+        "text": "GCC 13 이하 · C99 이상",
+        "fix": "경고가 나도 타입을 선언하세요. -Werror 또는 -pedantic-errors 설정을 확인하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-13.4.0/gcc/Warning-Options.html#index-Wimplicit-int",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "before": "14",
+        "standards": [
+          "c99",
+          "c11",
+          "c17",
+          "c23"
+        ],
+        "severity": "warning",
+        "options": [
+          "-Werror=implicit-int"
+        ]
+      },
+      {
+        "text": "GCC 14 이상 · C99 이상",
+        "fix": "반환형을 명시하세요. 진단 완화 옵션으로 코드의 타입 불일치를 숨기지 않도록 주의하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "products": [
+          "gcc"
+        ],
+        "min": "14",
+        "standards": [
+          "c99",
+          "c11",
+          "c17",
+          "c23"
+        ],
+        "severity": "error",
+        "options": [
+          "-Wno-error=implicit-int"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-c90-line-comment",
+    "language": "c",
+    "category": "compile",
+    "name": "c90 line comment",
+    "messages": [
+      "C++ style comments are not allowed in ISO C90"
+    ],
+    "title": "C90에서 // 주석 사용",
+    "cause": "// 주석은 ISO C99에서 추가됐습니다.",
+    "fix": "C90 호환이 필요하면 /* ... */ 주석을 쓰세요.",
+    "bad": "// 예제\nint main(void) { return 0; }",
+    "good": "/* 예제 */\nint main(void) { return 0; }",
+    "keywords": [
+      "C90 한 줄 주석",
+      "C++ style comments"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "C++ style comments are not allowed in ISO C90",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c89"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c89"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. // 주석은 ISO C99에서 추가됐습니다.",
+      "C90 호환이 필요하면 /* ... */ 주석을 쓰세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c89"
+      ]
+    }
+  },
+  {
+    "id": "c-c90-vla",
+    "language": "c",
+    "category": "compile",
+    "name": "c90 vla",
+    "messages": [
+      "ISO C90 forbids variable length array"
+    ],
+    "title": "C90에서 가변 길이 배열 사용",
+    "cause": "C90에 가변 길이 배열 문법이 없습니다. C11에서는 구현 지원 여부가 달라질 수 있습니다.",
+    "fix": "고정 길이 배열이나 크기를 확인한 동적 할당을 사용하고 선택한 표준을 확인하세요.",
+    "bad": "int f(int n) { int v[n]; return sizeof v > 0; }\nint main(void) { return 0; }",
+    "good": "int f(void) { int v[2]; return sizeof v > 0; }\nint main(void) { return 0; }",
+    "keywords": [
+      "가변 길이 배열",
+      "variable length array"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Variable-Length.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "ISO C90 forbids variable length array",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c89"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c89"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C90에 가변 길이 배열 문법이 없습니다. C11에서는 구현 지원 여부가 달라질 수 있습니다.",
+      "고정 길이 배열이나 크기를 확인한 동적 할당을 사용하고 선택한 표준을 확인하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c89"
+      ]
+    }
+  },
+  {
+    "id": "c-generic-selection-before-c11",
+    "language": "c",
+    "category": "compile",
+    "name": "generic selection before c11",
+    "messages": [
+      "ISO C99 does not support ‘_Generic’"
+    ],
+    "title": "C11 이전의 _Generic 사용",
+    "cause": "_Generic 선택은 C11의 기능입니다.",
+    "fix": "C11 이상을 사용하거나 호환성이 필요하면 타입별 함수를 명시적으로 호출하세요.",
+    "bad": "int main(void) { return _Generic(1, int: 0, default: 1); }",
+    "good": "int main(void) { return 0; }",
+    "keywords": [
+      "_Generic C99",
+      "generic selection"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "ISO C99 does not support ‘_Generic’",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c99"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c99"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. _Generic 선택은 C11의 기능입니다.",
+      "C11 이상을 사용하거나 호환성이 필요하면 타입별 함수를 명시적으로 호출하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c89",
+        "c99"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "introduced",
+        "version": "C11",
+        "detail": "제네릭 선택 문법이 표준화됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html",
+        "product": "C"
+      }
+    ]
+  },
+  {
+    "id": "c-bool-before-c23",
+    "language": "c",
+    "category": "compile",
+    "name": "bool before c23",
+    "messages": [
+      "unknown type name ‘bool’"
+    ],
+    "title": "표준 모드에서 bool을 찾을 수 없음",
+    "cause": "C99~C17에서는 bool을 쓰려면 일반적으로 stdbool.h가 필요합니다. C23에서는 bool이 키워드입니다.",
+    "fix": "C99~C17 모드에서는 <stdbool.h>를 포함하세요.",
+    "bad": "int main(void) { bool x = true; return !x; }",
+    "good": "#include <stdbool.h>\nint main(void) { bool x = true; return !x; }",
+    "keywords": [
+      "C bool 헤더",
+      "unknown type name bool"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "unknown type name ‘bool’",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. C99~C17에서는 bool을 쓰려면 일반적으로 stdbool.h가 필요합니다. C23에서는 bool이 키워드입니다.",
+      "C99~C17 모드에서는 <stdbool.h>를 포함하세요."
+    ],
+    "applicability": {
+      "standards": [
+        "c89",
+        "c99",
+        "c11",
+        "c17"
+      ]
+    },
+    "lifecycle": [
+      {
+        "action": "condition-changed",
+        "version": "C23",
+        "detail": "bool, true, false가 언어 키워드가 됐습니다.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html",
+        "product": "C"
+      }
+    ],
+    "policies": [
+      {
+        "text": "C89/C90의 논리값",
+        "fix": "int 및 0/1을 사용하거나 C99 이상을 선택하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "standards": [
+          "c89"
+        ]
+      },
+      {
+        "text": "C99~C17의 bool",
+        "fix": "<stdbool.h>를 포함해 bool을 사용하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html",
+        "verification": {
+          "method": "executed",
+          "version": "14.2.0 / -std=c17",
+          "detail": "격리된 오류 및 수정 예제를 실행해 진단을 확인함"
+        },
+        "standards": [
+          "c99",
+          "c11",
+          "c17"
+        ]
+      },
+      {
+        "text": "C23의 bool",
+        "fix": "C23 모드라면 bool은 키워드입니다. 오류가 계속되면 실제 컴파일 옵션과 컴파일러 지원 여부를 확인하세요.",
+        "source": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html",
+        "verification": {
+          "method": "official-definition",
+          "version": "공식 정의",
+          "detail": "공식 정의에서 정책 또는 언어 규칙을 확인함"
+        },
+        "standards": [
+          "c23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-incomplete-sizeof",
+    "language": "c",
+    "category": "compile",
+    "name": "incomplete sizeof",
+    "messages": [
+      "invalid application of ‘sizeof’ to incomplete type"
+    ],
+    "title": "불완전한 구조체의 크기 조회",
+    "cause": "선언만 보이는 구조체에서 sizeof를 계산했습니다.",
+    "fix": "정의를 제공하는 헤더를 포함하고 구조체 정의 이후에 크기를 조회하세요.",
+    "bad": "struct item;\nint main(void) { return sizeof(struct item) == 0; }",
+    "good": "struct item { int n; };\nint main(void) { return sizeof(struct item) == 0; }",
+    "keywords": [
+      "불완전 구조체 크기",
+      "incomplete sizeof"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "invalid application of ‘sizeof’ to incomplete type",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 선언만 보이는 구조체에서 sizeof를 계산했습니다.",
+      "정의를 제공하는 헤더를 포함하고 구조체 정의 이후에 크기를 조회하세요."
+    ]
+  },
+  {
+    "id": "c-address-bit-field",
+    "language": "c",
+    "category": "compile",
+    "name": "address bit field",
+    "messages": [
+      "cannot take address of bit-field"
+    ],
+    "title": "비트 필드의 주소 요청",
+    "cause": "비트 필드는 독립 주소를 가지는 객체처럼 주소를 얻을 수 없습니다.",
+    "fix": "값을 일반 변수로 복사해 그 변수를 참조하거나 구조체를 인수로 전달하세요.",
+    "bad": "struct item { unsigned x:1; };\nint main(void) { struct item a = {0}; unsigned *p = &a.x; return *p; }",
+    "good": "struct item { unsigned x:1; };\nint main(void) { struct item a = {0}; unsigned n = a.x; return n; }",
+    "keywords": [
+      "비트 필드 주소",
+      "bit field address"
+    ],
+    "environment": "GCC 14.2.0 / C17",
+    "sources": [
+      "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Standards.html"
+    ],
+    "severity": "error",
+    "verification": {
+      "pattern": "cannot take address of bit-field",
+      "mode": "compile",
+      "status": "example-verified",
+      "native_standards": {
+        "c": "c17"
+      },
+      "native_flags": [
+        "-pedantic-errors"
+      ]
+    },
+    "versions": [
+      "GCC 14.2.0 / -std=c17"
+    ],
+    "checks": [
+      "진단 위치에서 다음 원인이 있는지 확인합니다. 비트 필드는 독립 주소를 가지는 객체처럼 주소를 얻을 수 없습니다.",
+      "값을 일반 변수로 복사해 그 변수를 참조하거나 구조체를 인수로 전달하세요."
+    ]
+  }
+]

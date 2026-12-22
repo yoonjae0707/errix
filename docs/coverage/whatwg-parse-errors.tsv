@@ -1,0 +1,53 @@
+code	status	catalog_id	reason	standard
+abrupt-closing-of-empty-comment	supported	html-abrupt-closing-of-empty-comment		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment
+abrupt-doctype-public-identifier	supported	html-abrupt-doctype-public-identifier		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier
+abrupt-doctype-system-identifier	supported	html-abrupt-doctype-system-identifier		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier
+absence-of-digits-in-numeric-character-reference	supported	html-absence-of-digits-in-numeric-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference
+cdata-in-html-content	supported	html-incorrectly-opened-comment		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content
+character-reference-outside-unicode-range	supported	html-character-reference-outside-unicode-range		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range
+control-character-in-input-stream	supported	html-control-character-in-input-stream		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-in-input-stream
+control-character-reference	supported	html-control-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-reference
+disallowed-processing-instruction-target	supported	html-disallowed-processing-instruction-target		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-disallowed-processing-instruction-target
+duplicate-attribute	supported	html-attribute		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-duplicate-attribute
+end-tag-with-attributes	supported	html-end-tag-with-attributes		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-attributes
+end-tag-with-trailing-solidus	supported	html-end-tag-with-trailing-solidus		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-trailing-solidus
+eof-before-tag-name	supported	html-eof-before-tag-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-before-tag-name
+eof-in-cdata	unsupported		Nu reports open elements, without a dedicated CDATA EOF diagnostic for the fixture.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-cdata
+eof-in-comment	supported	html-eof-in-comment		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-comment
+eof-in-doctype	supported	html-eof-in-doctype		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-doctype
+eof-in-processing-instruction	unsupported		Nu rejects <? as an unsupported construct without distinguishing EOF.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-processing-instruction
+eof-in-script-html-comment-like-text	supported	html-eof-in-script-html-comment-like-text		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-script-html-comment-like-text
+eof-in-tag	supported	html-eof-in-tag		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-tag
+incorrectly-closed-comment	unsupported		Nu did not report a dedicated diagnostic for --!> in the authored fixture.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-closed-comment
+incorrectly-opened-comment	supported	html-incorrectly-opened-comment		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-opened-comment
+invalid-character-sequence-after-doctype-name	supported	html-invalid-character-sequence-after-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-character-sequence-after-doctype-name
+invalid-first-character-of-processing-instruction-target	unsupported		Nu does not distinguish the first target character.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-processing-instruction-target
+invalid-first-character-of-tag-name	supported	html-invalid-first-character-of-tag-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-tag-name
+invalid-processing-instruction-target	unsupported		Nu does not distinguish the target syntax.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-processing-instruction-target
+missing-attribute-value	supported	html-missing-attribute-value		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-attribute-value
+missing-doctype-name	supported	html-missing-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-name
+missing-doctype-public-identifier	supported	html-missing-doctype-public-identifier		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-public-identifier
+missing-doctype-system-identifier	unsupported		The Nu fixture emitted a public-identifier message, so the mapping was withheld.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-system-identifier
+missing-end-tag-name	supported	html-missing-end-tag-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-end-tag-name
+missing-quote-before-doctype-public-identifier	supported	html-invalid-character-sequence-after-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-public-identifier
+missing-quote-before-doctype-system-identifier	supported	html-invalid-character-sequence-after-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-system-identifier
+missing-semicolon-after-character-reference	supported	html-missing-semicolon-after-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-semicolon-after-character-reference
+missing-whitespace-after-doctype-public-keyword	supported	html-missing-whitespace-after-doctype-public-keyword		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-public-keyword
+missing-whitespace-after-doctype-system-keyword	supported	html-missing-whitespace-after-doctype-system-keyword		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-system-keyword
+missing-whitespace-before-doctype-name	supported	html-missing-whitespace-before-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-before-doctype-name
+missing-whitespace-between-attributes	supported	html-missing-whitespace-between-attributes		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-attributes
+missing-whitespace-between-doctype-public-and-system-identifiers	supported	html-missing-whitespace-between-doctype-public-and-system-identifiers		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-doctype-public-and-system-identifiers
+nested-comment	supported	html-nested-comment		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-nested-comment
+noncharacter-character-reference	supported	html-noncharacter-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-character-reference
+noncharacter-in-input-stream	supported	html-noncharacter-in-input-stream		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-in-input-stream
+non-void-html-element-start-tag-with-trailing-solidus	supported	html-non-void-html-element-start-tag-with-trailing-solidus		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-non-void-html-element-start-tag-with-trailing-solidus
+null-character-reference	supported	html-null-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-null-character-reference
+surrogate-character-reference	supported	html-surrogate-character-reference		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-character-reference
+surrogate-in-input-stream	unsupported		An isolated surrogate is not a UTF-8 scalar; CLI bytes and parser input are different test surfaces.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-in-input-stream
+unexpected-character-after-doctype-system-identifier	supported	html-invalid-character-sequence-after-doctype-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-after-doctype-system-identifier
+unexpected-character-in-attribute-name	supported	html-unexpected-character-in-attribute-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-attribute-name
+unexpected-character-in-unquoted-attribute-value	supported	html-unexpected-character-in-unquoted-attribute-value		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-unquoted-attribute-value
+unexpected-equals-sign-before-attribute-name	supported	html-unexpected-equals-sign-before-attribute-name		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-equals-sign-before-attribute-name
+unexpected-null-character	supported	html-unexpected-null-character		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-null-character
+unexpected-solidus-in-tag	supported	html-unexpected-solidus-in-tag		https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-solidus-in-tag
+unknown-named-character-reference	unsupported		Nu emitted no diagnostic for the authored unknown named-reference fixture.	https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unknown-named-character-reference

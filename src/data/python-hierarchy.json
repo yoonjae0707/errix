@@ -1,0 +1,235 @@
+{
+  "BaseException": [],
+  "BaseExceptionGroup": [
+    "BaseException"
+  ],
+  "GeneratorExit": [
+    "BaseException"
+  ],
+  "KeyboardInterrupt": [
+    "BaseException"
+  ],
+  "SystemExit": [
+    "BaseException"
+  ],
+  "Exception": [
+    "BaseException"
+  ],
+  "ArithmeticError": [
+    "Exception"
+  ],
+  "FloatingPointError": [
+    "ArithmeticError"
+  ],
+  "OverflowError": [
+    "ArithmeticError"
+  ],
+  "ZeroDivisionError": [
+    "ArithmeticError"
+  ],
+  "AssertionError": [
+    "Exception"
+  ],
+  "AttributeError": [
+    "Exception"
+  ],
+  "BufferError": [
+    "Exception"
+  ],
+  "EOFError": [
+    "Exception"
+  ],
+  "ExceptionGroup": [
+    "Exception",
+    "BaseExceptionGroup"
+  ],
+  "ImportError": [
+    "Exception"
+  ],
+  "ModuleNotFoundError": [
+    "ImportError"
+  ],
+  "LookupError": [
+    "Exception"
+  ],
+  "IndexError": [
+    "LookupError"
+  ],
+  "KeyError": [
+    "LookupError"
+  ],
+  "MemoryError": [
+    "Exception"
+  ],
+  "NameError": [
+    "Exception"
+  ],
+  "UnboundLocalError": [
+    "NameError"
+  ],
+  "OSError": [
+    "Exception"
+  ],
+  "BlockingIOError": [
+    "OSError"
+  ],
+  "ChildProcessError": [
+    "OSError"
+  ],
+  "ConnectionError": [
+    "OSError"
+  ],
+  "BrokenPipeError": [
+    "ConnectionError"
+  ],
+  "ConnectionAbortedError": [
+    "ConnectionError"
+  ],
+  "ConnectionRefusedError": [
+    "ConnectionError"
+  ],
+  "ConnectionResetError": [
+    "ConnectionError"
+  ],
+  "FileExistsError": [
+    "OSError"
+  ],
+  "FileNotFoundError": [
+    "OSError"
+  ],
+  "InterruptedError": [
+    "OSError"
+  ],
+  "IsADirectoryError": [
+    "OSError"
+  ],
+  "NotADirectoryError": [
+    "OSError"
+  ],
+  "PermissionError": [
+    "OSError"
+  ],
+  "ProcessLookupError": [
+    "OSError"
+  ],
+  "TimeoutError": [
+    "OSError"
+  ],
+  "ReferenceError": [
+    "Exception"
+  ],
+  "RuntimeError": [
+    "Exception"
+  ],
+  "NotImplementedError": [
+    "RuntimeError"
+  ],
+  "RecursionError": [
+    "RuntimeError"
+  ],
+  "StopAsyncIteration": [
+    "Exception"
+  ],
+  "StopIteration": [
+    "Exception"
+  ],
+  "SyntaxError": [
+    "Exception"
+  ],
+  "IndentationError": [
+    "SyntaxError"
+  ],
+  "TabError": [
+    "IndentationError"
+  ],
+  "SystemError": [
+    "Exception"
+  ],
+  "TypeError": [
+    "Exception"
+  ],
+  "ValueError": [
+    "Exception"
+  ],
+  "UnicodeError": [
+    "ValueError"
+  ],
+  "UnicodeDecodeError": [
+    "UnicodeError"
+  ],
+  "UnicodeEncodeError": [
+    "UnicodeError"
+  ],
+  "UnicodeTranslateError": [
+    "UnicodeError"
+  ],
+  "Warning": [
+    "Exception"
+  ],
+  "BytesWarning": [
+    "Warning"
+  ],
+  "DeprecationWarning": [
+    "Warning"
+  ],
+  "EncodingWarning": [
+    "Warning"
+  ],
+  "FutureWarning": [
+    "Warning"
+  ],
+  "ImportWarning": [
+    "Warning"
+  ],
+  "PendingDeprecationWarning": [
+    "Warning"
+  ],
+  "ResourceWarning": [
+    "Warning"
+  ],
+  "RuntimeWarning": [
+    "Warning"
+  ],
+  "SyntaxWarning": [
+    "Warning"
+  ],
+  "UnicodeWarning": [
+    "Warning"
+  ],
+  "UserWarning": [
+    "Warning"
+  ],
+  "PythonFinalizationError": [
+    "RuntimeError"
+  ],
+  "IOError": [
+    "OSError"
+  ],
+  "EnvironmentError": [
+    "OSError"
+  ],
+  "WindowsError": [
+    "OSError"
+  ],
+  "json.JSONDecodeError": [
+    "ValueError"
+  ],
+  "re.PatternError": [
+    "Exception"
+  ],
+  "subprocess.CalledProcessError": [
+    "subprocess.SubprocessError"
+  ],
+  "subprocess.SubprocessError": [
+    "Exception"
+  ],
+  "asyncio.InvalidStateError": [
+    "Exception"
+  ],
+  "asyncio.CancelledError": [
+    "BaseException"
+  ],
+  "queue.Full": [
+    "Exception"
+  ]
+}
